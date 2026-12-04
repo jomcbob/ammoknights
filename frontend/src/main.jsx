@@ -8,13 +8,15 @@ import WhyBecomeSponsor from './pages/WhyBecomeSponsor.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
 import './css/globle.css'
-import './css/viewSponsors.css'
+import './css/layout.css'
 import './css/header.css'
-import './css/becomeSponsor.css'
+import './css/dropdown.css'
+import './css/home.css'
 import './css/about.css'
+import './css/viewSponsors.css'
+import './css/becomeSponsor.css'
+import './css/whyBecomeSponsor.css'
 import './css/contact.css'
-import "./css/whyBecomeSponsor.css"
-import "./css/dropdown.css"
 
 const router = createBrowserRouter([
   {

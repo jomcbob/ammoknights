@@ -14,100 +14,104 @@ export default function About() {
   }, [])
 
   return (
-    <main className="aboutPage">
-      <Header headerIsShown={false} />
+    <main className="page">
+      <Header />
 
       {/* HERO */}
-      <section className="aboutHero">
-        <div className="aboutHeroContent">
-          <span className="aboutEyebrow">FIRST Robotics Competition Team 1566</span>
+      <section className="pageHero center">
+        <div className="pageHeroContent">
+          <span className="eyebrow">FIRST Robotics Competition Team 1566</span>
           <h1>The AMMOKNIGHTS</h1>
-          <p>
+          <p className="lead">
             Idaho's first FRC team.
             Building robots, developing leaders, and spreading STEM since 2005.
           </p>
 
-          <div className="aboutHeroButtons">
-            <Link to="/contact">Join the Team</Link>
-            <Link to="/sponsors/become">Support Us</Link>
+          <div className="buttonRow">
+            <Link className="btn" to="/contact">Join the Team</Link>
+            <Link className="btn secondary" to="/sponsors/become">Support Us</Link>
           </div>
         </div>
       </section>
 
 
       {/* WHO WE ARE */}
-      <section className="aboutSection aboutLight">
-        <div className="aboutSectionHeader">
-          <h2>Meet the Ammoknights</h2>
-        </div>
-
-        <div className="aboutContent">
-          <div className="aboutText">
-            <p>
-              We are the <strong>Ammoknights, FIRST Robotics Competition Team
-                1566</strong>, based in Idaho Falls, Idaho.
-            </p>
-
-            <p>
-              We started in <strong>2005</strong> as Idaho's original
-              high-school-level robotics team competing in FIRST FRC. That
-              makes us the <strong>oldest FIRST robotics team in Idaho.</strong>
-            </p>
-
-            <p>
-              Since our founding, we have competed every year. In 2019, we
-              won our regional competition and earned the opportunity to
-              compete at the <strong>FIRST World Championship.</strong>
-            </p>
-
-            <p>
-              Every year our goal is to build a competition robot, compete at
-              the highest level we can, and make it back to Worlds. But
-              competition is only part of what we do.
-            </p>
-
-            <p>
-              We are a <strong>youth-led, mentor-supported</strong> team.
-              Students do the work, make decisions, build the robot, and lead
-              the team while adult mentors provide guidance, experience, and
-              support.
-            </p>
+      <section className="section">
+        <div className="container">
+          <div className="sectionHeading">
+            <span className="eyebrow">Who we are</span>
+            <h2>Meet the Ammoknights</h2>
           </div>
 
-          <div className="aboutImageGrid">
-            <img
-              src="https://static.wixstatic.com/media/99ff43_f5ac494e4e7d4fc2921d93e59b775690~mv2.png/v1/crop/x_44,y_38,w_1103,h_816/fill/w_377,h_273,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/99ff43_f5ac494e4e7d4fc2921d93e59b775690~mv2.png"
-              alt="Ammoknights robotics team"
-            />
+          <div className="split">
+            <div className="prose">
+              <p>
+                We are the <strong>Ammoknights, FIRST Robotics Competition Team
+                  1566</strong>, based in Idaho Falls, Idaho.
+              </p>
 
-            <img
-              src="https://static.wixstatic.com/media/99ff43_16d0c549857144378facfb318eecd952~mv2.jpg/v1/crop/x_0,y_560,w_3000,h_2727/fill/w_318,h_287,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/99ff43_16d0c549857144378facfb318eecd952~mv2.jpg"
-              alt="Ammoknights students working on a robot"
-            />
+              <p>
+                We started in <strong>2005</strong> as Idaho's original
+                high-school-level robotics team competing in FIRST FRC. That
+                makes us the <strong>oldest FIRST robotics team in Idaho.</strong>
+              </p>
 
-            <img
-              src="https://static.wixstatic.com/media/99ff43_aa47de5ffe7044c69817df46fc922232~mv2.jpg/v1/fill/w_425,h_295,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/99ff43_aa47de5ffe7044c69817df46fc922232~mv2.jpg"
-              alt="Ammoknights robotics competition"
-            />
+              <p>
+                Since our founding, we have competed every year. In 2019, we
+                won our regional competition and earned the opportunity to
+                compete at the <strong>FIRST World Championship.</strong>
+              </p>
 
-            <img
-              src="https://static.wixstatic.com/media/99ff43_31c2356a942f4518bd18559c9ae76538~mv2.png/v1/crop/x_100,y_607,w_3180,h_2327/fill/w_340,h_244,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/99ff43_31c2356a942f4518bd18559c9ae76538~mv2.png"
-              alt="Ammoknights team members"
-            />
+              <p>
+                Every year our goal is to build a competition robot, compete at
+                the highest level we can, and make it back to Worlds. But
+                competition is only part of what we do.
+              </p>
+
+              <p>
+                We are a <strong>youth-led, mentor-supported</strong> team.
+                Students do the work, make decisions, build the robot, and lead
+                the team while adult mentors provide guidance, experience, and
+                support.
+              </p>
+            </div>
+
+            <div className="aboutImageGrid">
+              <img
+                src="https://static.wixstatic.com/media/99ff43_f5ac494e4e7d4fc2921d93e59b775690~mv2.png/v1/crop/x_44,y_38,w_1103,h_816/fill/w_377,h_273,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/99ff43_f5ac494e4e7d4fc2921d93e59b775690~mv2.png"
+                alt="Ammoknights robotics team"
+              />
+  
+              <img
+                src="https://static.wixstatic.com/media/99ff43_16d0c549857144378facfb318eecd952~mv2.jpg/v1/crop/x_0,y_560,w_3000,h_2727/fill/w_318,h_287,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/99ff43_16d0c549857144378facfb318eecd952~mv2.jpg"
+                alt="Ammoknights students working on a robot"
+              />
+  
+              <img
+                src="https://static.wixstatic.com/media/99ff43_aa47de5ffe7044c69817df46fc922232~mv2.jpg/v1/fill/w_425,h_295,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/99ff43_aa47de5ffe7044c69817df46fc922232~mv2.jpg"
+                alt="Ammoknights robotics competition"
+              />
+  
+              <img
+                src="https://static.wixstatic.com/media/99ff43_31c2356a942f4518bd18559c9ae76538~mv2.png/v1/crop/x_100,y_607,w_3180,h_2327/fill/w_340,h_244,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/99ff43_31c2356a942f4518bd18559c9ae76538~mv2.png"
+                alt="Ammoknights team members"
+              />
+            </div>
           </div>
         </div>
       </section>
 
 
       {/* HISTORY */}
-      <section className="aboutSection aboutDark">
-        <div className="aboutSectionHeader">
-          <span>OUR HISTORY</span>
-          <h2>Built Since 2005</h2>
-        </div>
+      <section className="section alt">
+        <div className="container narrow">
+          <div className="sectionHeading">
+            <span className="eyebrow">Our history</span>
+            <h2>Built Since 2005</h2>
+          </div>
 
-        <div className="aboutHistory">
-          <div className="historyItem">
+          <div className="history">
+            <div className="historyItem">
             <div className="historyYear">2005</div>
             <div>
               <h3>The Ammoknights Begin</h3>
@@ -150,110 +154,111 @@ export default function About() {
               </p>
             </div>
           </div>
+          </div>
         </div>
       </section>
 
 
       {/* WHAT WE DO */}
-      <section className="aboutSection aboutLight">
-        <div className="aboutSectionHeader">
-          <span>WHAT WE DO</span>
-          <h2>More Than Just a Robot</h2>
-        </div>
+      <section className="section">
+        <div className="container">
+          <div className="sectionHeading">
+            <span className="eyebrow">What we do</span>
+            <h2>More Than Just a Robot</h2>
+          </div>
 
-        <div className="aboutCards">
+          <div className="grid cols-2">
+            <article className="card hover">
+              <span className="eyebrow">01</span>
+              <h3>Build &amp; Compete</h3>
+              <p>
+                Each year we build a new competition robot based on that year's
+                FIRST FRC challenge. We take our robot to compete against teams
+                from around the United States and other countries.
+              </p>
+            </article>
 
-          <article className="aboutCard">
-            <div className="aboutCardIcon">01</div>
-            <h3>Build & Compete</h3>
-            <p>
-              Each year we build a new competition robot based on that year's
-              FIRST FRC challenge. We take our robot to compete against teams
-              from around the United States and other countries.
-            </p>
-          </article>
+            <article className="card hover">
+              <span className="eyebrow">02</span>
+              <h3>Learn STEM</h3>
+              <p>
+                Students learn programming, engineering, design, electronics,
+                fabrication, business, marketing, graphic design, media,
+                networking, and problem solving.
+              </p>
+            </article>
 
-          <article className="aboutCard">
-            <div className="aboutCardIcon">02</div>
-            <h3>Learn STEM</h3>
-            <p>
-              Students learn programming, engineering, design, electronics,
-              fabrication, business, marketing, graphic design, media,
-              networking, and problem solving.
-            </p>
-          </article>
+            <article className="card hover">
+              <span className="eyebrow">03</span>
+              <h3>Give Back</h3>
+              <p>
+                We work to spread STEM throughout our community through
+                outreach programs, camps, FIRST LEGO League events, and
+                educational opportunities for younger students.
+              </p>
+            </article>
 
-          <article className="aboutCard">
-            <div className="aboutCardIcon">03</div>
-            <h3>Give Back</h3>
-            <p>
-              We work to spread STEM throughout our community through
-              outreach programs, camps, FIRST LEGO League events, and
-              educational opportunities for younger students.
-            </p>
-          </article>
-
-          <article className="aboutCard">
-            <div className="aboutCardIcon">04</div>
-            <h3>Empower Students</h3>
-            <p>
-              Our students get real-world experience solving problems,
-              working as a team, managing projects, and taking responsibility
-              for their own work.
-            </p>
-          </article>
-
+            <article className="card hover">
+              <span className="eyebrow">04</span>
+              <h3>Empower Students</h3>
+              <p>
+                Our students get real-world experience solving problems,
+                working as a team, managing projects, and taking responsibility
+                for their own work.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
 
 
       {/* COMMUNITY */}
-      <section className="aboutSection aboutBlue">
-        <div className="aboutSectionHeader">
-          <span>COMMUNITY OUTREACH</span>
-          <h2>Spreading STEM</h2>
-        </div>
-
-        <div className="aboutOutreach">
-
-          <div className="outreachItem">
-            <h3>Women in STEM</h3>
-            <p>
-              We promote Women in STEM by hosting summer outreach camps for
-              community members and Girl Scouts.
-            </p>
+      <section className="section blue">
+        <div className="container">
+          <div className="sectionHeading">
+            <span className="eyebrow">Community outreach</span>
+            <h2>Spreading STEM</h2>
           </div>
 
-          <div className="outreachItem">
-            <h3>Elementary STEM</h3>
-            <p>
-              We support STEM education in elementary schools by helping with
-              FIRST LEGO League competitions and hosting outreach camps for
-              students in grades 4–8.
-            </p>
-          </div>
+          <div className="grid cols-3">
+            <div className="card">
+              <h3>Women in STEM</h3>
+              <p>
+                We promote Women in STEM by hosting summer outreach camps for
+                community members and Girl Scouts.
+              </p>
+            </div>
 
-          <div className="outreachItem">
-            <h3>Community Youth in Action</h3>
-            <p>
-              We partner with Community Youth in Action to provide STEM
-              classes for students in their programs.
-            </p>
-          </div>
+            <div className="card">
+              <h3>Elementary STEM</h3>
+              <p>
+                We support STEM education in elementary schools by helping with
+                FIRST LEGO League competitions and hosting outreach camps for
+                students in grades 4–8.
+              </p>
+            </div>
 
+            <div className="card">
+              <h3>Community Youth in Action</h3>
+              <p>
+                We partner with Community Youth in Action to provide STEM
+                classes for students in their programs.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
 
       {/* FIRST */}
-      <section className="aboutSection aboutDark">
-        <div className="aboutFirstContent">
-          <div>
-            <span className="aboutEyebrow">WHAT IS FIRST?</span>
+      <section className="section alt">
+        <div className="container split top">
+          <div className="sectionHeading left">
+            <span className="eyebrow">What is FIRST?</span>
             <h2>More Than Robotics</h2>
           </div>
 
-          <div>
+          <div className="prose">
             <p>
               We are <strong>FIRST Robotics Team 1566, the Ammoknights.</strong>
             </p>
@@ -276,45 +281,47 @@ export default function About() {
 
 
       {/* TEAM TODAY */}
-      <section className="aboutSection aboutLight">
-        <div className="aboutSectionHeader">
-          <span>OUR TEAM TODAY</span>
-          <h2>A Community Built Around Students</h2>
-        </div>
-
-        <div className="aboutContent aboutContentReverse">
-          <div className="aboutText">
-            <p>
-              The Ammoknights have grown from a high school team into a
-              community team supported by parents, mentors, volunteers, and
-              community organizations.
-            </p>
-
-            <p>
-              We currently partner with <strong>Community Youth in Action</strong>,
-              serving high-school-aged students from throughout the Idaho Falls
-              area.
-            </p>
-
-            <p>
-              Many of our former team members have gone on to pursue
-              <strong> engineering degrees and careers</strong>, carrying the
-              skills and experiences they gained through FIRST with them.
-            </p>
-
-            <p>
-              We are proud to be a <strong>501(c)(3) nonprofit organization,
-                the Rocky Mountain Robotics Coalition.</strong>
-            </p>
+      <section className="section">
+        <div className="container">
+          <div className="sectionHeading">
+            <span className="eyebrow">Our team today</span>
+            <h2>A Community Built Around Students</h2>
           </div>
 
-          <div className="aboutMissionBox">
-            <span>OUR GOAL</span>
-            <h3>Build. Compete. Inspire.</h3>
-            <p>
-              Build a great robot. Compete at the highest level.
-              Inspire the next generation of STEM leaders.
-            </p>
+          <div className="split">
+            <div className="prose">
+              <p>
+                The Ammoknights have grown from a high school team into a
+                community team supported by parents, mentors, volunteers, and
+                community organizations.
+              </p>
+
+              <p>
+                We currently partner with <strong>Community Youth in Action</strong>,
+                serving high-school-aged students from throughout the Idaho Falls
+                area.
+              </p>
+
+              <p>
+                Many of our former team members have gone on to pursue
+                <strong> engineering degrees and careers</strong>, carrying the
+                skills and experiences they gained through FIRST with them.
+              </p>
+
+              <p>
+                We are proud to be a <strong>501(c)(3) nonprofit organization,
+                  the Rocky Mountain Robotics Coalition.</strong>
+              </p>
+            </div>
+
+            <div className="card featured missionCard">
+              <span className="eyebrow">Our goal</span>
+              <h3>Build. Compete. Inspire.</h3>
+              <p>
+                Build a great robot. Compete at the highest level.
+                Inspire the next generation of STEM leaders.
+              </p>
+            </div>
           </div>
         </div>
       </section>

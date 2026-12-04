@@ -1,5 +1,7 @@
 import sponsorshipLevels from "../sponsorTiers"
+import { Link } from "react-router"
 import Header from "../components/Header"
+import Footer from "../components/Footer"
 import { useEffect, useState } from "react"
 import { getAllSponsors } from "../api_calls/get"
 
@@ -39,85 +41,86 @@ const sortedLevels = [...sponsorshipLevels]
   )
 
   return (
-    <>
-      <Header position="sticky" />
+    <main className="page">
+      <Header />
 
-      <div className="viewSponsors">
-        {sortedLevels.map((level) => {
-          const numbers = level.amount.match(/\$[\d,]+/g)
+      <section className="section pageTop">
+        <div className="container tierList">
+          <div className="pageIntro">
+            <span className="eyebrow">Thank you</span>
+            <h1>Our Sponsors</h1>
+            <p>
+              These businesses and people make the Ammoknights possible.
+              Sponsors are grouped by what they've given in the last 12 months.
+            </p>
+          </div>
 
-          const low = Number(
-            numbers[0].replace(/[$,]/g, "")
-          )
+          {sortedLevels.map((level) => {
+            const numbers = level.amount.match(/\$[\d,]+/g)
 
-          const high = level.title
-            ? Infinity
-            : Number(
-              numbers[1].replace(/[$,]/g, "")
-            )
+            const low = Number(numbers[0].replace(/[$,]/g, ""))
 
-          const levelSponsors = sponsors
-            .filter((sponsor) => {
-              const amount = Number(sponsor.amountDonated)
+            const high = level.title
+              ? Infinity
+              : Number(numbers[1].replace(/[$,]/g, ""))
 
-              return amount >= low && amount <= high
-            })
-            .sort(
-              (a, b) =>
-                Number(b.amountDonated) -
-                Number(a.amountDonated)
-            )
+            const levelSponsors = sponsors
+              .filter((sponsor) => {
+                const amount = Number(sponsor.amountDonated)
+                return amount >= low && amount <= high
+              })
+              .sort((a, b) => Number(b.amountDonated) - Number(a.amountDonated))
 
-          return (
-            <div
-              key={level.name}
-              style={{ backgroundColor: level.color }}
-              className={`sponsorTier ${level.name
-                .toLowerCase()
-                .replace(/\s+/g, "-")}`}
-            >
-              <h2>{level.name}</h2>
+            return (
+              <div
+                key={level.name}
+                style={{ "--tier": level.color }}
+                className="card sponsorTier"
+              >
+                <div className="tierHeader">
+                  <div>
+                    <span className="tierBadge">{level.name}</span>
+                    <p className="sponsorDescription">{level.description}</p>
+                  </div>
+                  <span className="sponsorRange">{level.amount}</span>
+                </div>
 
-              <p className="sponsorRange">
-                {level.amount}
-              </p>
+                {levelSponsors.length > 0 ? (
+                  <div className="sponsors">
+                    {levelSponsors.map((sponsor) => (
+                      <a
+                        href={sponsor.websiteUrl || undefined}
+                        className="sponsor"
+                        key={sponsor.id}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <div className="sponsorLogo">
+                          {sponsor.logo
+                            ? <img src={sponsor.logo} alt={sponsor.name} />
+                            : <span className="nameLogo">{sponsor.name}</span>}
+                        </div>
 
-              <p className="sponsorDescription">
-                {level.description}
-              </p>
-
-              <div className="sponsors">
-                {levelSponsors.map((sponsor) => (
-                  <a
-                    href={sponsor.websiteUrl || undefined}
-                    className="sponsor"
-                    key={sponsor.id}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <div className="sponsorLogo">
-                      {sponsor.logo ?
-                        <img
-                          src={sponsor.logo}
-                          alt={sponsor.name}
-                        />
-                        :
-                        <h2 className="nameLogo">{sponsor.name}</h2>
-                      }
-                    </div>
-
-                    <span className="sponsorAmount">
-                      ${sponsor.amountDonated.toLocaleString()}
-                      {' -- '}
-                      {{ SERVICE: "Service", MIXED: "Cash & Service" }[sponsor.donationType] ?? "Cash"}
-                    </span>
-                  </a>
-                ))}
+                        <span className="sponsorAmount">
+                          ${sponsor.amountDonated.toLocaleString()}
+                          {" · "}
+                          {{ SERVICE: "Service", MIXED: "Cash & Service" }[sponsor.donationType] ?? "Cash"}
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                ) : (
+                  <Link to="/sponsors/become" className="emptyTier">
+                    This spot is open. Become our {level.title ? "Title Sponsor" : `first ${level.name} sponsor`} →
+                  </Link>
+                )}
               </div>
-            </div>
-          )
-        })}
-      </div>
-    </>
+            )
+          })}
+        </div>
+      </section>
+
+      <Footer />
+    </main>
   )
 }

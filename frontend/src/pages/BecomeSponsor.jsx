@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { useEffect } from "react"
 import Header from "../components/Header"
+import Footer from "../components/Footer"
 import sponsorshipLevels from "../sponsorTiers"
 import { Link } from "react-router"
 
@@ -52,242 +53,188 @@ const BecomeSponsor = () => {
     }
   }
 
-  return (
-    <div className="sponsorPage">
-      <Header position="sticky" />
+  // Pick a level and jump down to the sign-up form
+  const chooseLevel = (name) => {
+    setSelectedLevel(name)
+    document.getElementById("sponsor-signup")?.scrollIntoView({ behavior: "smooth" })
+  }
 
-      <section className="sponsorHero">
-        <div className="sponsorHeroContent">
-          <span className="sponsorEyebrow">AMMOKNIGHTS ROBOTICS</span>
+  return (
+    <main className="page">
+      <Header />
+
+      <section className="pageHero">
+        <div className="pageHeroContent">
+          <span className="eyebrow">Ammoknights Robotics</span>
 
           <h1>
             Help Us Build
-            <span> The Future.</span>
+            <span className="accent"> The Future.</span>
           </h1>
 
-          <p>
+          <p className="lead">
             Your support gives local students the opportunity to build robots,
             develop real-world skills, compete at the highest level, and
             discover a future in STEM.
           </p>
 
-          <div className="heroButtons">
-            <Link to="/sponsors/why-become" className="sponsorPrimaryButton">
-              See Your Impact
-            </Link>
-          </div>
-        </div>
-
-        <div className="heroStats">
-          <div className="heroStat">
-            <strong>$6,300+</strong>
-            <span>Annual registration</span>
+          <div className="buttonRow">
+            <a href="#sponsorship-levels" className="btn">Choose a Level</a>
+            <Link to="/sponsors/why-become" className="btn secondary">See Your Impact</Link>
           </div>
 
-          <div className="heroStat">
-            <strong>$3,000+</strong>
-            <span>Per additional regional registration</span>
-          </div>
+          <div className="statRow">
+            <div className="stat">
+              <strong>$6,300+</strong>
+              <span>Annual registration</span>
+            </div>
 
-          <div className="heroStat">
-            <strong>~$5,000</strong>
-            <span>Typical robot parts</span>
-          </div>
+            <div className="stat">
+              <strong>$3,000+</strong>
+              <span>Registration per extra regional</span>
+            </div>
 
-          <div className="heroStat">
-            <strong>$0</strong>
-            <span>Student Cost Goal</span>
+            <div className="stat">
+              <strong>~$5,000</strong>
+              <span>Base robot parts</span>
+            </div>
+
+            <div className="stat">
+              <strong>$0</strong>
+              <span>Student cost goal</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <section
-        className="sponsorSection levelsSection"
-        id="sponsorship-levels"
-      >
-        <div className="sectionHeading">
-          <span>SPONSORSHIP OPPORTUNITIES</span>
-          <h2>Choose Your Level</h2>
-          <p>
-            Every sponsor helps us keep robotics free and accessible to local
-            youth. Higher sponsorship levels provide additional recognition
-            and opportunities to connect with our team.
-          </p>
+      <section className="section" id="sponsorship-levels">
+        <div className="container">
+          <div className="sectionHeading">
+            <span className="eyebrow">Sponsorship opportunities</span>
+            <h2>Choose Your Level</h2>
+            <p>
+              Every sponsor helps us keep robotics free and accessible to local
+              youth. Higher sponsorship levels provide additional recognition
+              and opportunities to connect with our team.
+            </p>
+          </div>
+
+          <div className="grid cols-3">
+            <article className="card hover tierCard">
+              <div className="tierCardTop">
+                <span className="tierIcon">♞</span>
+                <h3>Custom Donation</h3>
+                <strong>Any Amount</strong>
+                <p>
+                  Every contribution helps! Support our team with a
+                  smaller cash donation or an item donation.
+                </p>
+              </div>
+
+              <ul className="checkList">
+                <li>Donate any amount of money</li>
+                <li>Donate equipment, materials, or other items</li>
+                <li>Every contribution makes a difference</li>
+              </ul>
+
+              <button type="button" className="btn secondary full" onClick={() => chooseLevel("Custom")}>
+                Make a Donation
+              </button>
+            </article>
+
+            {sponsorshipLevels.map((level) => (
+              <article
+                key={level.name}
+                className={`card hover tierCard${level.featured || level.title ? " featured" : ""}${level.title ? " wide" : ""}`}
+              >
+                {level.featured && <span className="badge">Featured</span>}
+                {level.title && <span className="badge">One per season</span>}
+
+                <div className="tierCardTop">
+                  <span className="tierIcon">{level.title ? "👑" : "♞"}</span>
+                  <h3>{level.name}</h3>
+                  <strong>{level.amount}</strong>
+                  <p>{level.description}</p>
+                </div>
+
+                <ul className="checkList">
+                  {level.benefits.map((benefit) => (
+                    <li key={benefit}>{benefit}</li>
+                  ))}
+                </ul>
+
+                <button
+                  type="button"
+                  className={`btn full${level.featured || level.title ? "" : " secondary"}`}
+                  onClick={() => chooseLevel(level.name)}
+                >
+                  Choose {level.name}
+                </button>
+              </article>
+            ))}
+          </div>
         </div>
+      </section>
 
-        <div className="sponsorLevels">
-          <article className="sponsorCard customDonationCard">
-            <div className="sponsorCardTop">
-              <span className="sponsorRank">♞</span>
-
-              <h3>Custom Donation</h3>
-
-              <strong>Any Amount</strong>
-
+      <section className="section alt" id="sponsor-signup">
+        <div className="container split top">
+          <div>
+            <div className="sectionHeading left">
+              <span className="eyebrow">Become a sponsor</span>
+              <h2>Join the Team.</h2>
               <p>
-                Every contribution helps! Support our team with a
-                smaller cash donation or an item donation.
+                Interested in supporting the Ammoknights? Fill out the form and
+                we'll get in touch with you about your sponsorship.
               </p>
             </div>
 
-            <div className="benefits">
-              <div className="benefit">
-                <span>✓</span>
-                <p>Donate any amount of money</p>
-              </div>
-
-              <div className="benefit">
-                <span>✓</span>
-                <p>Donate equipment, materials, or other items</p>
-              </div>
-
-              <div className="benefit">
-                <span>✓</span>
-                <p>Every contribution makes a difference</p>
-              </div>
-            </div>
-
-            <button
-              className="chooseSponsorButton"
-              onClick={() => {
-                setSelectedLevel("Custom")
-
-                document
-                  .getElementById("sponsor-signup")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }}
-            >
-              Make a Donation
-            </button>
-          </article>
-          {sponsorshipLevels.map((level) => (
-            <article
-              className={`sponsorCard ${level.featured ? "featuredSponsor" : ""
-                } ${level.title ? "titleSponsor" : ""}`}
-              key={level.name}
-            >
-              {level.featured && (
-                <div className="popularBadge">FEATURED</div>
-              )}
-
-              {level.title && (
-                <div className="titleBadge">ONE PER SEASON</div>
-              )}
-
-              <div className="sponsorCardTop">
-                <span className="sponsorRank">
-                  {level.title ? "👑" : "♞"}
-                </span>
-
-                <h3>{level.name}</h3>
-                <strong>{level.amount}</strong>
-
-                <p>{level.description}</p>
-              </div>
-
-              <div className="benefits">
-                {level.benefits.map((benefit, index) => (
-                  <div className="benefit" key={index}>
-                    <span>✓</span>
-                    <p>{benefit}</p>
-                  </div>
-                ))}
-              </div>
-
-              <button
-                className="chooseSponsorButton"
-                onClick={() => {
-                  setSelectedLevel(level.name)
-                  document
-                    .getElementById("sponsor-signup")
-                    ?.scrollIntoView({ behavior: "smooth" })
-                }}
-              >
-                Choose {level.name}
-              </button>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="sponsorSection signupSection" id="sponsor-signup">
-        <div className="signupContainer">
-          <div className="signupIntro">
-            <span>BECOME A SPONSOR</span>
-
-            <h2>Join the Team.</h2>
-
-            <p>
-              Interested in supporting the Ammoknights? Fill out the form and
-              we'll get in touch with you about your sponsorship.
-            </p>
-
-            <div className="contactInfo">
+            <div className="card">
               <h3>Sponsor Contact</h3>
               <p>
                 <strong>Team Email</strong>
                 <br />
-                <a href="mailto:First1566Ammoknights@gmail.com">First1566Ammoknights@gmail.com</a>
+                <a className="textLink" href="mailto:First1566Ammoknights@gmail.com">First1566Ammoknights@gmail.com</a>
               </p>
 
-              <p className="nonprofitText">
+              <p className="smallPrint">
                 Donations are made through the{" "}
                 <strong>Rocky Mountain Robotics Coalition</strong>, a
                 501(c)(3) organization.
               </p>
 
-              <p className="nonprofitText">
+              <p className="smallPrint">
                 We are also on the Schwab Donor Advised Fund (DAF).
               </p>
             </div>
           </div>
 
-          <form className="sponsorForm" onSubmit={handleSubmit}>
-            <div className="formHeader">
-              <span>SPONSORSHIP OFFER</span>
+          <form className="card form" onSubmit={handleSubmit}>
+            <div>
+              <span className="eyebrow">Sponsorship offer</span>
               <h3>Tell Us About Your Business</h3>
             </div>
 
-            <div className="formGrid">
+            <div className="formRow">
               <label>
                 Business Name
-                <input
-                  type="text"
-                  name="businessName"
-                  placeholder="Your business"
-                  required
-                />
+                <input type="text" name="businessName" placeholder="Your business" required />
               </label>
 
               <label>
                 Contact Name
-                <input
-                  type="text"
-                  name="contactName"
-                  placeholder="Your name"
-                  required
-                />
+                <input type="text" name="contactName" placeholder="Your name" required />
               </label>
             </div>
 
-            <div className="formGrid">
+            <div className="formRow">
               <label>
                 Email
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="you@business.com"
-                  required
-                />
+                <input type="email" name="email" placeholder="you@business.com" required />
               </label>
 
               <label>
                 Phone
-                <input
-                  type="tel"
-                  name="phone"
-                  placeholder="(208) 555-5555"
-                />
+                <input type="tel" name="phone" placeholder="(208) 555-5555" />
               </label>
             </div>
 
@@ -313,35 +260,28 @@ const BecomeSponsor = () => {
 
             <label>
               Business Website
-              <input
-                type="url"
-                name="website"
-                placeholder="https://yourbusiness.com"
-              />
+              <input type="url" name="website" placeholder="https://yourbusiness.com" />
             </label>
 
             <label>
               Message
-              <textarea
-                name="message"
-                rows="5"
-                placeholder="Tell us anything you'd like us to know..."
-              />
+              <textarea name="message" rows="5" placeholder="Tell us anything you'd like us to know..." />
             </label>
 
-            <button type="submit" className="submitSponsorButton">
-              Submit Sponsorship Offer
-              <span>→</span>
+            <button type="submit" className="btn full">
+              Submit Sponsorship Offer →
             </button>
 
-            <p className="formDisclaimer">
+            <p className="formNote">
               Submitting this form does not process a payment. A team member
               will contact you with the next steps to complete your sponsorship. All donations are tax deductible through the Rocky Mountain Robotics Coalition, a 501(c)(3) organization.
             </p>
           </form>
         </div>
       </section>
-    </div>
+
+      <Footer />
+    </main>
   )
 }
 
