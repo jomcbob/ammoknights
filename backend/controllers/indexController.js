@@ -1,4 +1,5 @@
 import { prisma } from "../lib/prisma.js"
+import { replaceMedia, deleteUnusedMedia } from "../lib/cloudinary.js"
 import { parseId, parseSponsorInput, parseDonationInput } from "../lib/validate.js"
 
 // The public site places sponsors in tiers by how much they gave in this many recent months
@@ -124,7 +125,10 @@ const updateSponsor = async (req, res) => {
   if (error) return res.status(400).json({ error })
 
   try {
+    const before = await prisma.sponsor.findUnique({ where: { id }, select: { logo: true } })
     const sponsor = await prisma.sponsor.update({ where: { id }, data })
+    // Remove the old file from Cloudinary if it was replaced
+    replaceMedia(before?.logo, sponsor.logo)
     return res.status(200).json(sponsor)
   } catch (error) {
     if (isNotFound(error)) return res.status(404).json({ error: "Sponsor not found" })
@@ -138,7 +142,8 @@ const deleteSponsor = async (req, res) => {
   if (!id) return res.status(400).json({ error: "Invalid sponsor id" })
 
   try {
-    await prisma.sponsor.delete({ where: { id } })
+    const deleted = await prisma.sponsor.delete({ where: { id } })
+    deleteUnusedMedia(deleted.logo)
     return res.status(204).end()
   } catch (error) {
     if (isNotFound(error)) return res.status(404).json({ error: "Sponsor not found" })

@@ -1,4 +1,5 @@
 import { prisma } from "../lib/prisma.js"
+import { replaceMedia, deleteUnusedMedia } from "../lib/cloudinary.js"
 import { parseId, parseSectionInput } from "../lib/validate.js"
 import { serverError, isNotFound } from "./indexController.js"
 
@@ -65,7 +66,10 @@ const updateSection = async (req, res) => {
   if (error) return res.status(400).json({ error })
 
   try {
+    const before = await prisma.section.findUnique({ where: { id }, select: { image: true } })
     const section = await prisma.section.update({ where: { id }, data })
+    // Remove the old file from Cloudinary if it was replaced
+    replaceMedia(before?.image, section.image)
     return res.status(200).json(section)
   } catch (error) {
     if (isNotFound(error)) return res.status(404).json({ error: "Section not found" })
@@ -78,7 +82,8 @@ const deleteSection = async (req, res) => {
   if (!id) return res.status(400).json({ error: "Invalid section id" })
 
   try {
-    await prisma.section.delete({ where: { id } })
+    const deleted = await prisma.section.delete({ where: { id } })
+    deleteUnusedMedia(deleted.image)
     return res.status(204).end()
   } catch (error) {
     if (isNotFound(error)) return res.status(404).json({ error: "Section not found" })

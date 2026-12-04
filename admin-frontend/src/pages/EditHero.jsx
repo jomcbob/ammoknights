@@ -2,11 +2,7 @@ import { useEffect, useState } from "react"
 import { getHero } from "../api_calls/get"
 import { updateHero } from "../api_calls/patch"
 import uploadImage, { uploadVideo } from "../utils/uploadImage"
-import siteImage from "../utils/siteImage"
 import { formatDateTime } from "../utils/dates"
-
-// The video that ships with the website, in case you want to go back to it
-const DEFAULT_VIDEO = "/hero-gameplay.mp4"
 
 const formatSize = (bytes) =>
   bytes >= 1024 * 1024 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : `${Math.ceil(bytes / 1024)} KB`
@@ -125,15 +121,10 @@ const EditHero = () => {
     setSaving(false)
   }
 
-  const useDefaultVideo = () => {
-    setVideoFile(null)
-    setVideoPreview(null)
-    setVideoLink(DEFAULT_VIDEO)
-  }
 
   // What the hero will look like after saving
-  const previewVideo = videoPreview || siteImage(videoLink.trim() || hero?.videoUrl)
-  const previewPoster = posterPreview || siteImage(posterUrl)
+  const previewVideo = videoPreview || videoLink.trim() || hero?.videoUrl
+  const previewPoster = posterPreview || posterUrl
 
   return (
     <main className="addSponsorPage">
@@ -221,7 +212,7 @@ const EditHero = () => {
                 <input
                   id="hero-link"
                   type="text"
-                  placeholder="https://... or /hero-gameplay.mp4"
+                  placeholder="https://..."
                   value={videoLink}
                   onChange={(e) => {
                     setVideoLink(e.target.value)
@@ -231,11 +222,6 @@ const EditHero = () => {
                 />
               </div>
 
-              {hero.videoUrl !== DEFAULT_VIDEO && (
-                <button type="button" className="textButton" onClick={useDefaultVideo}>
-                  Go back to the original gameplay video
-                </button>
-              )}
 
               <p className="fieldHint inline">
                 Tip: keep it short and under ~10MB so the home page loads quickly. The video plays muted and on a loop.
