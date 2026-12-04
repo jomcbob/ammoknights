@@ -1,8 +1,8 @@
 import { useState } from "react"
 
 const Dropdown = ({ children, options, pageSide }) => {
-  if (!options || options.length == 0) return children
   const [isOpen, setIsOpen] = useState(false)
+  if (!options || options.length === 0) return children
 
   return (
     <div

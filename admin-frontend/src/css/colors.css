@@ -1,0 +1,37 @@
+/*
+ * Admin panel colors ("Clean Light").
+ * Every color in the other stylesheets comes from these variables,
+ * so to change the look, change the values here.
+ */
+:root {
+  --page-bg: #F4F6F8;
+  --sidebar-bg: #0B2942;
+  --sidebar-text: #D6DCE0;
+  --sidebar-muted: #9FB0BF;
+  --sidebar-hover: #12385A;
+  --sidebar-active: #7CC0EE;
+  --surface: #FFFFFF;
+  --surface-2: #F7F9FA;
+  --border: #DDE3E8;
+  --border-soft: #EDF0F3;
+  --border-strong: #C3CCD4;
+  --text: #14202B;
+  --text-soft: #2E3C48;
+  --text-muted: #5F6E7A;
+  --text-faint: #9AA6B0;
+  --accent: #155A8A;
+  --accent-hover: #1E73AD;
+  --accent-text: #FFFFFF;
+  --accent-soft: #E3EEF6;
+  --focus: #1E73AD;
+  --danger: #C0392B;
+  --danger-text: #A12A1E;
+  --danger-soft: #FDECEA;
+  --thumb-text: #14202B;
+
+  /* Behind sponsor logos: mid steel blue so both white and dark logos stay visible */
+  --logo-bg: #8FA8BE;
+  --shadow: 0 4px 16px rgba(20, 32, 43, 0.06);
+  --color-scheme: light;
+  color-scheme: light;
+}

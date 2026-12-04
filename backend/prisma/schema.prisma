@@ -13,27 +13,78 @@ enum DonationType {
 }
 
 model Sponsor {
-  id            Int      @id @default(autoincrement())
-  name          String
-  email         String
-  createdAt     DateTime @default(now())
-  logo          String
-  amountDonated Int      @default(0)
-  websiteUrl    String   @default("")
-  donationType  DonationType @default(CASH)
+  id         Int           @id @default(autoincrement())
+  name       String
+  email      String
+  createdAt  DateTime      @default(now())
+  logo       String
+  websiteUrl String        @default("")
+  donations  Donation[]
+  notes      SponsorNote[]
+}
+
+// One gift from a sponsor. A sponsor can donate many times.
+model Donation {
+  id          Int          @id @default(autoincrement())
+  sponsorId   Int
+  sponsor     Sponsor      @relation(fields: [sponsorId], references: [id], onDelete: Cascade)
+  amount      Int
+  type        DonationType @default(CASH)
+  donatedAt   DateTime     @default(now())
+  // Optional details, e.g. what service or items were given
+  description String       @default("")
+  createdAt   DateTime     @default(now())
+
+  @@index([sponsorId])
+  @@index([donatedAt])
+}
+
+// Private admin notes about a sponsor
+model SponsorNote {
+  id        Int      @id @default(autoincrement())
+  sponsorId Int
+  sponsor   Sponsor  @relation(fields: [sponsorId], references: [id], onDelete: Cascade)
+  body      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([sponsorId])
 }
 
 model Mentor {
-  id           Int    @id @default(autoincrement())
+  id           Int      @id @default(autoincrement())
   name         String
   bio          String
-  timeWithTeam Int    @default(1)
+  // Year they started mentoring; years with the team is calculated from this
+  startYear    Int
+  // true = mentoring now (shown on the website), false = past mentor
+  isCurrent    Boolean  @default(true)
+  photo        String   @default("")
+  createdAt    DateTime @default(now())
 }
 
+// A "heading + text + photo" block on the home page.
+// Sections are shown in position order, and the photo side alternates.
 model Section {
-  id       Int     @id @default(autoincrement())
-  title    String
-  content  String?
-  image    String
-  position Int     @default(0)
+  id        Int      @id @default(autoincrement())
+  title     String
+  // Paragraphs are separated by a blank line
+  content   String   @default("")
+  image     String   @default("")
+  imageAlt  String   @default("")
+  position  Int      @default(0)
+  // Hidden sections are kept but not shown on the website
+  isVisible Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// The video at the top of the home page. There is only ever one row (id 1).
+model Hero {
+  id        Int      @id @default(1)
+  // A full URL (uploaded) or a path in the website's public folder, e.g. /hero-gameplay.mp4
+  videoUrl  String
+  // Optional image shown while the video loads
+  posterUrl String   @default("")
+  updatedAt DateTime @updatedAt
 }

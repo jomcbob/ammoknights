@@ -1,16 +1,19 @@
-import { motion } from "motion/react"
+import { motion, useTransform, useScroll } from "motion/react"
 import { Link } from "react-router"
-import { useTransform, useScroll } from "framer-motion"
 import Header from "../components/Header"
-import mentors from "../mentors"
 import Footer from "../components/Footer"
 import SponsorCarousel from "../components/SponsorCarousel"
 import { useEffect, useState } from "react"
 import RobotViewer from "../components/RobotViewer"
+import { getHero, getMentors, getSections } from "../api_calls/get"
+import HomeSection from "../components/HomeSection"
 
 export default function App() {
   const { scrollYProgress } = useScroll()
   const [mentor, setMentor] = useState(0)
+  const [mentors, setMentors] = useState([])
+  const [sections, setSections] = useState([])
+  const [hero, setHero] = useState(null)
 
   useEffect(() => {
     window.scrollTo({
@@ -18,6 +21,22 @@ export default function App() {
       left: 0,
       behavior: "smooth",
     })
+
+    getMentors()
+      .then(setMentors)
+      .catch((error) => console.error("Failed to load mentors:", error))
+
+    getHero()
+      .then(setHero)
+      .catch((error) => {
+        console.error("Failed to load hero video:", error)
+        // Fall back to the video that ships with the site
+        setHero({ videoUrl: "/hero-gameplay.mp4", posterUrl: "" })
+      })
+
+    getSections()
+      .then(setSections)
+      .catch((error) => console.error("Failed to load sections:", error))
   }, [])
 
   const scale = useTransform(
@@ -37,15 +56,19 @@ export default function App() {
       <Header headerIsShown={false} />
       <section className="hero">
 
-        <video
-          className="heroVideo"
-          autoPlay
-          muted
-          loop
-          playsInline
-        >
-          <source src="/hero-gameplay.mp4" type="video/mp4" />
-        </video>
+        {hero && (
+          <video
+            // key makes the browser load the new file if the video changes
+            key={hero.videoUrl}
+            className="heroVideo"
+            src={hero.videoUrl}
+            poster={hero.posterUrl || undefined}
+            autoPlay
+            muted
+            loop
+            playsInline
+          />
+        )}
 
         <div className="heroText">
           <motion.h1
@@ -79,41 +102,10 @@ export default function App() {
         <RobotViewer />
       </section>
 
-      {/* About / What We Do */}
-      <section className="sectionLight introduction">
-        <h2 className="header">What We Do</h2>
-
-        <div className="content">
-          <p>
-            We are an Idaho Falls–based FIRST Robotics Competition team made up of students, mentors,
-            and sponsors from Idaho Falls and the surrounding communities.
-            Every year, we take on a new challenge: designing, building, programming, and competing with a robot from the ground up.
-            You can think of us like a sports team—but instead of a ball, we have a robot. Our competitions combine engineering, teamwork, strategy, and creativity,
-            giving students the opportunity to put what they learn into practice.
-            Before competition season begins, our team spends time developing the skills we need to succeed.
-            Students learn 3D design, programming, electronics, mechanical design, fabrication, machining, driving, and how to safely use a variety of tools and equipment.
-          </p>
-          <img src="/teamphotos/banner.jpg" alt="" />
-        </div>
-
-      </section>
-
-      <section className="sectionLight introduction">
-        <h2 className="header">Our Team's Mission:</h2>
-        <div className="content">
-          <img src="/teamphotos/pit.jpg" alt="" />
-
-          <div>
-            We aim to provide a safe and welcoming environment for high-school-aged students interested in STEM and STEAM, and to help them compete well and have character building opportunities that may not be available to them in traditional extracurricular activities.
-            <br />
-            We seek to create a culture that supports STEM development in SE Idaho. We reach out to the community to collect and provide access to professional tools, training and materials and then use these to solve exciting and engaging engineering problems.
-            <br />
-            We work to provide support, training, knowledge and experience that will prepare students to become independent and active participants in their community. They learn to think through and identify challenges, and gain the confidence to develop and implement solutions. A skill applicable to all aspects of life.
-            <br />
-            By learning business and engineering principles students will leave our program armed to be leaders, active decision makers, and problem solvers.
-          </div>
-        </div>
-      </section>
+      {/* Editable sections from the admin site. The photo side alternates: text first, then photo first, ... */}
+      {sections.map((section, index) => (
+        <HomeSection key={section.id} section={section} imageFirst={index % 2 === 1} />
+      ))}
 
       <section className="light-blue carousel">
         <div className="reviewCarousel">
@@ -128,53 +120,57 @@ export default function App() {
         </div>
       </section>
 
-      <section className="sectionLight mentorCarousel">
-        <h2 className="header">Meet Our Mentors</h2>
-        <div className="mentorViewport">
-          <div
-            className="mentorTrack"
-            style={{ transform: `translateX(${mentor * -100}%)` }}
-          >
-            {mentors.map((mentor, i) => (
-              <div key={i} className="mentor">
-                <img src="/teamphotos/mentors.jpg" alt={mentor.name} />
+      {mentors.length > 0 && (
+        <section className="sectionLight mentorCarousel">
+          <h2 className="header">Meet Our Mentors</h2>
+          <div className="mentorViewport">
+            <div
+              className="mentorTrack"
+              style={{ transform: `translateX(${mentor * -100}%)` }}
+            >
+              {mentors.map((mentor) => (
+                <div key={mentor.id} className="mentor">
+                  <img src={mentor.photo || "/teamphotos/mentors.jpg"} alt={mentor.name} />
 
-                <div className="mentorInfo">
-                  <h3>{mentor.name}</h3>
+                  <div className="mentorInfo">
+                    <h3>{mentor.name}</h3>
 
-                  <p className="mentorYears">
-                    <strong>{mentor.timeWithTeam}</strong> years with the team
-                  </p>
+                    <p className="mentorYears">
+                      {mentor.yearsWithTeam === 0
+                        ? <>First year with the team</>
+                        : <><strong>{mentor.yearsWithTeam}</strong> {mentor.yearsWithTeam === 1 ? "year" : "years"} with the team</>}
+                    </p>
 
-                  <p className="mentorBio">
-                    "{mentor.bio}"
-                  </p>
+                    <p className="mentorBio">
+                      "{mentor.bio}"
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
 
-        <div className="cycleMentorCardButtons">
-          <button
-            disabled={mentor === 0}
-            onClick={() =>
-              setMentor(prev => Math.max(prev - 1, 0))
-            }
-          >
-            <img src="/arrow-left.svg" alt="previous mentor" />
-          </button>
-          <button
-            // plus one because mentor is 0 indexed and arr.length is not
-            disabled={mentor + 1 === mentors.length}
-            onClick={() =>
-              setMentor(prev => Math.min(prev + 1, mentors.length - 1))
-            }
-          >
-            <img src="/arrow-right.svg" alt="next mentor" />
-          </button>
-        </div>
-      </section>
+          <div className="cycleMentorCardButtons">
+            <button
+              disabled={mentor === 0}
+              onClick={() =>
+                setMentor(prev => Math.max(prev - 1, 0))
+              }
+            >
+              <img src="/arrow-left.svg" alt="previous mentor" />
+            </button>
+            <button
+              // plus one because mentor is 0 indexed and arr.length is not
+              disabled={mentor + 1 === mentors.length}
+              onClick={() =>
+                setMentor(prev => Math.min(prev + 1, mentors.length - 1))
+              }
+            >
+              <img src="/arrow-right.svg" alt="next mentor" />
+            </button>
+          </div>
+        </section>
+      )}
 
       <Footer />
     </>

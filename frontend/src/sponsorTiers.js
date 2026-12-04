@@ -80,6 +80,6 @@ const sponsorshipLevels = [
       "Unique trophy designed by our CAD team",
     ],
   },
-];
+]
 
 export default sponsorshipLevels

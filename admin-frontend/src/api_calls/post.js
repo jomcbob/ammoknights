@@ -1,34 +1,28 @@
+import apiFetch from "./client"
 
+// sponsor: { name, email, logo, websiteUrl, donation?: { amount, type, donatedAt, description } }
+const addSponsor = (sponsor) =>
+  apiFetch("/sponsors", { method: "POST", body: sponsor })
 
-const addSponsor = async (name, email, logo, amountDonated, websiteUrl) => {
-  try {
-    const response = await fetch("http://localhost:3000/sponsors", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        name,
-        email,
-        logo,
-        amountDonated,
-        websiteUrl
-      }),
-    })
+// donation: { amount, type, donatedAt, description }
+const addDonation = (sponsorId, donation) =>
+  apiFetch(`/sponsors/${sponsorId}/donations`, { method: "POST", body: donation })
 
-    const data = await response.json()
+const addNote = (sponsorId, body) =>
+  apiFetch(`/sponsors/${sponsorId}/notes`, { method: "POST", body: { body } })
 
-    if (!response.ok) {
-      throw new Error(data.error || "Failed to add sponsor")
-    }
+// mentor: { name, bio, startYear, isCurrent, photo }
+const addMentor = (mentor) =>
+  apiFetch("/mentors", { method: "POST", body: mentor })
 
-    return response.ok
-  } catch (error) {
-    console.log(error)
-    return false
-  }
-}
+// section: { title, content, image, imageAlt, isVisible }. New sections go at the bottom.
+const addSection = (section) =>
+  apiFetch("/sections", { method: "POST", body: section })
 
 export {
-  addSponsor
+  addSection,
+  addSponsor,
+  addMentor,
+  addDonation,
+  addNote,
 }
