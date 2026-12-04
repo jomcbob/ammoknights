@@ -1,0 +1,672 @@
+/* =========================================================
+   SHARED BUILDING BLOCKS
+   Use these to build pages. See STYLE_GUIDE.md for examples.
+   Colors, spacing and sizes come from the variables in globle.css.
+========================================================= */
+
+
+/* ---------- Page structure ---------- */
+
+/* Wrap every page in <main className="page"> */
+.page {
+  min-height: 100vh;
+  background: var(--page-bg);
+}
+
+/* Add to the first section of a page that has no hero, so it clears the floating header */
+.pageTop {
+  padding-top: 9rem;
+}
+
+/* Centers content at the standard width */
+.container {
+  width: 100%;
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
+.container.narrow {
+  max-width: 800px;
+}
+
+/* A full-width band of the page. Add "alt" or "blue" for a different background. */
+.section {
+  position: relative;
+  padding: var(--section-y) var(--page-x);
+}
+
+.section.alt {
+  background: var(--section-alt-bg);
+}
+
+.section.blue {
+  background:
+    radial-gradient(circle at 50% 0%,
+      color-mix(in srgb, var(--blue-600) 35%, transparent),
+      transparent 60%),
+    var(--blue-900);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+
+/* ---------- Text ---------- */
+
+/* Small uppercase label above a heading */
+.eyebrow {
+  display: block;
+  margin-bottom: 0.75rem;
+
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Blue part of a two-tone heading: <h2>What is <span className="accent">FIRST?</span></h2> */
+.accent {
+  color: var(--accent);
+}
+
+/* Larger intro paragraph */
+.lead {
+  color: var(--text-soft);
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+/* Long text: comfortable size with space between paragraphs */
+.prose p {
+  font-size: 1.1rem;
+  line-height: 1.75;
+}
+
+.prose p+p {
+  margin-top: 1.25rem;
+}
+
+/* Inline link with an arrow, e.g. "Learn more →" */
+.textLink {
+  color: var(--accent);
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.textLink:hover {
+  color: var(--text);
+}
+
+
+/* ---------- Headings for a section ---------- */
+
+/* Eyebrow + h2 + paragraph, centered. Add "left" to align left. */
+.sectionHeading {
+  max-width: 720px;
+  margin: 0 auto 3.5rem;
+  text-align: center;
+}
+
+.sectionHeading.left {
+  margin-left: 0;
+  text-align: left;
+}
+
+.sectionHeading h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.sectionHeading p {
+  margin-top: 1.25rem;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+/* Title block at the top of a simple page (no hero) */
+.pageIntro {
+  max-width: 720px;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.pageIntro h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  letter-spacing: -0.035em;
+}
+
+.pageIntro p {
+  margin-top: 1.25rem;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+
+/* ---------- Page hero (big title area at the top of a page) ---------- */
+
+.pageHero {
+  position: relative;
+  min-height: min(85vh, 820px);
+  padding: 9rem var(--page-x) 5rem;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  background:
+    radial-gradient(circle at 75% 40%,
+      color-mix(in srgb, var(--blue-700) 55%, transparent),
+      transparent 40%),
+    var(--page-bg);
+  border-bottom: 1px solid var(--border);
+
+  overflow: hidden;
+}
+
+/* Centered version */
+.pageHero.center {
+  align-items: center;
+  text-align: center;
+
+  background:
+    radial-gradient(circle at 50% 50%,
+      color-mix(in srgb, var(--blue-500) 30%, transparent) 0%,
+      transparent 65%),
+    var(--blue-900);
+}
+
+.pageHeroContent {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
+.pageHeroContent>* {
+  max-width: 820px;
+}
+
+.pageHero.center .pageHeroContent>* {
+  margin-inline: auto;
+}
+
+/* Let a centered hero's title use the full width */
+.pageHero.center .pageHeroContent>h1 {
+  max-width: none;
+}
+
+.pageHero h1 {
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+/* Blue second line of a hero title */
+.pageHero h1 .accent {
+  display: block;
+}
+
+.pageHero.center h1 .accent {
+  display: inline;
+}
+
+.pageHero .lead {
+  max-width: 640px;
+  margin-top: 1.5rem;
+  font-size: 1.2rem;
+}
+
+/* Optional background photo: <img className="pageHeroImage" /> */
+.pageHeroImage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  width: 100%;
+  height: 100%;
+  max-width: none;
+
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Darkens the photo so the text stays readable */
+.pageHeroImage+.pageHeroShade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background:
+    linear-gradient(90deg,
+      color-mix(in srgb, var(--blue-900) 96%, transparent) 0%,
+      color-mix(in srgb, var(--blue-900) 85%, transparent) 40%,
+      color-mix(in srgb, var(--blue-900) 45%, transparent) 75%,
+      color-mix(in srgb, var(--blue-900) 70%, transparent) 100%);
+}
+
+
+/* ---------- Buttons ---------- */
+
+/* .btn = solid blue, .btn.secondary = outlined */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  padding: 0.85rem 1.5rem;
+
+  border: 1px solid var(--blue-600);
+  border-radius: var(--radius-sm);
+
+  background: var(--blue-600);
+  color: white;
+
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--blue-500);
+  border-color: var(--blue-500);
+  transform: translateY(-2px);
+}
+
+.btn.secondary {
+  border-color: var(--border-strong);
+  background: transparent;
+  color: var(--text);
+}
+
+.btn.secondary:hover {
+  border-color: var(--gray-400);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.btn.full {
+  width: 100%;
+}
+
+/* A row of buttons */
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.center .buttonRow,
+.buttonRow.center {
+  justify-content: center;
+}
+
+
+/* ---------- Cards ---------- */
+
+/* A bordered box. Add "hover" to lift on hover, "featured" to tint it blue. */
+.card {
+  position: relative;
+  padding: 2rem;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.card.hover {
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.card.hover:hover {
+  transform: translateY(-4px);
+  border-color: var(--blue-600);
+}
+
+.card.featured {
+  border-color: var(--blue-600);
+  background:
+    radial-gradient(circle at 100% 0%,
+      color-mix(in srgb, var(--blue-600) 35%, transparent),
+      transparent 55%),
+    var(--surface);
+}
+
+.card h3 {
+  margin-bottom: 0.6rem;
+  font-size: 1.35rem;
+}
+
+.card p {
+  line-height: 1.7;
+}
+
+/* Small rounded label, e.g. "Most Popular" */
+.badge {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+
+  border-radius: 999px;
+  background: var(--blue-600);
+  color: white;
+
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+
+/* ---------- Layouts ---------- */
+
+/* Grid of cards. Add cols-2, cols-3 or cols-4; it stacks on smaller screens. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1.5rem;
+}
+
+.grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Two columns side by side (e.g. text + photo). Add "top" to align to the top. */
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.split.top {
+  align-items: start;
+}
+
+/* A rounded photo */
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  max-height: 460px;
+
+  object-fit: cover;
+
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+/* A responsive 16:9 video embed */
+.videoFrame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: black;
+
+  overflow: hidden;
+}
+
+.videoFrame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+
+/* ---------- Forms ---------- */
+
+/* <form className="form"> with <label>Text <input /></label> inside */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.form input,
+.form select,
+.form textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  outline: none;
+  background: var(--gray-900);
+  color: var(--text);
+
+  font-size: 1rem;
+  font-weight: 400;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.form input::placeholder,
+.form textarea::placeholder {
+  color: var(--gray-400);
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue-500) 25%, transparent);
+}
+
+.formNote {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+
+/* ---------- Sponsor logo carousel (Home and Our Impact pages) ---------- */
+
+/* Put the carousel in <section className="section blue sponsorCarousel">.
+   The logos run edge to edge, so the section has no side padding. */
+.sponsorCarousel {
+  padding-inline: 0;
+  overflow: hidden;
+}
+
+.sponsorCarousel .sectionHeading,
+.sponsorCarousel .buttonRow {
+  padding-inline: var(--page-x);
+}
+
+.sponsorCarousel .sectionHeading {
+  margin-bottom: 2.5rem;
+}
+
+.sponsorCarousel .buttonRow {
+  margin-top: 2.5rem;
+}
+
+.carouselViewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Two identical halves; sliding by exactly -50% lines the second half up
+   where the first started, so the loop is seamless. */
+.carousel-track {
+  display: flex;
+  width: max-content;
+
+  animation: carouselScroll linear infinite;
+}
+
+.carousel-track:hover {
+  animation-play-state: paused;
+}
+
+.carouselSet {
+  display: flex;
+}
+
+/* Each logo carries its own spacing (not "gap"), so both halves are exactly equal */
+.sponser {
+  flex-shrink: 0;
+
+  width: 18rem;
+  height: 10rem;
+  margin-right: 1.5rem;
+  padding: 1.5rem 2rem;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: var(--radius-lg);
+  background: var(--logo-bg);
+  color: var(--blue-900);
+
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-align: center;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.sponser img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.sponser:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+
+@keyframes carouselScroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* For visitors who turn off motion: no scrolling animation, swipe instead */
+@media (prefers-reduced-motion: reduce) {
+  .carouselViewport {
+    overflow-x: auto;
+  }
+
+  .carousel-track {
+    animation: none;
+  }
+}
+
+
+/* ---------- Site footer ---------- */
+
+.siteFooter {
+  text-align: center;
+}
+
+.siteFooter .container {
+  max-width: 720px;
+}
+
+.siteFooter h2 {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+}
+
+.siteFooter p {
+  margin: 1.25rem auto 0;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 900px) {
+
+  .grid.cols-3,
+  .grid.cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .sponser {
+    width: 14rem;
+    height: 8rem;
+    margin-right: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .pageTop {
+    padding-top: 7rem;
+  }
+
+  .pageHero {
+    padding-top: 7rem;
+  }
+
+  .grid.cols-2,
+  .grid.cols-3,
+  .grid.cols-4,
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
+}

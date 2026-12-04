@@ -4,18 +4,30 @@
 
 .dropdownTrigger {
   cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.dropdownTrigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .dropdown {
+  position: absolute;
+  top: calc(100% + 0.6rem);
   z-index: 100;
-  background-color: var(--blue-900);
-  padding: 1rem;
+
+  min-width: 200px;
+  padding: 0.4rem;
+
   display: flex;
   flex-direction: column;
-  border-radius: 1rem;
-  position: absolute;
-  top: 110%;
-  border: 2px solid var(--border);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--gray-900);
+  box-shadow: var(--shadow);
+
   white-space: nowrap;
 }
 
@@ -33,14 +45,25 @@
 }
 
 .dropdownItem {
-  font-size: large;
-  cursor: pointer;
   display: flex;
 }
 
 .dropdownItem>* {
   flex-grow: 1;
-  padding: 0.4rem 0.8rem;
-  border-radius: 0.5rem;
-  color: var(--gray-100);
+  padding: 0.6rem 0.8rem;
+
+  border-radius: var(--radius-sm);
+
+  color: var(--gray-200);
+  font-size: 0.95rem;
+  font-weight: 500;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.dropdownItem>*:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
 }

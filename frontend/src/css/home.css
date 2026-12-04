@@ -1,0 +1,256 @@
+/* =========================================
+   HOME PAGE
+   Only what's unique to the home page. Sections, headings,
+   buttons, photos and the footer come from layout.css.
+========================================= */
+
+
+/* ---------- Hero video ---------- */
+
+.homeHero {
+  position: relative;
+  height: min(56vw, 85vh);
+  min-height: 420px;
+  padding: 0 var(--page-x);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  text-align: center;
+}
+
+.homeHeroVideo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.homeHero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background:
+    linear-gradient(to bottom,
+      color-mix(in srgb, var(--blue-900) 55%, transparent),
+      color-mix(in srgb, var(--blue-900) 75%, transparent) 70%,
+      var(--page-bg));
+}
+
+.homeHeroText {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.homeHeroText h1 {
+  font-size: clamp(3rem, 9vw, 8rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.homeHeroTag {
+  color: var(--gray-200);
+  font-size: clamp(0.85rem, 1.5vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.homeHeroTag:hover {
+  color: white;
+}
+
+
+/* ---------- 3D robot viewer ---------- */
+
+.robotSection {
+  padding-top: 0;
+}
+
+.robotViewer {
+  position: relative;
+
+  width: 100%;
+  height: min(75vh, 700px);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--gray-950);
+
+  overflow: hidden;
+}
+
+.vecariaCadTool {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  border: none;
+}
+
+.robotViewerOverlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  background: rgba(0, 0, 0, 0.15);
+  color: white;
+}
+
+.robotViewerOverlay span {
+  padding: 0.85rem 1.5rem;
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(12, 16, 21, 0.7);
+  backdrop-filter: blur(8px);
+
+  font-weight: 600;
+
+  transition: background-color 0.2s ease;
+}
+
+.robotViewerOverlay:hover span {
+  background: var(--blue-600);
+}
+
+.robotViewerExit {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+
+  background: rgba(12, 16, 21, 0.8);
+}
+
+
+/* ---------- Mentors ---------- */
+
+.mentorCarousel {
+  max-width: 900px;
+}
+
+.mentorViewport {
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.mentorTrack {
+  display: flex;
+  width: 100%;
+  transition: transform 0.4s ease;
+}
+
+.mentor {
+  flex: 0 0 100%;
+  width: 100%;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 50% 0%,
+      color-mix(in srgb, var(--blue-600) 30%, transparent),
+      transparent 60%),
+    var(--surface);
+}
+
+.mentor img {
+  width: 100%;
+  max-height: 60vh;
+
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.mentorInfo {
+  width: 100%;
+  margin-top: 1.5rem;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.mentorInfo h3 {
+  font-size: 1.75rem;
+}
+
+.mentorYears {
+  color: var(--text-muted);
+}
+
+.mentorYears strong {
+  color: var(--accent);
+}
+
+.mentorBio {
+  margin-top: 0.75rem;
+
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.mentorButtons {
+  margin-top: 1.5rem;
+
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.mentorButtons button {
+  width: 3rem;
+  height: 3rem;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: 1px solid var(--blue-600);
+  border-radius: 50%;
+  background: var(--blue-600);
+
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.mentorButtons button:hover:not(:disabled) {
+  background: var(--blue-500);
+}
+
+.mentorButtons button:disabled {
+  border-color: var(--border);
+  background: var(--surface);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mentorButtons button img {
+  height: 55%;
+}

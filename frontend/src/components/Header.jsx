@@ -1,66 +1,109 @@
-import { Link } from "react-router"
-import { useEffect, useState } from "react"
-import { Menu } from 'lucide-react'
+import { Link, NavLink, useLocation } from "react-router"
+import { useEffect, useRef, useState } from "react"
+import { ChevronDown, Menu, X } from "lucide-react"
 import Dropdown from "./Dropdown"
 
-export default function Header({ headerIsShown = true }) {
-  const [showHeader, setShowHeader] = useState(headerIsShown)
+const SPONSOR_LINKS = [
+  { to: "/sponsors/view", label: "View Sponsors" },
+  { to: "/sponsors/become", label: "Become a Sponsor" },
+  { to: "/sponsors/why-become", label: "Our Impact" },
+]
+
+// The same floating header on every page.
+// It slides away while you scroll down and comes back when you scroll up.
+// On small screens the links fold into a menu button.
+export default function Header() {
+  const [hidden, setHidden] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const lastScrollY = useRef(0)
+  const { pathname } = useLocation()
+  const onSponsorPage = pathname.startsWith("/sponsors")
 
   useEffect(() => {
-    let lastScrollY = window.scrollY
+    lastScrollY.current = window.scrollY
 
     const handleScroll = () => {
       const currentScrollY = window.scrollY
-      const scrollDifference = currentScrollY - lastScrollY
+      const difference = currentScrollY - lastScrollY.current
 
-      if ((currentScrollY <= 75)) {
-        setShowHeader(headerIsShown)
-      } else if (scrollDifference > 75) {
-        setShowHeader(false)
-        lastScrollY = currentScrollY
-      } else if (scrollDifference < -50) {
-        setShowHeader(true)
-        lastScrollY = currentScrollY
+      if (currentScrollY <= 80) {
+        setHidden(false)
+        lastScrollY.current = currentScrollY
+      } else if (difference > 40) {
+        setHidden(true)
+        setMenuOpen(false)
+        lastScrollY.current = currentScrollY
+      } else if (difference < -40) {
+        setHidden(false)
+        lastScrollY.current = currentScrollY
       }
     }
 
-    window.addEventListener("scroll", handleScroll)
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
 
-    return () => {
-      window.removeEventListener("scroll", handleScroll)
-    }
-  }, [headerIsShown])
+  const navClass = ({ isActive }) => `navLink${isActive ? " active" : ""}`
+
+  // Bring the header back. Counting from here means it only hides again
+  // once the visitor scrolls down a bit more.
+  const showHeader = () => {
+    lastScrollY.current = window.scrollY
+    setHidden(false)
+  }
 
   return (
-    showHeader ? (
-      <header className="full">
-        <Link to="/" className="logo">
-          <img src="/logo-light.png" height={50} alt="" />
+    <>
+      <button
+        type="button"
+        className={`showHeaderButton${hidden ? " visible" : ""}`}
+        onClick={showHeader}
+        aria-label="Show menu"
+        title="Show menu"
+        tabIndex={hidden ? 0 : -1}
+      >
+        <ChevronDown size={20} />
+      </button>
+
+      <header className={`siteHeader${hidden ? " hidden" : ""}${menuOpen ? " menuOpen" : ""}`}>
+        <Link to="/" className="logo" aria-label="Ammoknights home">
+          <img src="/logo-light.png" alt="" />
         </Link>
 
+        <button
+          type="button"
+          className="menuButton"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+
         <nav className="nav">
-          <Link className='navLink' to="/about">About</Link>
-          <Dropdown
-            className='navLink'
-            pageSide='center'
-            options={[
-              <Link className="defaultLink" to='/sponsors/view'>View Sponsors</Link>,
-              <Link className="defaultLink" to='/sponsors/become'>Become Sponsor</Link>,
-              <Link className="defaultLink" to='/sponsors/why-become'>View Impact</Link>,
-            ]}
-          >
-            Sponsor
-          </Dropdown>
-          <Link className='navLink' to="/contact">Contact</Link>
+          <NavLink className={navClass} to="/about">About</NavLink>
+
+          {/* Desktop: dropdown. Mobile menu: the sponsor links are listed directly. */}
+          <div className="navDropdown">
+            <Dropdown
+              pageSide="center"
+              options={SPONSOR_LINKS.map((link) => (
+                <Link key={link.to} className="defaultLink" to={link.to}>{link.label}</Link>
+              ))}
+            >
+              <span className={`navLink${onSponsorPage ? " active" : ""}`}>Sponsors ▾</span>
+            </Dropdown>
+          </div>
+          {SPONSOR_LINKS.map((link) => (
+            <NavLink key={link.to} className={(state) => `${navClass(state)} mobileOnly`} to={link.to}>
+              {link.label}
+            </NavLink>
+          ))}
+
+          <NavLink className={navClass} to="/contact">Contact</NavLink>
+          <Link className="btn navCta" to="/sponsors/become">Support Us</Link>
         </nav>
       </header>
-    ) : (
-      <header className="hamburger">
-        <Menu
-          size={34}
-          onClick={() => setShowHeader((prev) => !prev)}
-        />
-      </header>
-    )
+    </>
   )
 }
