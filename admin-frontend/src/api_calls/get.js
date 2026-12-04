@@ -18,8 +18,16 @@ const getSection = (id) => apiFetch(`/admin/sections/${id}`)
 // The hero is public, so this doesn't need a login, but it goes through the same client
 const getHero = () => apiFetch("/hero", { auth: false })
 
+// { studentCount, mentorCount, updatedAt }
+const getTeamStats = () => apiFetch("/team-stats", { auth: false })
+
+// Sponsorship tiers, lowest first, each with maxAmount (null for the top) and isTitle
+const getTiers = () => apiFetch("/tiers", { auth: false })
+
 export {
+  getTiers,
   getHero,
+  getTeamStats,
   getSections,
   getSection,
   getSponsors,

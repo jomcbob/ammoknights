@@ -1,9 +1,7 @@
 import { prisma } from "../lib/prisma.js"
 import { replaceMedia, deleteUnusedMedia } from "../lib/cloudinary.js"
 import { parseId, parseSponsorInput, parseDonationInput } from "../lib/validate.js"
-
-// The public site places sponsors in tiers by how much they gave in this many recent months
-const PUBLIC_TIER_WINDOW_MONTHS = 12
+import { assignTiers, loadCurrentTiers, loadTiers, tierWindowStart, NO_TIER } from "../lib/tiers.js"
 
 const serverError = (res, error) => {
   console.error(error)
@@ -18,11 +16,12 @@ const test = (req, res) => {
 }
 
 // Public list for the website: no emails or notes.
-// amountDonated is the total from the last PUBLIC_TIER_WINDOW_MONTHS months.
+// amountDonated is the total from the last 12 months, and tier is the tier that earns
+// (see lib/tiers.js; only one sponsor can be Title Sponsor).
+// inCarousel is true when that tier is set to show logos in the sponsor carousel.
 // donationType is CASH, SERVICE, or MIXED (both) for those donations.
 const getAllSponsors = async (req, res) => {
-  const since = new Date()
-  since.setMonth(since.getMonth() - PUBLIC_TIER_WINDOW_MONTHS)
+  const since = tierWindowStart()
 
   try {
     const sponsors = await prisma.sponsor.findMany({
@@ -33,16 +32,22 @@ const getAllSponsors = async (req, res) => {
         websiteUrl: true,
         donations: {
           where: { donatedAt: { gte: since } },
-          select: { amount: true, type: true },
+          select: { id: true, amount: true, type: true, donatedAt: true },
         },
       },
     })
+
+    const tierList = await loadTiers()
+    const tiers = assignTiers(sponsors, tierList)
+    const carouselTiers = new Set(tierList.filter((t) => t.inCarousel).map((t) => t.name))
 
     const result = sponsors.map(({ donations, ...sponsor }) => {
       const types = new Set(donations.map((d) => d.type))
       return {
         ...sponsor,
-        amountDonated: donations.reduce((total, d) => total + d.amount, 0),
+        amountDonated: tiers.get(sponsor.id).amount,
+        tier: tiers.get(sponsor.id).tier,
+        inCarousel: carouselTiers.has(tiers.get(sponsor.id).tier),
         donationType: types.size > 1 ? "MIXED" : ([...types][0] ?? "CASH"),
       }
     })
@@ -63,7 +68,12 @@ const getAllSponsorsAdmin = async (req, res) => {
       },
       orderBy: { name: "asc" },
     })
-    return res.status(200).json(sponsors)
+    const tiers = await loadCurrentTiers()
+    const result = sponsors.map((sponsor) => ({
+      ...sponsor,
+      currentTier: tiers.get(sponsor.id)?.tier ?? NO_TIER,
+    }))
+    return res.status(200).json(result)
   } catch (error) {
     return serverError(res, error)
   }
@@ -83,7 +93,9 @@ const getSponsorAdmin = async (req, res) => {
       },
     })
     if (!sponsor) return res.status(404).json({ error: "Sponsor not found" })
-    return res.status(200).json(sponsor)
+    // The tier depends on other sponsors too (only one Title Sponsor), so work out all of them
+    const tiers = await loadCurrentTiers()
+    return res.status(200).json({ ...sponsor, currentTier: tiers.get(sponsor.id)?.tier ?? NO_TIER })
   } catch (error) {
     return serverError(res, error)
   }

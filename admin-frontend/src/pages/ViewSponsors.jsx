@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useState } from "react"
 import { Link, useNavigate, useSearchParams } from "react-router-dom"
 import { getSponsors } from "../api_calls/get"
-import { sponsorTiers, NO_TIER } from "../sponsorTiers"
+import useTiers from "../hooks/useTiers"
 import { formatDate, toDateInputValue } from "../utils/dates"
-import { RANGES, money, typeLabel, inRange, sumDonations, currentTier } from "../utils/donations"
+import { RANGES, money, typeLabel, inRange, sumDonations } from "../utils/donations"
+
+// Matches backend/lib/tiers.js
+const NO_TIER = "No tier"
 
 const SORTS = {
   newest: "Most recent donation",
@@ -60,6 +63,8 @@ const ViewSponsors = () => {
   const [error, setError] = useState("")
   const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
+  // Highest tier first, for the tier filter
+  const tiers = [...(useTiers() ?? [])].reverse()
 
   // Filters live in the URL so they survive going to a sponsor page and back
   const filters = { ...DEFAULTS, ...Object.fromEntries(searchParams) }
@@ -92,7 +97,8 @@ const ViewSponsors = () => {
           ...sponsor,
           donations,
           total: sumDonations(donations),
-          tier: currentTier(sponsor.donations),
+          // Worked out by the backend (only one sponsor can be Title Sponsor)
+          tier: sponsor.currentTier,
         }
       })
       .filter((row) => {
@@ -192,10 +198,12 @@ const ViewSponsors = () => {
           Current tier
           <select value={filters.tier} onChange={(e) => setFilter("tier", e.target.value)}>
             <option value="all">All tiers</option>
-            {sponsorTiers.map((tier) => (
-              <option key={tier.name} value={tier.name}>{tier.name}</option>
+            {tiers.map((tier) => (
+              <option key={tier.id} value={tier.name}>{tier.name}</option>
             ))}
-            <option value={NO_TIER}>{NO_TIER} (under $250)</option>
+            <option value={NO_TIER}>
+              {NO_TIER}{tiers.length > 0 && ` (under ${money(tiers.at(-1).minAmount)})`}
+            </option>
           </select>
         </label>
 

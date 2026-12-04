@@ -5,7 +5,7 @@ import { deleteSponsor } from "../api_calls/delete"
 import DonationHistory from "../components/DonationHistory"
 import SponsorNotes from "../components/SponsorNotes"
 import { formatDate } from "../utils/dates"
-import { money, inRange, sumDonations, currentTier } from "../utils/donations"
+import { money, inRange, sumDonations } from "../utils/donations"
 
 const SponsorDetail = () => {
   const { id } = useParams()
@@ -99,7 +99,7 @@ const SponsorDetail = () => {
         </div>
         <div className="statCard">
           <span>Current tier</span>
-          <strong>{currentTier(donations)}</strong>
+          <strong>{sponsor.currentTier}</strong>
         </div>
         <div className="statCard">
           <span>Donations</span>

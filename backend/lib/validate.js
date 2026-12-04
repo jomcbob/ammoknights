@@ -198,7 +198,72 @@ const parseHeroInput = (body) => {
   return { data }
 }
 
+// Team numbers. studentCount must be a whole number from 0 to 1000.
+const parseTeamStatsInput = (body) => {
+  const { studentCount } = body ?? {}
+  const count = Number(studentCount)
+
+  if (studentCount === undefined || studentCount === "" || !Number.isInteger(count) || count < 0 || count > 1000) {
+    return { error: "Number of students must be a whole number from 0 to 1000" }
+  }
+
+  return { data: { studentCount: count } }
+}
+
+// Sponsor tier edits (all fields optional). Tiers can be edited but not added or removed.
+const MAX_TIER_BENEFITS = 20
+
+const parseTierInput = (body) => {
+  const { name, minAmount, color, description, benefits, featured, listedOnSite, inCarousel } = body ?? {}
+  const data = {}
+
+  if (name !== undefined) {
+    const trimmed = String(name).trim()
+    if (!trimmed || trimmed.length > 40) return { error: "Tier name must be 1 to 40 characters" }
+    data.name = trimmed
+  }
+
+  if (minAmount !== undefined) {
+    const amount = Number(minAmount)
+    if (minAmount === "" || !Number.isInteger(amount) || amount < 1 || amount > 10_000_000) {
+      return { error: "Minimum amount must be a whole number of dollars, at least $1" }
+    }
+    data.minAmount = amount
+  }
+
+  if (color !== undefined) {
+    if (!/^#[0-9a-fA-F]{6}$/.test(String(color))) return { error: "Color must look like #155A8A" }
+    data.color = String(color).toUpperCase()
+  }
+
+  if (description !== undefined) {
+    const text = String(description).trim()
+    if (text.length > 300) return { error: "Description must be 300 characters or less" }
+    data.description = text
+  }
+
+  if (benefits !== undefined) {
+    if (!Array.isArray(benefits)) return { error: "Benefits must be a list" }
+    const list = benefits.map((b) => String(b).trim()).filter(Boolean)
+    if (list.length > MAX_TIER_BENEFITS) return { error: `A tier can have up to ${MAX_TIER_BENEFITS} benefits` }
+    if (list.some((b) => b.length > 200)) return { error: "Each benefit must be 200 characters or less" }
+    data.benefits = list
+  }
+
+  for (const [key, value] of Object.entries({ featured, listedOnSite, inCarousel })) {
+    if (value === undefined) continue
+    if (typeof value !== "boolean") return { error: `${key} must be true or false` }
+    data[key] = value
+  }
+
+  if (Object.keys(data).length === 0) return { error: "Nothing to change" }
+
+  return { data }
+}
+
 export {
+  parseTierInput,
+  parseTeamStatsInput,
   parseHeroInput,
   parseId,
   parseSponsorInput,

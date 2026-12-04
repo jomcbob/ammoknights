@@ -88,3 +88,35 @@ model Hero {
   posterUrl String   @default("")
   updatedAt DateTime @updatedAt
 }
+
+// Team numbers shown on the public website. There is only ever one row (id 1).
+// Students are stored only as a count, never by name, to protect their privacy.
+// The mentor count is not stored: it's counted live from current mentors.
+model TeamStats {
+  id           Int      @id @default(1)
+  studentCount Int      @default(0)
+  updatedAt    DateTime @updatedAt
+}
+
+// Sponsorship levels (Page, Squire, Knight, ...). Edited in the admin panel.
+// A sponsor's tier is the highest one whose minAmount they gave in the last 12 months.
+// The tier with the highest minAmount is the Title tier: only one sponsor can hold it
+// (see backend/lib/tiers.js).
+model SponsorTier {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  // Whole dollars given in the last 12 months to reach this tier
+  minAmount   Int      @unique
+  // Hex color used for this tier on the public Sponsors page
+  color       String
+  description String   @default("")
+  // Shown as a checklist on the Become a Sponsor page, in this order
+  benefits    String[]
+  // Highlighted with a "Featured" badge on the Become a Sponsor page
+  featured    Boolean  @default(false)
+  // Sponsors in this tier are listed on the public Sponsors page
+  listedOnSite Boolean @default(true)
+  // Sponsors in this tier get their logo in the scrolling sponsor carousel
+  inCarousel  Boolean  @default(false)
+  updatedAt   DateTime @updatedAt
+}
