@@ -1,22 +1,3 @@
-:root {
-  --blue-900: #071A2B;
-  --blue-800: #0B2942;
-  --blue-700: #0F3D63;
-  --blue-600: #155A8A;
-  --blue-500: #1E73AD;
-  --blue-400: #3B8FC4;
-
-  --gray-950: #0B0F14;
-  --gray-900: #151B22;
-  --gray-800: #202830;
-  --gray-700: #303A44;
-  --gray-600: #4A5661;
-  --gray-400: #89959F;
-  --gray-300: #B4BEC6;
-  --gray-200: #D6DCE0;
-  --gray-100: #EEF1F3;
-}
-
 * {
   margin: 0;
   padding: 0;
@@ -44,8 +25,8 @@ button {
 }
 
 body {
-  color: var(--gray-100);
-  background: var(--blue-600);
+  color: var(--text);
+  background: var(--page-bg);
 
   overflow-x: hidden;
 }
@@ -72,15 +53,26 @@ aside {
   width: max-content;
   min-width: 0;
   height: 100vh;
+
+  /*
+   * Stay pinned to the screen while the page scrolls,
+   * and scroll on its own if its links don't fit.
+   */
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  flex-shrink: 0;
+
   display: flex;
   flex-direction: column;
   align-items: end;
   gap: 0.5rem;
   padding: 1rem 2rem;
-  background-color: var(--blue-800);
-  color: var(--gray-200);
+  background-color: var(--sidebar-bg);
+  color: var(--sidebar-text);
   white-space: nowrap;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   z-index: 100;
   transition:
     width 0.3s ease,
@@ -109,10 +101,12 @@ aside .openSidebar {
 }
 
 aside .openSidebar:hover {
-  background-color: var(--blue-700);
+  background-color: var(--sidebar-hover);
 }
 
 aside.collapsed .openSidebar {
+  background-color: var(--sidebar-bg);
+  color: var(--sidebar-text);
   position: fixed;
   top: 5px;
   left: 5px;
@@ -143,11 +137,11 @@ button.trigger {
 }
 
 button.trigger:hover:not(.active) {
-  background-color: var(--blue-700);
+  background-color: var(--sidebar-hover);
 }
 
 button.trigger.active {
-  background-color: var(--blue-700);
+  background-color: var(--sidebar-hover);
 }
 
 button.trigger img {
@@ -174,7 +168,7 @@ aside .nestedLinks {
 
   white-space: nowrap;
 
-  color: var(--gray-200);
+  color: var(--sidebar-text);
 }
 
 .nestedLink:hover {
@@ -182,7 +176,7 @@ aside .nestedLinks {
 }
 
 .nestedLink.active {
-  color: var(--blue-400);
+  color: var(--sidebar-active);
 }
 
 aside svg {

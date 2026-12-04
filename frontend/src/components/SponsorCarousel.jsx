@@ -5,8 +5,14 @@ const SponsorTrack = ({ sponsors }) => {
   if (!sponsors) {
     return null
   }
-  return sponsors?.map((sponsor, i) => (
-    <a href={sponsor.websiteUrl} key={i} className="sponser">
+  return sponsors.map((sponsor) => (
+    <a
+      href={sponsor.websiteUrl || undefined}
+      key={sponsor.id}
+      className="sponser"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       {sponsor.logo ?
         <img src={sponsor.logo} alt={sponsor.name} />
         :
@@ -22,16 +28,10 @@ const SponsorCarousel = () => {
     const load = async () => {
       try {
         const res = await getAllSponsors()
-        console.log(res)
-        if (!res) {
-          throw new Error('Sponsor fetch failed')
-        }
-
-        console.log("Sponsors fetched:", res)
         const correctTier = res.filter(sponsor => sponsor.amountDonated >= 2000)
         setSponsors(correctTier)
       } catch (error) {
-        console.log(error)
+        console.error("Failed to load sponsors:", error)
       }
     }
 

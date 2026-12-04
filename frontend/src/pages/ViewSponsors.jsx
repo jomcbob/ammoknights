@@ -15,15 +15,7 @@ export default function ViewSponsors() {
 
     const loadSponsors = async () => {
       try {
-        const res = await getAllSponsors()
-
-        if (!res) {
-          throw new Error("Sponsor fetch failed")
-        }
-
-        console.log("Sponsors fetched:", res)
-
-        setSponsors(res)
+        setSponsors(await getAllSponsors())
       } catch (error) {
         console.error("Failed to load sponsors:", error)
       }
@@ -117,9 +109,7 @@ const sortedLevels = [...sponsorshipLevels]
                     <span className="sponsorAmount">
                       ${sponsor.amountDonated.toLocaleString()}
                       {' -- '}
-                      {sponsor.donationType === "SERVICE"
-                        ? "Service"
-                        : "Cash"}
+                      {{ SERVICE: "Service", MIXED: "Cash & Service" }[sponsor.donationType] ?? "Cash"}
                     </span>
                   </a>
                 ))}

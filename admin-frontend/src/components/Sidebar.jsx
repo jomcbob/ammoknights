@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { PanelLeftClose, PanelLeftOpen } from 'lucide-react'
-import { NavLink } from "react-router-dom"
+import { NavLink, useNavigate } from "react-router-dom"
+import { clearToken } from "../auth/token"
 
 const NestedSidebar = ({ links }) => {
   return (
@@ -23,6 +24,12 @@ const NestedSidebar = ({ links }) => {
 const Sidebar = () => {
   const [collapsed, setCollapsed] = useState(false)
   const [openSection, setOpenSection] = useState(null)
+  const navigate = useNavigate()
+
+  const logout = () => {
+    clearToken()
+    navigate("/login", { replace: true })
+  }
 
   const toggleSection = (section) => {
     setOpenSection(openSection === section ? null : section)
@@ -42,16 +49,16 @@ const Sidebar = () => {
         {openSection === "edit" && (
           <NestedSidebar links={[
             {
-              name: 'hero',
-              link: '/sections/edit/hero'
+              name: 'Hero',
+              link: '/sections/hero'
             },
             {
-              name: 'About Us',
-              link: '/sections/edit/about-us'
+              name: 'View Sections',
+              link: '/sections/view'
             },
             {
-              name: 'Our Mission',
-              link: '/sections/edit/our-mission'
+              name: 'Add Section',
+              link: '/sections/add'
             },
           ]} />
         )}
@@ -75,6 +82,29 @@ const Sidebar = () => {
           ]} />
         )}
       </div>
+
+      <div className="openLinks">
+        <button className={openSection === 'mentors' ? 'active trigger' : 'trigger'} onClick={() => toggleSection("mentors")}>
+          Mentors <img src={`/arrow-${openSection === 'mentors' ? 'down' : 'right'}.svg`} alt="" />
+        </button>
+
+        {openSection === "mentors" && (
+          <NestedSidebar links={[
+            {
+              name: 'View Mentors',
+              link: '/mentors/view'
+            },
+            {
+              name: 'Add Mentor',
+              link: '/mentors/add'
+            },
+          ]} />
+        )}
+      </div>
+
+      <button className="logoutButton" onClick={logout}>
+        Log Out
+      </button>
     </aside>
   )
 }

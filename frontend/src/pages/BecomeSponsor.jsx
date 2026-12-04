@@ -150,11 +150,11 @@ const BecomeSponsor = () => {
             <button
               className="chooseSponsorButton"
               onClick={() => {
-                setSelectedLevel("Custom");
+                setSelectedLevel("Custom")
 
                 document
                   .getElementById("sponsor-signup")
-                  ?.scrollIntoView({ behavior: "smooth" });
+                  ?.scrollIntoView({ behavior: "smooth" })
               }}
             >
               Make a Donation
