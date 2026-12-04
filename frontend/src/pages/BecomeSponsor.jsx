@@ -2,11 +2,14 @@ import { useState } from "react"
 import { useEffect } from "react"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
-import sponsorshipLevels from "../sponsorTiers"
+import useTiers, { tierRange } from "../hooks/useTiers"
 import { Link } from "react-router"
 
 const BecomeSponsor = () => {
   const [selectedLevel, setSelectedLevel] = useState("")
+  // Sponsorship levels from the database (edited in the admin panel), lowest first
+  const { tiers, failed } = useTiers()
+  const sponsorshipLevels = tiers ?? []
 
   useEffect(() => {
     window.scrollTo({
@@ -144,28 +147,28 @@ const BecomeSponsor = () => {
 
             {sponsorshipLevels.map((level) => (
               <article
-                key={level.name}
-                className={`card hover tierCard${level.featured || level.title ? " featured" : ""}${level.title ? " wide" : ""}`}
+                key={level.id}
+                className={`card hover tierCard${level.featured || level.isTitle ? " featured" : ""}${level.isTitle ? " wide" : ""}`}
               >
                 {level.featured && <span className="badge">Featured</span>}
-                {level.title && <span className="badge">One per season</span>}
+                {level.isTitle && <span className="badge">One per season</span>}
 
                 <div className="tierCardTop">
-                  <span className="tierIcon">{level.title ? "👑" : "♞"}</span>
+                  <span className="tierIcon">{level.isTitle ? "👑" : "♞"}</span>
                   <h3>{level.name}</h3>
-                  <strong>{level.amount}</strong>
+                  <strong>{tierRange(level)}</strong>
                   <p>{level.description}</p>
                 </div>
 
                 <ul className="checkList">
-                  {level.benefits.map((benefit) => (
-                    <li key={benefit}>{benefit}</li>
+                  {level.benefits.map((benefit, index) => (
+                    <li key={index}>{benefit}</li>
                   ))}
                 </ul>
 
                 <button
                   type="button"
-                  className={`btn full${level.featured || level.title ? "" : " secondary"}`}
+                  className={`btn full${level.featured || level.isTitle ? "" : " secondary"}`}
                   onClick={() => chooseLevel(level.name)}
                 >
                   Choose {level.name}
@@ -173,6 +176,13 @@ const BecomeSponsor = () => {
               </article>
             ))}
           </div>
+
+          {failed && (
+            <p className="formNote">
+              Sponsorship levels couldn't be loaded right now. Choose "Make a Donation" or
+              email us and we'll tell you about them.
+            </p>
+          )}
         </div>
       </section>
 
@@ -252,7 +262,7 @@ const BecomeSponsor = () => {
 
                 {sponsorshipLevels.map((level) => (
                   <option value={level.name} key={level.name}>
-                    {level.name} — {level.amount}
+                    {level.name} — {tierRange(level)}
                   </option>
                 ))}
               </select>

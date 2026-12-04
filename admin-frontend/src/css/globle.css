@@ -104,13 +104,62 @@ aside .openSidebar:hover {
   background-color: var(--sidebar-hover);
 }
 
-aside.collapsed .openSidebar {
-  background-color: var(--sidebar-bg);
-  color: var(--sidebar-text);
+/* Top row: logo on the left, hide button on the right */
+.sidebarTop {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+
+  margin-bottom: 0.5rem;
+}
+
+.sidebarLogo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0.25rem;
+
+  border: none;
+  border-radius: 0.5rem;
+  background: none;
+
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.sidebarLogo:hover {
+  background-color: var(--sidebar-hover);
+}
+
+.sidebarLogo img {
+  width: 44px;
+  height: auto;
+  display: block;
+}
+
+/* While the sidebar is hidden, the logo sits in the top-left corner and opens it */
+.sidebarLogo.openSidebarLogo {
   position: fixed;
-  top: 5px;
-  left: 5px;
+  top: 0.6rem;
+  left: 0.6rem;
   z-index: 101;
+
+  padding: 0.45rem;
+
+  background-color: var(--sidebar-bg);
+  box-shadow: var(--shadow);
+}
+
+.sidebarLogo.openSidebarLogo:hover {
+  background-color: var(--sidebar-hover);
+}
+
+.sidebarLogo.openSidebarLogo img {
+  width: 36px;
 }
 
 .openLinks {

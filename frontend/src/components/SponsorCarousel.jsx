@@ -35,7 +35,8 @@ const SponsorCarousel = () => {
 
   useEffect(() => {
     getAllSponsors()
-      .then((all) => setSponsors(all.filter((sponsor) => sponsor.amountDonated >= 2000)))
+      // Only sponsors whose tier is set to show in the carousel (in the admin panel)
+      .then((all) => setSponsors(all.filter((sponsor) => sponsor.inCarousel)))
       .catch((error) => console.error("Failed to load sponsors:", error))
   }, [])
 

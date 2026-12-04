@@ -1,5 +1,5 @@
-import sponsorshipLevels from "../sponsorTiers"
 import { Link } from "react-router"
+import useTiers, { tierRange } from "../hooks/useTiers"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
 import { useEffect, useState } from "react"
@@ -26,19 +26,11 @@ export default function ViewSponsors() {
     loadSponsors()
   }, [])
 
-  const getLevelAmount = (amount) => {
-    const numbers = amount.match(/\$[\d,]+/g)
-
-    if (!numbers) return 0
-
-    return Number(numbers[0].replace(/[$,]/g, ""))
-  }
-
-const sortedLevels = [...sponsorshipLevels]
-  .filter((level) => getLevelAmount(level.amount) >= 500)
-  .sort(
-    (a, b) => getLevelAmount(b.amount) - getLevelAmount(a.amount)
-  )
+  // Highest tier first, only tiers set to be listed (in the admin panel)
+  const { tiers, failed } = useTiers()
+  const sortedLevels = (tiers ?? [])
+    .filter((level) => level.listedOnSite)
+    .reverse()
 
   return (
     <main className="page">
@@ -55,20 +47,12 @@ const sortedLevels = [...sponsorshipLevels]
             </p>
           </div>
 
+          {failed && <p>Sorry, the sponsor list couldn't be loaded. Please try again later.</p>}
+
           {sortedLevels.map((level) => {
-            const numbers = level.amount.match(/\$[\d,]+/g)
-
-            const low = Number(numbers[0].replace(/[$,]/g, ""))
-
-            const high = level.title
-              ? Infinity
-              : Number(numbers[1].replace(/[$,]/g, ""))
-
+            // The backend works out each sponsor's tier (there's only one Title Sponsor)
             const levelSponsors = sponsors
-              .filter((sponsor) => {
-                const amount = Number(sponsor.amountDonated)
-                return amount >= low && amount <= high
-              })
+              .filter((sponsor) => sponsor.tier === level.name)
               .sort((a, b) => Number(b.amountDonated) - Number(a.amountDonated))
 
             return (
@@ -82,7 +66,7 @@ const sortedLevels = [...sponsorshipLevels]
                     <span className="tierBadge">{level.name}</span>
                     <p className="sponsorDescription">{level.description}</p>
                   </div>
-                  <span className="sponsorRange">{level.amount}</span>
+                  <span className="sponsorRange">{tierRange(level)}</span>
                 </div>
 
                 {levelSponsors.length > 0 ? (
@@ -111,7 +95,7 @@ const sortedLevels = [...sponsorshipLevels]
                   </div>
                 ) : (
                   <Link to="/sponsors/become" className="emptyTier">
-                    This spot is open. Become our {level.title ? "Title Sponsor" : `first ${level.name} sponsor`} →
+                    This spot is open. Become our {level.isTitle ? level.name : `first ${level.name} sponsor`} →
                   </Link>
                 )}
               </div>

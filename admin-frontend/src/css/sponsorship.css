@@ -1320,3 +1320,138 @@
   font-size: 0.85em;
   word-break: break-all;
 }
+
+
+/* ---------- Sponsor tiers ---------- */
+
+.addSponsorPage.tiersPage {
+  max-width: 760px;
+  margin: 0 auto;
+
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.5rem;
+}
+
+.tiersPage .addSponsorHeader {
+  margin-bottom: 0;
+}
+
+.tiersPage .addSponsorHeader a {
+  color: var(--accent);
+}
+
+.tierWarning {
+  padding: 1.5rem 1.75rem;
+
+  border: 2px solid var(--danger);
+  border-radius: 1rem;
+  background: var(--danger-soft);
+
+  color: var(--text-soft);
+}
+
+.tierWarning h2 {
+  margin: 0 0 0.6rem;
+
+  color: var(--danger-text);
+  font-size: 1.35rem;
+}
+
+.tierWarning p {
+  margin: 0 0 0.75rem;
+  color: var(--text-soft);
+}
+
+.tierWarning ul {
+  margin: 0 0 0.75rem;
+  padding-left: 1.25rem;
+}
+
+.tierWarning li {
+  margin-bottom: 0.35rem;
+}
+
+.tierWarning > :last-child {
+  margin-bottom: 0;
+}
+
+.tierNotice {
+  padding: 0.85rem 1rem;
+
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent-soft);
+
+  color: var(--text-soft);
+}
+
+.addSponsorCard.tierEditor {
+  max-width: none;
+  padding: 1.75rem 2rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+
+  border-top: 4px solid var(--tier);
+}
+
+.tierEditorHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.tierEditorBadge {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+
+  border-radius: 999px;
+
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tierColorGroup input[type="color"] {
+  width: 100%;
+  height: 2.75rem;
+  padding: 0.2rem;
+
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface-2);
+
+  cursor: pointer;
+}
+
+.tierEditor .fieldHint.inline {
+  margin-top: 0;
+}
+
+.tierToggles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.tierToggles label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.tierToggles input {
+  width: 1.1rem;
+  height: 1.1rem;
+
+  accent-color: var(--accent);
+}

@@ -48,7 +48,35 @@ const getHero = async () => {
   return data
 }
 
+// Returns { studentCount, mentorCount } for the team. Throws an Error if the request fails.
+const getTeamStats = async () => {
+  const response = await fetch(`${API_URL}/team-stats`)
+  const data = await response.json().catch(() => null)
+
+  if (!response.ok || typeof data?.studentCount !== "number") {
+    throw new Error(data?.error || "Failed to load team stats")
+  }
+
+  return data
+}
+
+// Returns the sponsorship tiers, lowest first. Each has name, minAmount, maxAmount
+// (null for the top tier), color, description, benefits, featured, listedOnSite,
+// inCarousel and isTitle. Throws an Error if the request fails.
+const getTiers = async () => {
+  const response = await fetch(`${API_URL}/tiers`)
+  const data = await response.json().catch(() => null)
+
+  if (!response.ok || !Array.isArray(data)) {
+    throw new Error(data?.error || "Failed to load sponsorship tiers")
+  }
+
+  return data
+}
+
 export {
+  getTiers,
+  getTeamStats,
   getHero,
   getAllSponsors,
   getMentors,

@@ -5,6 +5,8 @@ import * as noteController from "../controllers/noteController.js"
 import * as mentorController from "../controllers/mentorController.js"
 import * as sectionController from "../controllers/sectionController.js"
 import * as heroController from "../controllers/heroController.js"
+import * as teamStatsController from "../controllers/teamStatsController.js"
+import * as tierController from "../controllers/tierController.js"
 import * as authController from "../controllers/authController.js"
 import requireAdmin from "../middleware/requireAdmin.js"
 import { loginRateLimit } from "../middleware/loginRateLimit.js"
@@ -22,6 +24,8 @@ indexRouter.get('/sponsors', indexController.getAllSponsors)
 indexRouter.get('/mentors', mentorController.getCurrentMentors)
 indexRouter.get('/sections', sectionController.getVisibleSections)
 indexRouter.get('/hero', heroController.getHero)
+indexRouter.get('/team-stats', teamStatsController.getTeamStats)
+indexRouter.get('/tiers', tierController.getTiers)
 
 
 // ------ SPONSORS (admin only) -------- //
@@ -63,6 +67,11 @@ indexRouter.delete('/sections/:id', requireAdmin, sectionController.deleteSectio
 
 // ------ HERO (admin only) -------- //
 indexRouter.patch('/hero', requireAdmin, heroController.updateHero)
+indexRouter.patch('/team-stats', requireAdmin, teamStatsController.updateTeamStats)
+
+
+// ------ SPONSOR TIERS (admin only) -------- //
+indexRouter.patch('/tiers/:id', requireAdmin, tierController.updateTier)
 
 
 export default indexRouter

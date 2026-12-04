@@ -1,5 +1,3 @@
-import { getTierName } from "../sponsorTiers"
-
 const RANGES = {
   "12m": "Last 12 months",
   "24m": "Last 24 months",
@@ -10,6 +8,10 @@ const RANGES = {
 
 const money = (amount) =>
   amount.toLocaleString(undefined, { style: "currency", currency: "USD", maximumFractionDigits: 0 })
+
+// "$1,000–$1,999", or "$20,000+" for the top tier
+const tierRange = (tier) =>
+  tier.maxAmount == null ? `${money(tier.minAmount)}+` : `${money(tier.minAmount)}–${money(tier.maxAmount)}`
 
 const typeLabel = (type) => (type === "SERVICE" ? "Service" : "Cash")
 
@@ -42,7 +44,4 @@ const inRange = (donations, range) => {
 
 const sumDonations = (donations) => donations.reduce((total, d) => total + d.amount, 0)
 
-// Matches the public site: tier is based on the total given in the last 12 months
-const currentTier = (donations) => getTierName(sumDonations(inRange(donations, "12m")))
-
-export { RANGES, money, typeLabel, getRangeBounds, inRange, sumDonations, currentTier }
+export { RANGES, money, tierRange, typeLabel, getRangeBounds, inRange, sumDonations }

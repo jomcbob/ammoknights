@@ -1,0 +1,213 @@
+/* Home guide pages (Overview, Site Dev, Sponsorship, Site Usage) */
+
+.guidePage {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.guideHeader {
+  margin-bottom: 2rem;
+}
+
+.guideEyebrow {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.guideHeader h1 {
+  margin: 0 0 0.5rem;
+  color: var(--text);
+  font-size: 2rem;
+}
+
+.guideHeader p {
+  max-width: 70ch;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+.guideSection {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.guideSection h2 {
+  margin: 0 0 0.75rem;
+  color: var(--text);
+  font-size: 1.3rem;
+}
+
+.guideSection h3 {
+  margin: 1.25rem 0 0.4rem;
+  color: var(--text);
+  font-size: 1.05rem;
+}
+
+.guideSection p,
+.guideSection ul,
+.guideSection ol {
+  margin: 0 0 0.75rem;
+}
+
+.guideSection > :last-child {
+  margin-bottom: 0;
+}
+
+.guideSection li {
+  margin-bottom: 0.3rem;
+}
+
+.guideSection code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-soft);
+  color: var(--text);
+  font-size: 0.88em;
+}
+
+.guideSection pre {
+  margin: 0 0 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  font-size: 0.88rem;
+  overflow-x: auto;
+}
+
+.guideSection pre code {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+.guideSection a {
+  color: var(--accent);
+}
+
+.guideSection a:hover {
+  color: var(--accent-hover);
+}
+
+/* Tables */
+
+.guideTableWrap {
+  margin: 0 0 0.75rem;
+  overflow-x: auto;
+}
+
+.guideTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.guideTable th,
+.guideTable td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border-soft);
+  text-align: left;
+  vertical-align: top;
+}
+
+.guideTable th {
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.guideTable td:first-child {
+  white-space: nowrap;
+}
+
+/* Tip / warning boxes */
+
+.guideCallout {
+  margin: 0 0 0.75rem;
+  padding: 0.85rem 1rem;
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--text-soft);
+}
+
+.guideCallout.warning {
+  border-left-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+/* Cards on the overview page */
+
+.guideCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.guideCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--text-soft);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.guideCard:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.guideCard h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.15rem;
+}
+
+.guideCard p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.guideCard span {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 700px) {
+  .guidePage {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .guideSection {
+    padding: 1.25rem;
+  }
+}

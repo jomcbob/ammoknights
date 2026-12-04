@@ -3,6 +3,7 @@ import { Link } from "react-router"
 import Header from "../components/Header"
 import Footer from "../components/Footer"
 import SponsorCarousel from "../components/SponsorCarousel"
+import useTeamStats from "../hooks/useTeamStats"
 
 const FIRST_VALUES = [
   { title: "Robotics", text: "Designing and building real competition robots." },
@@ -16,14 +17,12 @@ const TEAM_STATS = [
   { value: "#1566", label: "FRC Team", text: "1,566th team to join FIRST." },
   { value: "2019", label: "Worlds", text: "Competed at the FIRST World Championship." },
   { value: "501(c)(3)", label: "Nonprofit", text: "Rocky Mountain Robotics Coalition." },
-  { value: "25+", label: "Students" },
-  { value: "8+", label: "Mentors" },
 ]
 
 const SKILLS = [
-  "Engineering", "Programming", "Design", "Laser Cutting",
-  "Problem Solving", "Business", "Marketing", "Graphic Design",
-  "Communication", "Networking", "Teamwork", "Leadership",
+  "Engineering", "Programming", "Design", "Problem Solving",
+  "Business", "Marketing", "Graphic Design","Communication", 
+  "Networking", "Teamwork", "Leadership", "Web Development", "CAD", "Electronics",
 ]
 
 const VIDEOS = [
@@ -64,7 +63,18 @@ const SUPPORT_USES = [
 // "01", "02", ...
 const number = (index) => String(index + 1).padStart(2, "0")
 
+// Shows a live count, or a dash while it loads
+const countText = (count) => (count === null ? "–" : String(count))
+
 function WhyBecomeSponsor() {
+  // Student and mentor numbers come live from the database (edit them in the admin panel)
+  const { studentCount, mentorCount } = useTeamStats()
+  const teamStats = [
+    ...TEAM_STATS,
+    { value: countText(studentCount), label: studentCount === 1 ? "Student" : "Students" },
+    { value: countText(mentorCount), label: mentorCount === 1 ? "Mentor" : "Mentors" },
+  ]
+
   return (
     <main className="page">
       <Header />
@@ -149,7 +159,7 @@ function WhyBecomeSponsor() {
           </div>
 
           <div className="statGrid">
-            {TEAM_STATS.map((stat) => (
+            {teamStats.map((stat) => (
               <div className="statCell" key={stat.label}>
                 <strong>{stat.value}</strong>
                 <span className="eyebrow">{stat.label}</span>

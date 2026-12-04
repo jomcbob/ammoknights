@@ -24,7 +24,16 @@ const reorderSections = (ids) =>
 const updateHero = (changes) =>
   apiFetch("/hero", { method: "PATCH", body: changes })
 
+// Returns the full updated tier list (one tier's minimum changes the range of the tier below)
+const updateTier = (id, changes) =>
+  apiFetch(`/tiers/${id}`, { method: "PATCH", body: changes })
+
+const updateTeamStats = (changes) =>
+  apiFetch("/team-stats", { method: "PATCH", body: changes })
+
 export {
+  updateTier,
+  updateTeamStats,
   updateHero,
   updateSection,
   reorderSections,
