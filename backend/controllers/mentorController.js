@@ -1,4 +1,5 @@
 import { prisma } from "../lib/prisma.js"
+import { replaceMedia, deleteUnusedMedia } from "../lib/cloudinary.js"
 import { parseId, parseMentorInput } from "../lib/validate.js"
 import { serverError, isNotFound } from "./indexController.js"
 
@@ -70,7 +71,10 @@ const updateMentor = async (req, res) => {
   if (error) return res.status(400).json({ error })
 
   try {
+    const before = await prisma.mentor.findUnique({ where: { id }, select: { photo: true } })
     const mentor = await prisma.mentor.update({ where: { id }, data })
+    // Remove the old file from Cloudinary if it was replaced
+    replaceMedia(before?.photo, mentor.photo)
     return res.status(200).json(mentor)
   } catch (error) {
     if (isNotFound(error)) return res.status(404).json({ error: "Mentor not found" })
@@ -83,7 +87,8 @@ const deleteMentor = async (req, res) => {
   if (!id) return res.status(400).json({ error: "Invalid mentor id" })
 
   try {
-    await prisma.mentor.delete({ where: { id } })
+    const deleted = await prisma.mentor.delete({ where: { id } })
+    deleteUnusedMedia(deleted.photo)
     return res.status(204).end()
   } catch (error) {
     if (isNotFound(error)) return res.status(404).json({ error: "Mentor not found" })

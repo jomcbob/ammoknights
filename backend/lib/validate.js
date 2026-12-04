@@ -138,8 +138,9 @@ const parseMentorInput = (body, { partial = false } = {}) => {
   return { data }
 }
 
-// Images and videos can be a full URL (uploaded) or a path to a file in the website's public folder, e.g. /teamphotos/pit.jpg
-const isMediaRef = (value) => isHttpUrl(value) || /^\/[^/]/.test(value)
+// Images and videos must be full https links (e.g. Cloudinary), so they load on
+// both the public site and the admin panel without mixed-content errors
+const isMediaRef = (value) => isHttpUrl(value) && String(value).startsWith("https://")
 
 // Home page section fields. partial = true for edits.
 const parseSectionInput = (body, { partial = false } = {}) => {
@@ -159,7 +160,7 @@ const parseSectionInput = (body, { partial = false } = {}) => {
   }
 
   if (image !== undefined) {
-    if (image && !isMediaRef(image)) return { error: "Image must be a URL or a path like /teamphotos/pit.jpg" }
+    if (image && !isMediaRef(image)) return { error: "Image must be an https:// link" }
     data.image = image || ""
   }
 
@@ -175,21 +176,21 @@ const parseSectionInput = (body, { partial = false } = {}) => {
   return { data }
 }
 
-// Home page hero video. Both fields can be a full URL or a path in the website's public folder.
+// Home page hero video. Both fields must be https links.
 const parseHeroInput = (body) => {
   const { videoUrl, posterUrl } = body ?? {}
   const data = {}
 
   if (videoUrl !== undefined) {
     if (!videoUrl || !isMediaRef(videoUrl)) {
-      return { error: "Video must be a URL or a path like /hero-gameplay.mp4" }
+      return { error: "Video must be an https:// link" }
     }
     data.videoUrl = videoUrl
   }
 
   if (posterUrl !== undefined) {
     if (posterUrl && !isMediaRef(posterUrl)) {
-      return { error: "Poster image must be a URL or a path like /teamphotos/banner.jpg" }
+      return { error: "Poster image must be an https:// link" }
     }
     data.posterUrl = posterUrl || ""
   }

@@ -2,7 +2,6 @@ import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { getSections } from "../api_calls/get"
 import { updateSection, reorderSections } from "../api_calls/patch"
-import siteImage from "../utils/siteImage"
 
 const firstParagraph = (content) => content.split(/\n\s*\n/)[0] ?? ""
 
@@ -105,7 +104,7 @@ const ViewSections = () => {
 
               <div className="sectionThumb">
                 {section.image
-                  ? <img src={siteImage(section.image)} alt="" />
+                  ? <img src={section.image} alt="" />
                   : <span>No photo</span>}
               </div>
 

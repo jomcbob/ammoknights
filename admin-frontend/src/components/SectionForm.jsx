@@ -1,6 +1,5 @@
 import { useState } from "react"
 import uploadImage from "../utils/uploadImage"
-import siteImage from "../utils/siteImage"
 
 const EMPTY_SECTION = { title: "", content: "", image: "", imageAlt: "", isVisible: true }
 
@@ -56,7 +55,7 @@ const SectionForm = ({ initialValues, onSubmit, submitLabel, submittingLabel, ch
     }
   }
 
-  const shownImage = preview || siteImage(existingImage)
+  const shownImage = preview || existingImage
 
   return (
     <form onSubmit={handleSubmit} className="sponsorForm">
