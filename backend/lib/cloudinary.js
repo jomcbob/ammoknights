@@ -48,6 +48,9 @@ const isStillUsed = async (url) => {
     prisma.mentor.count({ where: { photo: url } }),
     prisma.sponsor.count({ where: { logo: url } }),
     prisma.hero.count({ where: { OR: [{ videoUrl: url }, { posterUrl: url }] } }),
+    prisma.robot.count({ where: { coverImage: url } }),
+    // Gallery photos are stored as JSON [{ url, alt }]; this matches any entry with this url
+    prisma.robot.count({ where: { photos: { array_contains: [{ url }] } } }),
   ])
   return counts.some((count) => count > 0)
 }

@@ -11,7 +11,11 @@ const deleteMentor = (id) => apiFetch(`/mentors/${id}`, { method: "DELETE" })
 
 const deleteSection = (id) => apiFetch(`/sections/${id}`, { method: "DELETE" })
 
+// Also deletes its photos from Cloudinary
+const deleteRobot = (id) => apiFetch(`/robots/${id}`, { method: "DELETE" })
+
 export {
+  deleteRobot,
   deleteSection,
   deleteSponsor,
   deleteMentor,

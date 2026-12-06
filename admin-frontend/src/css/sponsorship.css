@@ -245,6 +245,22 @@
   cursor: pointer;
 }
 
+/* History sits at the bottom of the sidebar, right above Log Out */
+/* Styled like Log Out (it shares the logoutButton class) */
+.sidebarBottom {
+  margin-top: auto;
+  text-align: center;
+}
+
+.sidebarBottom.active {
+  color: var(--sidebar-text);
+  background: var(--sidebar-hover);
+}
+
+.sidebarBottom + .logoutButton {
+  margin-top: 0;
+}
+
 .logoutButton:hover {
   color: var(--sidebar-text);
   background: var(--sidebar-hover);
@@ -1454,4 +1470,666 @@
   height: 1.1rem;
 
   accent-color: var(--accent);
+}
+
+/* ---------- Change history ---------- */
+
+.historyPage {
+  gap: 1rem;
+}
+
+.historyEntry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  padding: 1.1rem 1.25rem;
+
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.historyEntry.created {
+  border-left-color: #2E8B57;
+}
+
+.historyEntry.deleted {
+  border-left-color: var(--danger);
+}
+
+.historyEntry.restored {
+  border-left-color: #B7791F;
+}
+
+.historyEntryHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.historyAction {
+  display: inline-block;
+  margin-right: 0.5rem;
+  padding: 0.1rem 0.5rem;
+
+  border-radius: 999px;
+  background: var(--accent-soft);
+
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.historyAction.created {
+  background: #E4F4EA;
+  color: #1F6B41;
+}
+
+.historyAction.deleted {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+.historyAction.restored {
+  background: #FBF0DC;
+  color: #8A5A12;
+}
+
+.historyTable td {
+  vertical-align: top;
+}
+
+.historyTable td:first-child {
+  width: 12rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.historyTable tbody tr:hover {
+  background: none;
+}
+
+.historyText {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.historyLink {
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.historyColor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.historyColor span {
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+}
+
+.historyList {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.historyEntryFooter {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.historyEntryFooter a {
+  color: var(--accent);
+}
+
+.historyEntryFooter button {
+  margin-left: auto;
+}
+
+.historyPager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* ---------- Robots ---------- */
+
+.robotThumb {
+  width: 64px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  border-radius: 0.5rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+
+  font-weight: 700;
+
+  overflow: hidden;
+}
+
+.robotThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.robotForm .formSection h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+.galleryEditor {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.galleryEditor li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  padding: 0.6rem;
+
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface-2);
+}
+
+.galleryEditor img {
+  width: 120px;
+  height: 80px;
+  flex-shrink: 0;
+
+  object-fit: cover;
+  border-radius: 0.4rem;
+}
+
+.galleryEditorFields {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.galleryEditorFields input {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+
+  color: var(--text);
+  font: inherit;
+}
+
+.galleryEditorFields input:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.galleryEditorActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.galleryEditorActions .mutedText {
+  margin-right: auto;
+}
+
+.galleryEditorActions .textButton:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.addPhotosButton {
+  align-self: flex-start;
+  cursor: pointer;
+}
+
+.robotForm .formSection > .secondaryButton {
+  align-self: flex-start;
+}
+
+.cadLinkRow {
+  grid-template-columns: 1fr 1.6fr auto;
+  align-items: end;
+}
+
+.cadLinkRow .textButton {
+  align-self: end;
+  margin-bottom: 0.9rem;
+}
+
+.galleryEditorVideo {
+  position: relative;
+  width: 120px;
+  height: 80px;
+  flex-shrink: 0;
+
+  border-radius: 0.4rem;
+  background: #000;
+  overflow: hidden;
+}
+
+.galleryEditorVideo video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.galleryEditorVideo span {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  font-size: 1.4rem;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.galleryEditorVideo video {
+  pointer-events: none;
+}
+
+.galleryEditorVideo video::-webkit-media-controls,
+.galleryEditorVideo video::-webkit-media-controls-overlay-play-button,
+.galleryEditorVideo video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
+/* ---------- Robot detail page ---------- */
+
+.robotThumb.large {
+  width: 160px;
+  height: 108px;
+  border-radius: 0.6rem;
+  font-size: 2rem;
+}
+
+.robotsTable td.actionsCell {
+  text-align: right;
+}
+
+.robotsTable .statusBadge {
+  margin-left: 0.25rem;
+}
+
+.robotDetailSummary {
+  margin: 0 0 1rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.robotDetailText p {
+  margin: 0 0 0.8rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.robotDetailList {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--text-soft);
+}
+
+.robotDetailList li + li {
+  margin-top: 0.3rem;
+}
+
+.robotDetailGallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+.robotDetailGallery a {
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.robotDetailGallery img,
+.robotDetailGallery .galleryEditorVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.robotDetailLinks {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.robotDetailLinks > div {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 1rem;
+}
+
+.robotDetailLinks dt {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.robotDetailLinks dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.robotDetailLinks a {
+  color: var(--accent);
+}
+
+/* ---------- Invoices ---------- */
+
+.invoiceBadge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.invoiceBadge.unpaid {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.invoiceBadge.overdue {
+  background: #FBF0DC;
+  color: #8A5A12;
+}
+
+.invoiceBadge.paid {
+  background: #E3F4EA;
+  color: #1E6B3E;
+}
+
+.invoiceBadge.void {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+/* Create / edit: the form on the left, the live preview on the right */
+.invoiceEditor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.invoiceEditor .addSponsorCard {
+  max-width: none;
+  margin: 0;
+}
+
+.invoicePreviewColumn {
+  position: sticky;
+  top: 1rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.invoicePreviewColumn.wide {
+  position: static;
+  max-width: 820px;
+}
+
+@media (max-width: 1100px) {
+  .invoiceEditor {
+    grid-template-columns: 1fr;
+  }
+
+  .invoicePreviewColumn {
+    position: static;
+  }
+}
+
+/* The on-screen copy of the PDF: a white "page" */
+.invoicePaper {
+  padding: 2.25rem 2.4rem;
+
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: #FFFFFF;
+  box-shadow: 0 10px 30px rgba(20, 32, 43, 0.1);
+
+  color: #14202B;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.invoicePaperHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid #DDE3E8;
+}
+
+.invoiceFrom {
+  display: flex;
+  gap: 0.9rem;
+}
+
+.invoiceFrom img {
+  width: 46px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.invoiceFrom div,
+.invoiceBillTo {
+  display: flex;
+  flex-direction: column;
+}
+
+.invoiceFrom span,
+.invoiceMuted {
+  color: #5F6E7A;
+}
+
+.invoiceMeta {
+  text-align: right;
+}
+
+.invoiceMeta h2 {
+  margin: 0 0 0.6rem;
+  color: #0B2942;
+  font-size: 1.7rem;
+  letter-spacing: 0.02em;
+}
+
+.invoiceMeta dl {
+  margin: 0;
+}
+
+.invoiceMeta dl div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.invoiceMeta dt {
+  color: #5F6E7A;
+}
+
+.invoiceMeta dd {
+  min-width: 7rem;
+  margin: 0;
+  font-weight: 700;
+}
+
+.invoiceLabel {
+  margin-bottom: 0.3rem;
+  color: #5F6E7A;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.invoiceBillTo {
+  margin: 1.2rem 0 1.4rem;
+}
+
+.invoiceBillTo strong {
+  font-size: 0.98rem;
+}
+
+.invoiceItems {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.invoiceItems th {
+  padding: 0.5rem 0.7rem;
+  background: #F4F6F8;
+  color: #5F6E7A;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.invoiceItems td {
+  padding: 0.7rem;
+  border-bottom: 1px solid #DDE3E8;
+}
+
+.invoiceItems th:last-child,
+.invoiceItems td:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.invoiceItems tfoot td {
+  border-bottom: none;
+  font-weight: 700;
+}
+
+.invoiceItems tfoot td:last-child {
+  color: #0B2942;
+  font-size: 1.05rem;
+}
+
+.invoiceStamp {
+  margin: 0.4rem 0 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.invoiceStamp.paid {
+  color: #1E6B3E;
+}
+
+.invoiceStamp.void {
+  color: #A12A1E;
+}
+
+.invoiceHowToPay {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  margin-top: 1.4rem;
+  padding: 0.9rem 1rem;
+
+  border: 1px solid #DDE3E8;
+  border-radius: 0.4rem;
+}
+
+.invoiceHowToPay p,
+.invoiceNotes p,
+.invoiceFooter p {
+  margin: 0;
+}
+
+.invoiceNotes {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.2rem;
+  white-space: pre-wrap;
+}
+
+.invoiceFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+
+  margin-top: 1.6rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid #DDE3E8;
+
+  color: #5F6E7A;
+  font-size: 0.72rem;
+  text-align: left;
+}
+
+.invoiceFooter strong {
+  color: #0B2942;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.invoicePayForm .formActions {
+  margin-top: 0.5rem;
+}
+
+.invoiceNotice {
+  padding: 0.85rem 1rem;
+  border-left: 4px solid #2E8B57;
+  border-radius: 6px;
+  background: #E4F4EA;
+  color: #1F6B41;
+}
+
+.invoiceDetailLinks {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.invoiceDetailLinks a {
+  color: var(--accent);
 }

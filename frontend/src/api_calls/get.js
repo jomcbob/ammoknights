@@ -74,7 +74,35 @@ const getTiers = async () => {
   return data
 }
 
+// Returns the visible robots, newest season first (card fields only). Throws an Error if the request fails.
+const getRobots = async () => {
+  const response = await fetch(`${API_URL}/robots`)
+  const data = await response.json().catch(() => null)
+
+  if (!response.ok || !Array.isArray(data)) {
+    throw new Error(data?.error || "Failed to load robots")
+  }
+
+  return data
+}
+
+// Returns one robot's page by its address (e.g. "2025-iron-lancer"), or null if there's
+// no such robot. Throws an Error if the request fails for another reason.
+const getRobot = async (slug) => {
+  const response = await fetch(`${API_URL}/robots/${encodeURIComponent(slug)}`)
+  if (response.status === 404) return null
+  const data = await response.json().catch(() => null)
+
+  if (!response.ok || !data?.slug) {
+    throw new Error(data?.error || "Failed to load robot")
+  }
+
+  return data
+}
+
 export {
+  getRobots,
+  getRobot,
   getTiers,
   getTeamStats,
   getHero,

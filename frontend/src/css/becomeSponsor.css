@@ -153,3 +153,120 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Ways to pay ---------- */
+
+.payByCheck {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.payByCheck h3 {
+  margin: 0;
+}
+
+.payDetails {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.payDetails dt {
+  margin-bottom: 0.3rem;
+
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.payDetails dd {
+  margin: 0;
+  color: var(--text);
+}
+
+.payDetails address {
+  display: flex;
+  flex-direction: column;
+
+  padding: 1rem 1.2rem;
+
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--section-alt-bg);
+
+  font-style: normal;
+  line-height: 1.6;
+}
+
+/* Two steps on the left of the sponsor form */
+.sponsorSteps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sponsorSteps .sectionHeading {
+  margin-bottom: 0;
+}
+
+.stepList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stepList li {
+  position: relative;
+  padding-left: 3rem;
+  counter-increment: step;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.stepList li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+
+  width: 2rem;
+  height: 2rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 999px;
+  background: var(--blue-600);
+  color: white;
+  font-weight: 800;
+}
+
+.stepList strong {
+  color: var(--text);
+}
+
+/* Venmo's own blue, so it's recognizable */
+.btn.venmoButton {
+  background: #008CFF;
+  border-color: #008CFF;
+}
+
+.btn.venmoButton:hover {
+  background: #0074D4;
+  border-color: #0074D4;
+}

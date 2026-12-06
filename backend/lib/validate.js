@@ -261,7 +261,206 @@ const parseTierInput = (body) => {
   return { data }
 }
 
+// Robot fields. partial = true for edits (missing fields are left alone).
+const MAX_ROBOT_PHOTOS = 40
+const MAX_CAD_LINKS = 10
+const MAX_HIGHLIGHTS = 15
+
+// Accepts any normal YouTube link (watch, youtu.be, shorts, embed, live) and returns
+// "https://www.youtube.com/watch?v=<id>", or null if it isn't a YouTube video link
+const normalizeYouTube = (value) => {
+  let url
+  try {
+    url = new URL(String(value).trim())
+  } catch {
+    return null
+  }
+  const host = url.hostname.replace(/^(www\.|m\.)/, "")
+  let id = null
+  if (host === "youtu.be") id = url.pathname.slice(1)
+  else if (host === "youtube.com" || host === "youtube-nocookie.com") {
+    id = url.searchParams.get("v") ?? url.pathname.match(/^\/(?:shorts|embed|live)\/([^/]+)/)?.[1] ?? null
+  }
+  return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? `https://www.youtube.com/watch?v=${id}` : null
+}
+
+const parseRobotInput = (body, { partial = false } = {}) => {
+  const {
+    name, year, game, summary, description, coverImage, coverImageAlt,
+    photos, cadLinks, viewerUrl, highlights, isVisible, gameVideoUrl, robotVideoUrl,
+  } = body ?? {}
+  const data = {}
+
+  if (!partial && (!name || year === undefined || year === "")) {
+    return { error: "Name and year are required" }
+  }
+
+  if (name !== undefined) {
+    const trimmed = String(name).trim()
+    if (!trimmed || trimmed.length > 80) return { error: "Name must be 1 to 80 characters" }
+    data.name = trimmed
+  }
+
+  if (year !== undefined) {
+    const value = Number(year)
+    const latest = new Date().getFullYear() + 1
+    // The team was founded in 2005
+    if (year === "" || !Number.isInteger(value) || value < 2005 || value > latest) {
+      return { error: `Year must be between 2005 and ${latest}` }
+    }
+    data.year = value
+  }
+
+  for (const [key, value, max] of [["game", game, 80], ["summary", summary, 300], ["coverImageAlt", coverImageAlt, 200]]) {
+    if (value === undefined) continue
+    const text = String(value).trim()
+    if (text.length > max) return { error: `${key === "coverImageAlt" ? "Cover photo description" : key[0].toUpperCase() + key.slice(1)} must be ${max} characters or less` }
+    data[key] = text
+  }
+
+  if (description !== undefined) {
+    const text = String(description).replace(/\r\n/g, "\n").trim()
+    if (text.length > 10_000) return { error: "Description must be 10,000 characters or less" }
+    data.description = text
+  }
+
+  if (coverImage !== undefined) {
+    if (coverImage && !isMediaRef(coverImage)) return { error: "Cover photo must be an https:// link" }
+    data.coverImage = coverImage || ""
+  }
+
+  if (viewerUrl !== undefined) {
+    if (viewerUrl && !isMediaRef(viewerUrl)) return { error: "3D viewer link must start with https://" }
+    data.viewerUrl = viewerUrl || ""
+  }
+
+  for (const [key, value, label] of [["gameVideoUrl", gameVideoUrl, "game video"], ["robotVideoUrl", robotVideoUrl, "robot video"]]) {
+    if (value === undefined) continue
+    if (!value) {
+      data[key] = ""
+      continue
+    }
+    const normalized = normalizeYouTube(value)
+    if (!normalized) return { error: `The ${label} must be a YouTube video link` }
+    data[key] = normalized
+  }
+
+  // The gallery: photos and uploaded videos
+  if (photos !== undefined) {
+    if (!Array.isArray(photos)) return { error: "Photos must be a list" }
+    if (photos.length > MAX_ROBOT_PHOTOS) return { error: `A robot can have up to ${MAX_ROBOT_PHOTOS} photos and videos` }
+    const list = []
+    for (const photo of photos) {
+      if (!photo || !isMediaRef(photo.url)) return { error: "Each photo or video must be an https:// link" }
+      const alt = String(photo.alt ?? "").trim()
+      if (alt.length > 200) return { error: "Photo and video descriptions must be 200 characters or less" }
+      const type = photo.type === "video" ? "video" : "image"
+      list.push({ url: String(photo.url), alt, type })
+    }
+    data.photos = list
+  }
+
+  if (cadLinks !== undefined) {
+    if (!Array.isArray(cadLinks)) return { error: "CAD links must be a list" }
+    if (cadLinks.length > MAX_CAD_LINKS) return { error: `A robot can have up to ${MAX_CAD_LINKS} CAD links` }
+    const list = []
+    for (const link of cadLinks) {
+      const label = String(link?.label ?? "").trim()
+      const url = String(link?.url ?? "").trim()
+      if (!label && !url) continue
+      if (!label || label.length > 80) return { error: "Each CAD link needs a name of up to 80 characters" }
+      if (!isMediaRef(url)) return { error: `The link for "${label}" must start with https://` }
+      list.push({ label, url })
+    }
+    data.cadLinks = list
+  }
+
+  if (highlights !== undefined) {
+    if (!Array.isArray(highlights)) return { error: "Highlights must be a list" }
+    const list = highlights.map((h) => String(h).trim()).filter(Boolean)
+    if (list.length > MAX_HIGHLIGHTS) return { error: `A robot can have up to ${MAX_HIGHLIGHTS} highlights` }
+    if (list.some((h) => h.length > 150)) return { error: "Each highlight must be 150 characters or less" }
+    data.highlights = list
+  }
+
+  if (isVisible !== undefined) {
+    if (typeof isVisible !== "boolean") return { error: "Visibility must be true or false" }
+    data.isVisible = isVisible
+  }
+
+  return { data }
+}
+
+// Invoice fields (Sponsorship → Create Invoice). partial = true for edits.
+const INVOICE_TEXT_LIMITS = {
+  billToName: ["Bill-to name", 120],
+  contactName: ["Contact name", 120],
+  email: ["Email", 200],
+  billingAddress: ["Billing address", 500],
+  poNumber: ["PO number", 60],
+  description: ["Description", 200],
+  tierName: ["Sponsorship level", 40],
+  notes: ["Notes", 1000],
+}
+
+// "2026-12-05" -> midnight UTC that day (like donation dates), or null if it isn't a date
+const parseDay = (value) => {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null
+  const date = new Date(`${value}T00:00:00.000Z`)
+  return Number.isNaN(date.getTime()) ? null : date
+}
+
+const parseInvoiceInput = (body, { partial = false } = {}) => {
+  const input = body ?? {}
+  const data = {}
+
+  if (!partial && (!input.billToName || !input.description || input.amount === undefined || !input.issuedAt || !input.dueAt)) {
+    return { error: "Bill-to name, description, amount and both dates are required" }
+  }
+
+  for (const [key, [label, max]] of Object.entries(INVOICE_TEXT_LIMITS)) {
+    if (input[key] === undefined) continue
+    const text = String(input[key]).replace(/\r\n/g, "\n").trim()
+    if ((key === "billToName" || key === "description") && !text) return { error: `${label} can't be empty` }
+    if (text.length > max) return { error: `${label} must be ${max} characters or less` }
+    data[key] = text
+  }
+
+  if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return { error: "Email doesn't look right" }
+
+  if (input.amount !== undefined) {
+    const amount = Number(input.amount)
+    if (input.amount === "" || !Number.isInteger(amount) || amount < 1 || amount > 10_000_000) {
+      return { error: "Amount must be a whole number of dollars, at least $1" }
+    }
+    data.amount = amount
+  }
+
+  for (const key of ["issuedAt", "dueAt"]) {
+    if (input[key] === undefined) continue
+    const day = parseDay(input[key])
+    if (!day) return { error: `${key === "issuedAt" ? "Invoice date" : "Due date"} isn't a valid date` }
+    data[key] = day
+  }
+  if (data.issuedAt && data.dueAt && data.dueAt < data.issuedAt) return { error: "The due date can't be before the invoice date" }
+
+  if (input.sponsorId !== undefined) {
+    if (input.sponsorId === null || input.sponsorId === "") data.sponsorId = null
+    else {
+      const id = parseId(input.sponsorId)
+      if (!id) return { error: "Invalid sponsor" }
+      data.sponsorId = id
+    }
+  }
+
+  return { data }
+}
+
 export {
+  parseDay,
+  parseInvoiceInput,
+  normalizeYouTube,
+  parseRobotInput,
   parseTierInput,
   parseTeamStatsInput,
   parseHeroInput,

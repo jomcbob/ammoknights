@@ -1,6 +1,7 @@
 import { prisma } from "../lib/prisma.js"
 import { replaceMedia, deleteUnusedMedia } from "../lib/cloudinary.js"
 import { parseId, parseMentorInput } from "../lib/validate.js"
+import { logChange } from "../lib/history.js"
 import { serverError, isNotFound } from "./indexController.js"
 
 // Public: current mentors only, for the website
@@ -57,6 +58,7 @@ const createMentor = async (req, res) => {
 
   try {
     const mentor = await prisma.mentor.create({ data })
+    await logChange({ area: "mentor", action: "created", recordId: mentor.id, label: mentor.name, after: mentor })
     return res.status(201).json(mentor)
   } catch (error) {
     return serverError(res, error)
@@ -71,10 +73,11 @@ const updateMentor = async (req, res) => {
   if (error) return res.status(400).json({ error })
 
   try {
-    const before = await prisma.mentor.findUnique({ where: { id }, select: { photo: true } })
+    const before = await prisma.mentor.findUnique({ where: { id } })
     const mentor = await prisma.mentor.update({ where: { id }, data })
     // Remove the old file from Cloudinary if it was replaced
     replaceMedia(before?.photo, mentor.photo)
+    await logChange({ area: "mentor", action: "updated", recordId: id, label: mentor.name, before, after: mentor })
     return res.status(200).json(mentor)
   } catch (error) {
     if (isNotFound(error)) return res.status(404).json({ error: "Mentor not found" })
@@ -89,6 +92,7 @@ const deleteMentor = async (req, res) => {
   try {
     const deleted = await prisma.mentor.delete({ where: { id } })
     deleteUnusedMedia(deleted.photo)
+    await logChange({ area: "mentor", action: "deleted", recordId: id, label: deleted.name, before: deleted })
     return res.status(204).end()
   } catch (error) {
     if (isNotFound(error)) return res.status(404).json({ error: "Mentor not found" })

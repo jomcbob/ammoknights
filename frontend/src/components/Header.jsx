@@ -82,6 +82,21 @@ export default function Header() {
 
         <nav className="nav">
           <NavLink className={navClass} to="/about">About</NavLink>
+          <Link
+            className={`navLink${pathname.startsWith("/robots") ? " active" : ""}`}
+            to="/#robots"
+            onClick={(event) => {
+              // Already on the home page: just scroll down to the robots
+              const section = pathname === "/" && document.getElementById("robots")
+              if (section) {
+                event.preventDefault()
+                section.scrollIntoView({ behavior: "smooth" })
+                setMenuOpen(false)
+              }
+            }}
+          >
+            Robots
+          </Link>
 
           {/* Desktop: dropdown. Mobile menu: the sponsor links are listed directly. */}
           <div className="navDropdown">

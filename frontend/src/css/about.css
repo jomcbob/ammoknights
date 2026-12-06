@@ -81,3 +81,79 @@
     gap: 0.5rem;
   }
 }
+
+/* ---------- History: intro, awards row and award tags ---------- */
+
+.historyIntro {
+  max-width: 640px;
+  margin: -0.5rem auto 2rem;
+  color: var(--text-soft);
+  text-align: center;
+  line-height: 1.7;
+}
+
+.historyAwards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 1rem;
+
+  margin: 0 0 3rem;
+  padding: 0;
+  list-style: none;
+}
+
+.historyAwards li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  padding: 1.1rem 1.2rem;
+
+  border: 1px solid var(--blue-600);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--blue-600) 35%, transparent), transparent 60%),
+    var(--surface);
+  text-align: center;
+}
+
+.historyAwards strong {
+  color: white;
+  font-size: 1.05rem;
+}
+
+.historyAwards span {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.historyItem p + p {
+  margin-top: 0.75rem;
+}
+
+.historyTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.historyTags li {
+  padding: 0.25rem 0.7rem;
+
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--blue-600) 35%, transparent);
+  color: var(--gray-100);
+
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.historyItem .textLink {
+  display: inline-block;
+  margin-top: 1rem;
+}

@@ -79,6 +79,8 @@ const SponsorDetail = () => {
         </div>
 
         <div className="headerActions">
+          <Link to={`/sponsors/invoices/new?sponsorId=${id}`} className="secondaryButton">Create Invoice</Link>
+          <Link to={`/history?sponsorId=${id}`} className="secondaryButton">History</Link>
           <Link to={`/sponsors/${id}/edit`} className="secondaryButton">Edit Info</Link>
           <button className="dangerButton" onClick={handleDelete} disabled={deleting}>
             {deleting ? "Deleting..." : "Delete Sponsor"}

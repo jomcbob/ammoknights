@@ -71,6 +71,7 @@ const TierEditor = ({ tier, sponsorCount, onSaved }) => {
         </div>
         <span className="mutedText">
           {tierRange(tier)} · {sponsorCount ?? "–"} sponsor{sponsorCount === 1 ? "" : "s"} now
+          {" · "}<Link to={`/history?area=tier&recordId=${tier.id}`}>History</Link>
         </span>
       </div>
 

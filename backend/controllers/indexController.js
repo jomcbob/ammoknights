@@ -1,6 +1,7 @@
 import { prisma } from "../lib/prisma.js"
 import { replaceMedia, deleteUnusedMedia } from "../lib/cloudinary.js"
 import { parseId, parseSponsorInput, parseDonationInput } from "../lib/validate.js"
+import { logChange } from "../lib/history.js"
 import { assignTiers, loadCurrentTiers, loadTiers, tierWindowStart, NO_TIER } from "../lib/tiers.js"
 
 const serverError = (res, error) => {
@@ -122,6 +123,10 @@ const createNewSponsor = async (req, res) => {
       },
       include: { donations: true },
     })
+    await logChange({ area: "sponsor", action: "created", recordId: sponsor.id, label: sponsor.name, after: sponsor })
+    for (const donation of sponsor.donations) {
+      await logChange({ area: "donation", action: "created", recordId: donation.id, label: sponsor.name, sponsorId: sponsor.id, after: donation })
+    }
     return res.status(201).json(sponsor)
   } catch (error) {
     return serverError(res, error)
@@ -137,10 +142,11 @@ const updateSponsor = async (req, res) => {
   if (error) return res.status(400).json({ error })
 
   try {
-    const before = await prisma.sponsor.findUnique({ where: { id }, select: { logo: true } })
+    const before = await prisma.sponsor.findUnique({ where: { id } })
     const sponsor = await prisma.sponsor.update({ where: { id }, data })
     // Remove the old file from Cloudinary if it was replaced
     replaceMedia(before?.logo, sponsor.logo)
+    await logChange({ area: "sponsor", action: "updated", recordId: id, label: sponsor.name, before, after: sponsor })
     return res.status(200).json(sponsor)
   } catch (error) {
     if (isNotFound(error)) return res.status(404).json({ error: "Sponsor not found" })
@@ -154,8 +160,19 @@ const deleteSponsor = async (req, res) => {
   if (!id) return res.status(400).json({ error: "Invalid sponsor id" })
 
   try {
-    const deleted = await prisma.sponsor.delete({ where: { id } })
+    const deleted = await prisma.sponsor.delete({
+      where: { id },
+      include: { donations: { select: { amount: true } }, _count: { select: { notes: true } } },
+    })
     deleteUnusedMedia(deleted.logo)
+    // Their donations and notes are deleted too, so record how many there were
+    const total = deleted.donations.reduce((sum, d) => sum + d.amount, 0)
+    const extra = []
+    if (deleted.donations.length) {
+      extra.push({ field: "donations", before: `${deleted.donations.length} donation(s), $${total.toLocaleString("en-US")} in total`, after: null })
+    }
+    if (deleted._count.notes) extra.push({ field: "notes", before: `${deleted._count.notes} note(s)`, after: null })
+    await logChange({ area: "sponsor", action: "deleted", recordId: id, label: deleted.name, before: deleted, extra })
     return res.status(204).end()
   } catch (error) {
     if (isNotFound(error)) return res.status(404).json({ error: "Sponsor not found" })

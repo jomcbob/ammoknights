@@ -1,5 +1,6 @@
 import { prisma } from "../lib/prisma.js"
 import { parseTeamStatsInput } from "../lib/validate.js"
+import { logChange } from "../lib/history.js"
 import { serverError } from "./indexController.js"
 
 // There is only ever one row, id 1
@@ -33,11 +34,13 @@ const updateTeamStats = async (req, res) => {
   if (error) return res.status(400).json({ error })
 
   try {
+    const before = await prisma.teamStats.findUnique({ where: { id: STATS_ID } })
     await prisma.teamStats.upsert({
       where: { id: STATS_ID },
       update: data,
       create: { id: STATS_ID, ...data },
     })
+    await logChange({ area: "students", action: "updated", label: "Number of students", before: before ?? { studentCount: 0 }, after: data })
     return res.status(200).json(await readStats())
   } catch (error) {
     return serverError(res, error)

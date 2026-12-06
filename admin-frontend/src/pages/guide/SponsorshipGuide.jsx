@@ -115,6 +115,13 @@ const SponsorshipGuide = () => {
         Changing a tier's minimum amount moves sponsors between tiers on the website straight away.
         Tiers can't be added or deleted, and the "only one top-tier sponsor" rule always applies.
       </Callout>
+      <p>
+        Every tier change is saved in <Link to="/history?area=tier">History</Link>: when it happened,
+        what it was before and after, and which sponsors moved tier because of it. If a change was a
+        mistake, click <strong>Put back</strong> on it to restore the old values (after checking with
+        the team). Each tier card also has a History link for just that tier, and each sponsor's page
+        has a History button showing changes to that sponsor, their donations and notes.
+      </p>
     </GuideSection>
 
     <GuideSection title="Finding sponsors: View Sponsors">
@@ -142,15 +149,87 @@ const SponsorshipGuide = () => {
       </p>
     </GuideSection>
 
+    <GuideSection title="How sponsors pay">
+      <p>
+        The website's <a href="https://ammoknights.pages.dev/sponsors/become" target="_blank" rel="noreferrer">Become a Sponsor</a> page
+        asks sponsors for two quick steps:
+      </p>
+      <ol>
+        <li><strong>Fill out the form</strong> (business name, contact, email, level). The team gets an email. We use it to put their business on the website.</li>
+        <li><strong>Pay</strong> by mailed check or Venmo. The details are right next to the form:</li>
+      </ol>
+      <SimpleTable
+        headers={["Way to pay", "Details"]}
+        rows={[
+          ["Check", "Payable to Rocky Mountain Robotics Coalition Inc, mailed to Rocky Mountain Robotics Coalition Inc, C/O Community Youth in Action, 574 4th St, Idaho Falls, ID 83404. Sponsors are asked to write \"Ammoknights Team 1566\" and their level in the memo line."],
+          ["Venmo", "@Team1566 (account.venmo.com/u/Team1566)."],
+          ["Donor advised fund", "The team is also on the Schwab Donor Advised Fund (DAF)."],
+          ["Invoice", "If a business needs an invoice first, make one below and email it to them."],
+        ]}
+      />
+      <ul>
+        <li><strong>C/O</strong> means "care of": checks are for the coalition but delivered to the Community Youth in Action building. Make sure someone at CYA knows to expect mail for the coalition or the Ammoknights and who to give it to.</li>
+        <li><strong>When a payment arrives:</strong> if there's an invoice, click <strong>Mark paid</strong> on it. Otherwise add a donation on the sponsor's page (adding the sponsor first if they're new). Then email them a thank-you and receipt for their tax records, and ask for their logo if you don't have it.</li>
+        <li><strong>Venmo:</strong> if @Team1566 is a personal account rather than a Venmo charity profile, those gifts aren't automatically receipted by the nonprofit, so be sure to send the receipt yourself.</li>
+        <li><strong>Paying online by card</strong> (through Givebutter) is planned but waiting on the coalition's approval.</li>
+      </ul>
+      <h3>The nonprofit's details</h3>
+      <p>
+        Gifts go to the team's 501(c)(3), <strong>Rocky Mountain Robotics Coalition Inc</strong>, EIN <strong>26-3187521</strong>.
+        Businesses sometimes ask for these, or for a <strong>W-9</strong>: a one-page IRS form with the coalition's
+        legal name, address, EIN and tax-exempt status, signed by someone authorized for the coalition. Fill it out
+        once (free from irs.gov), save it as a PDF, and attach it when a business asks or with invoices.
+        It's not a donation receipt, and it isn't filed with the IRS.
+      </p>
+      <Callout>
+        The payment details on the website are in <code>frontend/src/data/sponsorPayments.js</code>, and the
+        details printed on invoices are in <code>admin-frontend/src/utils/org.js</code>. If the address or
+        payee ever changes, update both.
+      </Callout>
+    </GuideSection>
+
+    <GuideSection title="Invoices">
+      <p>
+        Some businesses need an invoice before they can pay. Make one in{" "}
+        <Link to="/sponsors/invoices/new">Sponsorship → Create Invoice</Link> (or with the{" "}
+        <strong>Create Invoice</strong> button on a sponsor's page):
+      </p>
+      <ul>
+        <li>Pick the sponsor, or leave it as <em>New business</em> and type their details. Choosing a sponsorship level fills in its amount and the description.</li>
+        <li>The preview shows exactly what the PDF will look like. <strong>Save &amp; Download PDF</strong> gives it the next number (INV-2026-001, INV-2026-002, ...) and downloads it.</li>
+        <li>On the invoice's page, <strong>Email…</strong> opens a ready-written email. Attach the PDF you downloaded and send it from the team account.</li>
+        <li>When the payment arrives, click <strong>Mark paid</strong>. That adds the donation to the sponsor (creating the sponsor if they're new), so their tier and the website update. Clicked it by mistake? <strong>Undo payment</strong> removes the donation again.</li>
+        <li>Made one in error? <strong>Void</strong> cancels it. Voided invoices stay in the list and their numbers are never reused, so the paperwork stays tidy.</li>
+      </ul>
+      <p>
+        <Link to="/sponsors/invoices">Invoices</Link> shows how much is still owed, and anything past its due date is marked <strong>Overdue</strong>.
+        If a sponsor asks for an invoice (by email or in the sponsor form's message), make it here.
+      </p>
+      <Callout>
+        Invoices include the coalition's legal name, mailing address and EIN, so businesses have what they need for their records.
+        These are set in <code>admin-frontend/src/utils/org.js</code> if they ever change.
+      </Callout>
+    </GuideSection>
+
     <GuideSection title="A typical workflow">
       <ol>
         <li>A business fills in the <strong>Become a Sponsor</strong> form on the website, and the team gets an email.</li>
-        <li>Someone contacts them. Write a <strong>note</strong> on the sponsor's page about the conversation.</li>
-        <li>When the gift arrives, <Link to="/sponsors/add">add the sponsor</Link> (if they're new) with their logo, then <strong>add a donation</strong> on their page.</li>
+        <li>Someone contacts them. Write a <strong>note</strong> on the sponsor's page about the conversation. If they need an invoice, <Link to="/sponsors/invoices/new">create one</Link> and email it.</li>
+        <li>
+          When the check or Venmo arrives, record it. If you sent them an invoice, click <strong>Mark paid</strong> on
+          it (that adds the sponsor too, if they're new). If not, <Link to="/sponsors/add">add the sponsor</Link> if
+          they're new, then <strong>add a donation</strong> on their page. Then add their logo, and send them a
+          thank-you and a receipt.
+        </li>
         <li>The website updates by itself: they appear in their tier on the Sponsors page (and in the logo carousel, for tiers set to show there).</li>
         <li>At the end of the season, export the CSV to send thank-yous and keep records.</li>
         <li>About a year later, check <strong>View Sponsors</strong> sorted by oldest donation to see who to ask to renew.</li>
       </ol>
+      <Callout>
+        Expecting a form email (from the website's forms) that hasn't arrived? Check the Gmail
+        <strong> Spam</strong> folder just in case, and the Spam tab in the Web3Forms dashboard:
+        messages its own filter catches never reach the inbox.
+      </Callout>
       <Callout tone="warning">
         Deleting a sponsor also deletes all of their donations and notes, and it can't be undone.
         To correct a mistake, edit or delete the single donation instead.

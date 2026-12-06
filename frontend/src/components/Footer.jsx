@@ -1,4 +1,5 @@
 import { Link } from "react-router"
+import SocialLinks from "./SocialLinks"
 
 const Footer = () => {
   return (
@@ -16,6 +17,8 @@ const Footer = () => {
           <Link className="btn" to="/sponsors/become">Become a Sponsor</Link>
           <Link className="btn secondary" to="/contact">Contact Us</Link>
         </div>
+
+        <SocialLinks variant="footer" label="Follow the Ammoknights" />
       </div>
     </footer>
   )

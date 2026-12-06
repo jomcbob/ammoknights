@@ -3,6 +3,112 @@ import Header from "../components/Header"
 import { useEffect } from "react"
 import Footer from "../components/Footer"
 
+// The team's history, from the old team website's Team History page and FIRST's records.
+// Add a new milestone by adding an entry here (newest goes at the bottom).
+const AWARDS = [
+  { name: "Chairman's Award", detail: "Oregon Regional, 2009" },
+  { name: "Regional Winners", detail: "Idaho Regional, 2019" },
+  { name: "Entrepreneurship Award", detail: "2007 (twice) and 2010" },
+  { name: "Highest Rookie Seed", detail: "Pacific Northwest Regional, 2005" },
+]
+
+const HISTORY = [
+  {
+    year: "2005",
+    title: "The Ammoknights Begin",
+    text: [
+      "Idaho's first team to register with FIRST was started through a joint effort of the GK-12 National Science Foundation program, Idaho State University, INRA, and Hillcrest High School instructors Richard Anderson and Curtis Thomas.",
+      "In the rookie season, 21 students from Hillcrest and Bonneville High Schools built a robot for Triple Play and competed at the Pacific Northwest Regional, finishing fifth overall and bringing home the Highest Rookie Seed Award.",
+    ],
+    awards: ["Highest Rookie Seed Award"],
+  },
+  {
+    year: "2006",
+    title: "Growing FIRST in Idaho",
+    text: [
+      "The team promoted FIRST across Southern Idaho and helped grow the number of Idaho teams from two to eight. With students from Idaho Falls High School joining, the team grew to 25 members.",
+      "Working with the other Idaho teams, the Ammoknights raised enough to send all eight teams to the Pacific Northwest Regional, and also competed at the Colorado Regional. The 2006 Aim High robot worked in the lab but had intermittent problems at events, which made for an excellent learning experience.",
+      "That summer and fall, the team presented to Idaho National Laboratory and other organizations, which led to a $100,000 grant for all of Idaho's teams, plus $2,000 per team in fall 2007. Idaho grew to nine teams and Utah from two to three.",
+    ],
+  },
+  {
+    year: "2007",
+    title: "Finals in San Diego",
+    text: [
+      "The Rack 'N Roll robot made it to the final rounds at the San Diego Regional. At both of its regionals, the team won the Kleiner Perkins Caufield & Byers Entrepreneurship Award for its business plan and vision for expanding FIRST in the Rocky Mountain region.",
+      "With growing community support, the local school district passed a bond that doubled the size of the team's facilities that summer.",
+    ],
+    awards: ["Entrepreneurship Award × 2", "San Diego Regional finals"],
+  },
+  {
+    year: "2008",
+    title: "The Rocky Mountain Robotics Coalition",
+    text: [
+      "The team taught classes at NASA Space Camp, presented at the INL Science Expo, helped run local robotics competitions and marched in the Idaho Falls Fourth of July Parade.",
+      "The Ammoknights also established the Rocky Mountain Robotics Coalition, a 501(c)(3) nonprofit that supports robotics teams in Idaho, Montana, Utah and Wyoming.",
+    ],
+  },
+  {
+    year: "2009",
+    title: "Chairman's Award",
+    text: [
+      "At the Oregon Regional, the Ammoknights won the Chairman's Award, FIRST's most prestigious award, which took the team to the international championship in Atlanta, Georgia.",
+      "That fall, students began building Seasonal Globe Experiment kits as a STEM project for elementary students, and started a humanitarian project to help children in developing countries get an education.",
+    ],
+    awards: ["Chairman's Award"],
+  },
+  {
+    year: "2010",
+    title: "Semifinals and a T-shirt Cannon",
+    text: [
+      "The robot reached the semifinals on the fourth alliance, finishing seventh overall, and the team won the Entrepreneurship Award again. Year-round outreach grew the team to 30 members.",
+      "That summer the team ran its first robot camp and finished a T-shirt cannon robot for school games, assemblies and presentations.",
+    ],
+    awards: ["Entrepreneurship Award", "Semifinalists"],
+  },
+  {
+    year: "2011–2018",
+    title: "A New Robot Every Season",
+    text: [
+      "The Ammoknights kept competing every year, designing and building a new robot for each season's challenge. In 2017 the team was picked for the Idaho Regional playoffs.",
+    ],
+    robot: "2017-robot",
+    robotLabel: "See the 2017 robot",
+  },
+  {
+    year: "2019",
+    title: "Regional Champions",
+    text: [
+      "The Ammoknights won the Idaho Regional, going 6–1 in the playoffs on Alliance 2, and earned a place at the FIRST Championship in Houston.",
+    ],
+    awards: ["Idaho Regional Winners", "FIRST Championship"],
+    robot: "2019-robot",
+  },
+  {
+    year: "2020",
+    title: "Holding On Through the Pandemic",
+    text: [
+      "When the 2020 competition was cancelled because of the pandemic, the team also had to move out of the Technical Careers High School, and membership dropped from around 20 students to fewer than 10.",
+      "The team held on, took part in FIRST in 2021 and returned to competition in 2022, working out of TRHS and members' garages.",
+    ],
+  },
+  {
+    year: "2023",
+    title: "A New Home",
+    text: [
+      "The team moved to the Idaho Falls Community Youth in Action center, and membership has been climbing ever since.",
+    ],
+    robot: "2023-robot",
+  },
+  {
+    year: "Today",
+    title: "A Community Team",
+    text: [
+      "The Ammoknights are a community team, kept going by parents and mentors who volunteer their time, serving high-school students from across the Idaho Falls area.",
+    ],
+  },
+]
+
 export default function About() {
 
   useEffect(() => {
@@ -110,50 +216,39 @@ export default function About() {
             <h2>Built Since 2005</h2>
           </div>
 
+          <p className="historyIntro">
+            From Idaho's first FIRST team to a community team today, here are some of the
+            moments that shaped the Ammoknights.
+          </p>
+
+          {/* The team's biggest awards, so they're seen first */}
+          <ul className="historyAwards">
+            {AWARDS.map((award) => (
+              <li key={award.name}>
+                <strong>{award.name}</strong>
+                <span>{award.detail}</span>
+              </li>
+            ))}
+          </ul>
+
           <div className="history">
-            <div className="historyItem">
-            <div className="historyYear">2005</div>
-            <div>
-              <h3>The Ammoknights Begin</h3>
-              <p>
-                Curtis Thomas and Richard Anderson founded Team 1566 at
-                Hillcrest High School, creating Idaho's first FIRST FRC team.
-              </p>
-            </div>
-          </div>
-
-          <div className="historyItem">
-            <div className="historyYear">Every Year</div>
-            <div>
-              <h3>Competing in FRC</h3>
-              <p>
-                The team has continued competing in FIRST competitions,
-                designing and building a new robot for each year's challenge.
-              </p>
-            </div>
-          </div>
-
-          <div className="historyItem">
-            <div className="historyYear">2019</div>
-            <div>
-              <h3>Regional Champions</h3>
-              <p>
-                The Ammoknights won their regional competition and earned a
-                place at the FIRST World Championship.
-              </p>
-            </div>
-          </div>
-
-          <div className="historyItem">
-            <div className="historyYear">Today</div>
-            <div>
-              <h3>A Community Team</h3>
-              <p>
-                The Ammoknights are now a community-based team serving
-                high-school students from across the Idaho Falls area.
-              </p>
-            </div>
-          </div>
+            {HISTORY.map((item) => (
+              <div className="historyItem" key={item.year + item.title}>
+                <div className="historyYear">{item.year}</div>
+                <div>
+                  <h3>{item.title}</h3>
+                  {item.text.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+                  {item.awards && (
+                    <ul className="historyTags">
+                      {item.awards.map((award) => <li key={award}>{award}</li>)}
+                    </ul>
+                  )}
+                  {item.robot && (
+                    <Link className="textLink" to={`/robots/${item.robot}`}>{item.robotLabel ?? `See the ${item.year} robot`} →</Link>
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

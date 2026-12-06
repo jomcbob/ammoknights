@@ -1,5 +1,6 @@
 import { prisma } from "../lib/prisma.js"
 import { parseHeroInput } from "../lib/validate.js"
+import { logChange } from "../lib/history.js"
 import { serverError } from "./indexController.js"
 import { replaceMedia } from "../lib/cloudinary.js"
 
@@ -31,6 +32,7 @@ const updateHero = async (req, res) => {
     // Remove the old video/poster from Cloudinary if they were replaced
     replaceMedia(before?.videoUrl, hero.videoUrl)
     replaceMedia(before?.posterUrl, hero.posterUrl)
+    await logChange({ area: "hero", action: "updated", label: "Home page video", before, after: hero })
     return res.status(200).json(hero)
   } catch (error) {
     return serverError(res, error)

@@ -9,13 +9,14 @@
 
 .homeHero {
   position: relative;
-  height: min(56vw, 85vh);
-  min-height: 420px;
-  padding: 0 var(--page-x);
+  height: min(64vw, 94vh);
+  min-height: 620px;
+  /* Top padding keeps the title clear of the floating header */
+  padding: 6rem var(--page-x) 0;
 
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
 
   overflow: hidden;
   text-align: center;
@@ -37,16 +38,21 @@
   inset: 0;
   z-index: 1;
 
+  /* Darkens the video, then fades it into the section below (Our Robots), so the
+     stats at the bottom sit on a smooth gradient instead of a hard edge */
   background:
     linear-gradient(to bottom,
-      color-mix(in srgb, var(--blue-900) 55%, transparent),
-      color-mix(in srgb, var(--blue-900) 75%, transparent) 70%,
-      var(--page-bg));
+      color-mix(in srgb, var(--blue-900) 55%, transparent) 0%,
+      color-mix(in srgb, var(--blue-900) 70%, transparent) 55%,
+      color-mix(in srgb, var(--section-alt-bg) 92%, transparent) 85%,
+      var(--section-alt-bg) 100%);
 }
 
 .homeHeroText {
   position: relative;
   z-index: 2;
+  flex: 1;
+  justify-content: center;
 
   display: flex;
   flex-direction: column;
@@ -72,12 +78,97 @@
   color: white;
 }
 
+.homeHeroBottom {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: var(--content-width);
+  padding-bottom: clamp(2rem, 5vh, 3.5rem);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.5rem, 4vh, 2.5rem);
+}
+
+
+/* ---------- Team numbers at the bottom of the hero ---------- */
+
+.heroStats {
+  width: 100%;
+  margin: 0;
+  padding-top: clamp(1.25rem, 3vh, 2rem);
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  /* A thin line across the top that fades out at both ends */
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(90deg, transparent, color-mix(in srgb, white 22%, transparent) 20%, color-mix(in srgb, white 22%, transparent) 80%, transparent) 1;
+}
+
+.heroStat {
+  position: relative;
+  padding: 0 1rem;
+
+  display: flex;
+  /* The number (dd) shows above its label (dt), and every number lines up at the
+     top even when a label wraps onto two lines */
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Soft dividers between the numbers */
+.heroStat + .heroStat::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 15%;
+  bottom: 15%;
+
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, white 18%, transparent), transparent);
+}
+
+.heroStat dd {
+  margin: 0;
+
+  color: white;
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+
+  text-shadow: 0 4px 30px color-mix(in srgb, var(--blue-500) 45%, transparent);
+}
+
+.heroStat dt {
+  color: var(--text-muted);
+  font-size: clamp(0.68rem, 1.1vw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .heroStats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 1.5rem;
+  }
+
+  /* In two columns, only the right-hand number gets a divider */
+  .heroStat:nth-child(3)::before {
+    display: none;
+  }
+}
+
 
 /* ---------- 3D robot viewer ---------- */
-
-.robotSection {
-  padding-top: 0;
-}
 
 .robotViewer {
   position: relative;
