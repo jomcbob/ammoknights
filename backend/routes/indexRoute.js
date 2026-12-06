@@ -7,6 +7,9 @@ import * as sectionController from "../controllers/sectionController.js"
 import * as heroController from "../controllers/heroController.js"
 import * as teamStatsController from "../controllers/teamStatsController.js"
 import * as tierController from "../controllers/tierController.js"
+import * as robotController from "../controllers/robotController.js"
+import * as invoiceController from "../controllers/invoiceController.js"
+import * as historyController from "../controllers/historyController.js"
 import * as authController from "../controllers/authController.js"
 import requireAdmin from "../middleware/requireAdmin.js"
 import { loginRateLimit } from "../middleware/loginRateLimit.js"
@@ -26,6 +29,8 @@ indexRouter.get('/sections', sectionController.getVisibleSections)
 indexRouter.get('/hero', heroController.getHero)
 indexRouter.get('/team-stats', teamStatsController.getTeamStats)
 indexRouter.get('/tiers', tierController.getTiers)
+indexRouter.get('/robots', robotController.getVisibleRobots)
+indexRouter.get('/robots/:slug', robotController.getRobotBySlug)
 
 
 // ------ SPONSORS (admin only) -------- //
@@ -72,6 +77,29 @@ indexRouter.patch('/team-stats', requireAdmin, teamStatsController.updateTeamSta
 
 // ------ SPONSOR TIERS (admin only) -------- //
 indexRouter.patch('/tiers/:id', requireAdmin, tierController.updateTier)
+
+
+
+// ------ ROBOTS (admin only) -------- //
+indexRouter.get('/admin/robots', requireAdmin, robotController.getAllRobotsAdmin)
+indexRouter.get('/admin/robots/:id', requireAdmin, robotController.getRobotAdmin)
+indexRouter.post('/robots', requireAdmin, robotController.createRobot)
+indexRouter.patch('/robots/:id', requireAdmin, robotController.updateRobot)
+indexRouter.delete('/robots/:id', requireAdmin, robotController.deleteRobot)
+
+
+// ------ INVOICES (admin only) -------- //
+indexRouter.get('/admin/invoices', requireAdmin, invoiceController.getInvoices)
+indexRouter.get('/admin/invoices/:id', requireAdmin, invoiceController.getInvoice)
+indexRouter.post('/admin/invoices', requireAdmin, invoiceController.createInvoice)
+indexRouter.patch('/admin/invoices/:id', requireAdmin, invoiceController.updateInvoice)
+indexRouter.post('/admin/invoices/:id/pay', requireAdmin, invoiceController.markPaid)
+indexRouter.post('/admin/invoices/:id/unpay', requireAdmin, invoiceController.markUnpaid)
+indexRouter.post('/admin/invoices/:id/void', requireAdmin, invoiceController.voidInvoice)
+
+// ------ CHANGE HISTORY (admin only) -------- //
+indexRouter.get('/admin/history', requireAdmin, historyController.getHistory)
+indexRouter.post('/admin/history/:id/restore', requireAdmin, historyController.restoreChange)
 
 
 export default indexRouter

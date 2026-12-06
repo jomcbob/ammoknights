@@ -24,7 +24,29 @@ const getTeamStats = () => apiFetch("/team-stats", { auth: false })
 // Sponsorship tiers, lowest first, each with maxAmount (null for the top) and isTitle
 const getTiers = () => apiFetch("/tiers", { auth: false })
 
+// The change history, newest first. filters: { area?, recordId?, sponsorId?, page? }
+// Returns { entries, total, page, pageSize }
+const getHistory = (filters = {}) => {
+  const params = new URLSearchParams(Object.entries(filters).filter(([, value]) => value != null && value !== ""))
+  return apiFetch(`/admin/history${params.size ? `?${params}` : ""}`)
+}
+
+// Admin-only: every robot, including hidden ones, newest season first
+const getRobots = () => apiFetch("/admin/robots")
+
+const getRobot = (id) => apiFetch(`/admin/robots/${id}`)
+
+// Admin-only: invoices, newest first (optionally only one sponsor's)
+const getInvoices = (sponsorId) => apiFetch(`/admin/invoices${sponsorId ? `?sponsorId=${sponsorId}` : ""}`)
+
+const getInvoice = (id) => apiFetch(`/admin/invoices/${id}`)
+
 export {
+  getInvoices,
+  getInvoice,
+  getRobots,
+  getRobot,
+  getHistory,
   getTiers,
   getHero,
   getTeamStats,

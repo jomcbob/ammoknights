@@ -4,6 +4,7 @@ import Header from "../components/Header"
 import Footer from "../components/Footer"
 import useTiers, { tierRange } from "../hooks/useTiers"
 import { Link } from "react-router"
+import { PAYEE, MAILING_ADDRESS, TEAM_EMAIL, VENMO_URL, VENMO_HANDLE } from "../data/sponsorPayments"
 
 const BecomeSponsor = () => {
   const [selectedLevel, setSelectedLevel] = useState("")
@@ -43,7 +44,7 @@ const BecomeSponsor = () => {
       const data = await response.json()
 
       if (data.success) {
-        alert("Thank you! Your sponsorship offer has been submitted.")
+        alert("Thank you! We've got your details and will add your business to our website. To finish, please mail a check or pay with Venmo (see \"How to pay\").")
         form.reset()
         setSelectedLevel("")
       } else {
@@ -188,32 +189,63 @@ const BecomeSponsor = () => {
 
       <section className="section alt" id="sponsor-signup">
         <div className="container split top">
-          <div>
+          <div className="sponsorSteps">
             <div className="sectionHeading left">
               <span className="eyebrow">Become a sponsor</span>
               <h2>Join the Team.</h2>
               <p>
-                Interested in supporting the Ammoknights? Fill out the form and
-                we'll get in touch with you about your sponsorship.
+                Becoming a sponsor takes two quick steps:
               </p>
             </div>
 
-            <div className="card">
-              <h3>Sponsor Contact</h3>
-              <p>
-                <strong>Team Email</strong>
-                <br />
-                <a className="textLink" href="mailto:First1566Ammoknights@gmail.com">First1566Ammoknights@gmail.com</a>
-              </p>
+            <ol className="stepList">
+              <li>
+                <strong>Tell us about your business.</strong>
+                <span>
+                  Fill out the form so we can put your business on our website and thank
+                  you properly. It doesn't charge you anything.
+                </span>
+              </li>
+              <li>
+                <strong>Send your gift</strong>
+                <span>by mailed check or Venmo, whichever is easiest.</span>
+              </li>
+            </ol>
+
+            <div className="card payByCheck" id="how-to-pay">
+              <span className="eyebrow">How to pay</span>
+
+              <dl className="payDetails">
+                <div>
+                  <dt>Mail a check payable to</dt>
+                  <dd><strong>{PAYEE}</strong></dd>
+                </div>
+                <div>
+                  <dt>Mail to</dt>
+                  <dd>
+                    <address>
+                      {MAILING_ADDRESS.map((line) => <span key={line}>{line}</span>)}
+                    </address>
+                  </dd>
+                </div>
+                <div>
+                  <dt>In the memo line</dt>
+                  <dd>"Ammoknights Team 1566" and your sponsorship level</dd>
+                </div>
+                <div>
+                  <dt>Or pay with Venmo</dt>
+                  <dd>
+                    <a className="btn venmoButton" href={VENMO_URL} target="_blank" rel="noopener noreferrer">
+                      Pay {VENMO_HANDLE} on Venmo
+                    </a>
+                  </dd>
+                </div>
+              </dl>
 
               <p className="smallPrint">
-                Donations are made through the{" "}
-                <strong>Rocky Mountain Robotics Coalition</strong>, a
-                501(c)(3) organization.
-              </p>
-
-              <p className="smallPrint">
-                We are also on the Schwab Donor Advised Fund (DAF).
+                Questions? Email <a className="textLink" href={`mailto:${TEAM_EMAIL}`}>{TEAM_EMAIL}</a>.
+                Donations are made through the <strong>Rocky Mountain Robotics Coalition</strong>,
+                a 501(c)(3) organization. We are also on the Schwab Donor Advised Fund (DAF).
               </p>
             </div>
           </div>
@@ -283,8 +315,10 @@ const BecomeSponsor = () => {
             </button>
 
             <p className="formNote">
-              Submitting this form does not process a payment. A team member
-              will contact you with the next steps to complete your sponsorship. All donations are tax deductible through the Rocky Mountain Robotics Coalition, a 501(c)(3) organization.
+              Submitting this form doesn't charge you anything. We use it to add your
+              business to our website. Then just mail a check or pay with Venmo
+              (see <a className="textLink" href="#how-to-pay">How to pay</a>). All donations are tax
+              deductible through the Rocky Mountain Robotics Coalition, a 501(c)(3) organization.
             </p>
           </form>
         </div>

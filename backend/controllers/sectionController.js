@@ -1,6 +1,7 @@
 import { prisma } from "../lib/prisma.js"
 import { replaceMedia, deleteUnusedMedia } from "../lib/cloudinary.js"
 import { parseId, parseSectionInput } from "../lib/validate.js"
+import { logChange } from "../lib/history.js"
 import { serverError, isNotFound } from "./indexController.js"
 
 const ORDER = [{ position: "asc" }, { id: "asc" }]
@@ -52,6 +53,7 @@ const createSection = async (req, res) => {
     const section = await prisma.section.create({
       data: { ...data, position: (last._max.position ?? -1) + 1 },
     })
+    await logChange({ area: "section", action: "created", recordId: section.id, label: section.title, after: section })
     return res.status(201).json(section)
   } catch (error) {
     return serverError(res, error)
@@ -66,10 +68,11 @@ const updateSection = async (req, res) => {
   if (error) return res.status(400).json({ error })
 
   try {
-    const before = await prisma.section.findUnique({ where: { id }, select: { image: true } })
+    const before = await prisma.section.findUnique({ where: { id } })
     const section = await prisma.section.update({ where: { id }, data })
     // Remove the old file from Cloudinary if it was replaced
     replaceMedia(before?.image, section.image)
+    await logChange({ area: "section", action: "updated", recordId: id, label: section.title, before, after: section })
     return res.status(200).json(section)
   } catch (error) {
     if (isNotFound(error)) return res.status(404).json({ error: "Section not found" })
@@ -84,6 +87,7 @@ const deleteSection = async (req, res) => {
   try {
     const deleted = await prisma.section.delete({ where: { id } })
     deleteUnusedMedia(deleted.image)
+    await logChange({ area: "section", action: "deleted", recordId: id, label: deleted.title, before: deleted })
     return res.status(204).end()
   } catch (error) {
     if (isNotFound(error)) return res.status(404).json({ error: "Section not found" })
@@ -99,7 +103,7 @@ const reorderSections = async (req, res) => {
   }
 
   try {
-    const existing = await prisma.section.findMany({ select: { id: true } })
+    const existing = await prisma.section.findMany({ select: { id: true, title: true }, orderBy: ORDER })
     const existingIds = new Set(existing.map((s) => s.id))
     if (ids.length !== existingIds.size || ids.some((id) => !existingIds.has(Number(id)))) {
       return res.status(400).json({ error: "The list must include every section exactly once. Reload and try again." })
@@ -112,6 +116,16 @@ const reorderSections = async (req, res) => {
     )
 
     const sections = await prisma.section.findMany({ orderBy: ORDER })
+    const beforeOrder = existing.map((s) => s.title)
+    const afterOrder = sections.map((s) => s.title)
+    if (beforeOrder.join("\n") !== afterOrder.join("\n")) {
+      await logChange({
+        area: "section",
+        action: "reordered",
+        label: "Section order",
+        extra: [{ field: "order", before: beforeOrder, after: afterOrder }],
+      })
+    }
     return res.status(200).json(sections)
   } catch (error) {
     return serverError(res, error)

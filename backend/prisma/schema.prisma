@@ -21,6 +21,7 @@ model Sponsor {
   websiteUrl String        @default("")
   donations  Donation[]
   notes      SponsorNote[]
+  invoices   Invoice[]
 }
 
 // One gift from a sponsor. A sponsor can donate many times.
@@ -52,15 +53,15 @@ model SponsorNote {
 }
 
 model Mentor {
-  id           Int      @id @default(autoincrement())
-  name         String
-  bio          String
+  id        Int      @id @default(autoincrement())
+  name      String
+  bio       String
   // Year they started mentoring; years with the team is calculated from this
-  startYear    Int
+  startYear Int
   // true = mentoring now (shown on the website), false = past mentor
-  isCurrent    Boolean  @default(true)
-  photo        String   @default("")
-  createdAt    DateTime @default(now())
+  isCurrent Boolean  @default(true)
+  photo     String   @default("")
+  createdAt DateTime @default(now())
 }
 
 // A "heading + text + photo" block on the home page.
@@ -103,20 +104,119 @@ model TeamStats {
 // The tier with the highest minAmount is the Title tier: only one sponsor can hold it
 // (see backend/lib/tiers.js).
 model SponsorTier {
-  id          Int      @id @default(autoincrement())
-  name        String   @unique
+  id           Int      @id @default(autoincrement())
+  name         String   @unique
   // Whole dollars given in the last 12 months to reach this tier
-  minAmount   Int      @unique
+  minAmount    Int      @unique
   // Hex color used for this tier on the public Sponsors page
-  color       String
-  description String   @default("")
+  color        String
+  description  String   @default("")
   // Shown as a checklist on the Become a Sponsor page, in this order
-  benefits    String[]
+  benefits     String[]
   // Highlighted with a "Featured" badge on the Become a Sponsor page
-  featured    Boolean  @default(false)
+  featured     Boolean  @default(false)
   // Sponsors in this tier are listed on the public Sponsors page
-  listedOnSite Boolean @default(true)
+  listedOnSite Boolean  @default(true)
   // Sponsors in this tier get their logo in the scrolling sponsor carousel
-  inCarousel  Boolean  @default(false)
-  updatedAt   DateTime @updatedAt
+  inCarousel   Boolean  @default(false)
+  updatedAt    DateTime @updatedAt
+}
+
+// A record of every change made in the admin panel, so the team can see what changed,
+// when, and what it was before (and put tier changes back).
+// There's no foreign key, so history is kept even after the thing it's about is deleted.
+model ChangeLog {
+  id           Int      @id @default(autoincrement())
+  createdAt    DateTime @default(now())
+  // What kind of thing changed: sponsor, donation, note, tier, mentor, section, hero, students
+  area         String
+  // created, updated, deleted, reordered or restored
+  action       String
+  // The id of the changed row (null for one-row things like the hero)
+  recordId     Int?
+  // A readable name at the time of the change, e.g. "Knight" or "Boeing"
+  label        String
+  // For donations and notes: the sponsor they belong to
+  sponsorId    Int?
+  // [{ field, before, after }] for each field that changed
+  changes      Json
+  // For "restored" entries: the entry that was put back
+  restoredFrom Int?
+
+  @@index([createdAt])
+  @@index([area, recordId])
+  @@index([sponsorId])
+}
+
+// A robot the team built, shown in "Our Robots" on the home page, each with its own page.
+model Robot {
+  id            Int      @id @default(autoincrement())
+  name          String
+  // Competition season, e.g. 2025
+  year          Int
+  // That season's FRC game, e.g. "REEFSCAPE"
+  game          String   @default("")
+  // Used in the page address, e.g. /robots/2025-iron-lancer (made from year + name)
+  slug          String   @unique
+  // One or two sentences for the card on the home page
+  summary       String   @default("")
+  // The full write-up on the robot's page. Paragraphs are separated by a blank line.
+  description   String   @default("")
+  coverImage    String   @default("")
+  coverImageAlt String   @default("")
+  // Gallery in display order: [{ url, alt, type }], type is "image" or "video"
+  photos        Json     @default("[]")
+  // Links to CAD files or models: [{ label, url }]
+  cadLinks      Json     @default("[]")
+  // Optional embeddable 3D viewer link (e.g. TwinWorks), shown on the robot's page
+  viewerUrl     String   @default("")
+  // YouTube: FIRST's official video for that season's game, and our video of the robot in action
+  gameVideoUrl  String   @default("")
+  robotVideoUrl String   @default("")
+  // Short facts or awards, e.g. "Swerve drive" or "Regional finalist", in order
+  highlights    String[]
+  // Hidden robots are kept but not shown on the website
+  isVisible     Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([year])
+}
+
+// An invoice made in the admin panel (Sponsorship → Create Invoice) and downloaded as a PDF.
+// Numbers count up each year: INV-2026-001, INV-2026-002, ... They are never reused.
+model Invoice {
+  id             Int       @id @default(autoincrement())
+  number         String    @unique
+  year           Int
+  // The count within the year (1, 2, 3, ...) that the number is made from
+  sequence       Int
+  // The sponsor it's for. Optional: a new business may not be a sponsor yet.
+  sponsorId      Int?
+  sponsor        Sponsor?  @relation(fields: [sponsorId], references: [id], onDelete: SetNull)
+  // Who it's billed to, as printed on the invoice
+  billToName     String
+  contactName    String    @default("")
+  email          String    @default("")
+  billingAddress String    @default("")
+  poNumber       String    @default("")
+  // The line on the invoice, e.g. "Knight sponsorship, 2026 season"
+  description    String
+  tierName       String    @default("")
+  // Whole dollars
+  amount         Int
+  issuedAt       DateTime
+  dueAt          DateTime
+  notes          String    @default("")
+  // UNPAID, PAID or VOID
+  status         String    @default("UNPAID")
+  paidAt         DateTime?
+  // The donation recorded when it was marked paid
+  donationId     Int?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@unique([year, sequence])
+  @@index([status])
+  @@index([sponsorId])
 }

@@ -167,7 +167,7 @@ aside .openSidebar:hover {
   min-width: 100%;
 }
 
-button.trigger {
+.trigger {
   width: 100%;
 
   display: flex;
@@ -185,15 +185,15 @@ button.trigger {
   cursor: pointer;
 }
 
-button.trigger:hover:not(.active) {
+.trigger:hover:not(.active) {
   background-color: var(--sidebar-hover);
 }
 
-button.trigger.active {
+.trigger.active {
   background-color: var(--sidebar-hover);
 }
 
-button.trigger img {
+.trigger img {
   width: 1rem;
   height: 1rem;
 

@@ -7,6 +7,7 @@ import BecomeSponsor from './pages/BecomeSponsor.jsx'
 import WhyBecomeSponsor from './pages/WhyBecomeSponsor.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
+import RobotPage from './pages/RobotPage.jsx'
 import './css/globle.css'
 import './css/layout.css'
 import './css/header.css'
@@ -17,6 +18,7 @@ import './css/viewSponsors.css'
 import './css/becomeSponsor.css'
 import './css/whyBecomeSponsor.css'
 import './css/contact.css'
+import './css/robots.css'
 
 const router = createBrowserRouter([
   {
@@ -42,6 +44,10 @@ const router = createBrowserRouter([
   {
     path: "/about",
     element: <About />
+  },
+  {
+    path: "/robots/:slug",
+    element: <RobotPage />
   }
 ])
 

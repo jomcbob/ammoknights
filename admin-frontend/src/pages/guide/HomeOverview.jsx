@@ -39,7 +39,7 @@ const HomeOverview = () => (
       <ul>
         <li>
           Use the <strong>sidebar</strong> on the left. Click a heading (Home, Edit Sections,
-          Sponsorship, People) to open it, then pick a page.
+          Sponsorship, People, Robots) to open it, then pick a page. <strong>History</strong> is at the bottom of the sidebar, just above Log Out.
         </li>
         <li>
           The button at the top right of the sidebar hides it, to give you more room. The team logo
@@ -56,7 +56,9 @@ const HomeOverview = () => (
     <GuideSection title="What you can do here">
       <ul>
         <li><strong>Edit Sections:</strong> change the home page video and the photo-and-text sections under it.</li>
-        <li><strong>Sponsorship:</strong> add sponsors, record their donations, keep private notes, export a list, and set the sponsorship tiers (prices, benefits, colors).</li>
+        <li><strong>Sponsorship:</strong> add sponsors, record their donations, keep private notes, export a list, make invoices (as PDFs) and track which are paid, and set the sponsorship tiers (prices, benefits, colors).</li>
+        <li><strong>History:</strong> see every change made here, when it happened, and what it was before. Tier changes can be put back with one click.</li>
+        <li><strong>Robots:</strong> add each season's robot with its own page on the website: write-up, highlights, photo gallery, CAD links and an optional 3D model.</li>
         <li><strong>People:</strong> add and update mentors, and set the number of students on the team (only the number is stored, never names).</li>
       </ul>
       <p>
@@ -69,6 +71,12 @@ const HomeOverview = () => (
       <Callout>
         The <strong>public website</strong> is <a href="https://ammoknights.pages.dev" target="_blank" rel="noreferrer">ammoknights.pages.dev</a>.
         Open it in another tab to check your changes.
+      </Callout>
+      <Callout>
+        <strong>How sponsors pay:</strong> by mailed check (payable to Rocky Mountain Robotics
+        Coalition Inc, sent C/O Community Youth in Action) or by Venmo (@Team1566). It's all
+        explained on the website's Become a Sponsor page. See the{" "}
+        <Link to="/home/sponsorship">Sponsorship guide</Link> for what to do when a payment arrives.
       </Callout>
       <Callout tone="warning">
         Deleting a sponsor, mentor or section can't be undone. If you're unsure,

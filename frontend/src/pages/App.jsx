@@ -4,9 +4,11 @@ import Header from "../components/Header"
 import Footer from "../components/Footer"
 import SponsorCarousel from "../components/SponsorCarousel"
 import { useEffect, useState } from "react"
-import RobotViewer from "../components/RobotViewer"
 import { getHero, getMentors, getSections } from "../api_calls/get"
 import HomeSection from "../components/HomeSection"
+import RobotsSection from "../components/RobotsSection"
+import HeroStats from "../components/HeroStats"
+import SocialLinks from "../components/SocialLinks"
 
 export default function App() {
   const { scrollYProgress } = useScroll()
@@ -94,13 +96,22 @@ export default function App() {
             </Link>
           </motion.span>
         </div>
-      </section>
 
-      <section className="section robotSection">
-        <div className="container">
-          <RobotViewer />
+        {/* Bottom of the hero: social links, then the team's numbers fading up out of the video */}
+        <div className="homeHeroBottom">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 1.2 }}
+          >
+            <SocialLinks variant="hero" label="Follow the team" />
+          </motion.div>
+          <HeroStats />
         </div>
       </section>
+
+      {/* Every robot the team has built, each linking to its own page (managed in the admin site) */}
+      <RobotsSection />
 
       {/* Editable sections from the admin site. The photo side alternates: text first, then photo first, ... */}
       {sections.map((section, index) => (

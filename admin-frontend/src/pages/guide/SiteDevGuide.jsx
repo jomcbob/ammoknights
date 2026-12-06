@@ -37,6 +37,11 @@ const FRONTEND_TOOLS = [
     why: "A clean, modern font that's easy to read on screens. It's free.",
   },
   {
+    name: "jsPDF (admin panel only)",
+    what: "Makes the invoice PDFs, right in the browser.",
+    why: "No server or paid service needed, and nothing is stored. It's only downloaded the first time someone makes a PDF, so the panel stays fast.",
+  },
+  {
     name: "ESLint",
     what: "Checks the code for mistakes (run npm run lint).",
     why: "Catches bugs and messy code before they reach the website.",
@@ -96,6 +101,11 @@ const SERVICES = [
     name: "Web3Forms",
     what: "Emails the team when someone sends the Contact form or the Become a Sponsor form.",
     why: "Free and needs no server code. Note: it has a spam filter, and filtered messages only show in the Web3Forms dashboard, not the inbox.",
+  },
+  {
+    name: "Venmo",
+    what: "One of the ways sponsors pay (@Team1566), linked from Become a Sponsor.",
+    why: "Quick for sponsors who already use it. Online card payments through Givebutter are planned, waiting on the coalition's approval.",
   },
 ]
 
@@ -158,6 +168,8 @@ const SiteDevGuide = () => (
           [<code>components/</code>, "Pieces used on several pages (Header, Footer, SponsorCarousel, Sidebar, forms)."],
           [<code>hooks/</code>, "Small helpers that load live data for a page: useTiers (sponsorship tiers) and useTeamStats (student and mentor counts)."],
           [<code>api_calls/</code>, "Every request to the backend, in one place (get.js, patch.js, ...)."],
+          [<code>data/</code>, "Public site only: small settings that rarely change. socialLinks.js (YouTube, Instagram, Facebook) and sponsorPayments.js (check payee, mailing address, Venmo)."],
+          [<code>utils/</code>, "Helpers. Public site: image.js (asks Cloudinary for right-sized photos). Admin panel: org.js (the nonprofit's details printed on invoices), invoicePdf.js (builds the PDF), invoices.js, dates.js, donations.js."],
           [<code>css/</code>, "The styles (see below)."],
           [<code>main.jsx</code>, "The list of pages and their web addresses."],
         ]}
@@ -166,6 +178,21 @@ const SiteDevGuide = () => (
         Nothing that changes over time (sponsors, tiers, mentors, sections, the hero video, the
         student count) is written into the website code. It all comes from the database through
         the backend, so it can be edited in this panel.
+      </p>
+      <h3>Photos</h3>
+      <p>
+        Uploaded photos are stored full size in Cloudinary, but the public site never downloads the
+        full camera original. <code>frontend/src/utils/image.js</code> asks Cloudinary for a copy at the
+        size it needs, in the best format for the visitor's browser (an 8.9MB photo becomes about 90KB as
+        a thumbnail). Use <code>sized(url, width)</code> for any new photo on the public site.
+      </p>
+      <h3>Where the content came from</h3>
+      <p>
+        The robots from 2015 to 2025, their photos, and the About page history were copied from the team's
+        old Wix website (<a href="https://first1566ammoknigh.wixsite.com/ammoknights1566" target="_blank" rel="noreferrer">first1566ammoknigh.wixsite.com/ammoknights1566</a>)
+        and FIRST's official team records (<a href="https://frc-events.firstinspires.org/team/1566" target="_blank" rel="noreferrer">frc-events.firstinspires.org/team/1566</a>).
+        The photos were copied into Cloudinary, so the site doesn't depend on the old Wix site. FIRST's records
+        list 10 awards and 3 Championship trips (2008, 2009, 2019), a good source for checking or adding history.
       </p>
       <h3>Styling the public website</h3>
       <p>
@@ -191,6 +218,7 @@ const SiteDevGuide = () => (
           [<code>routes/indexRoute.js</code>, "The list of every web address the backend answers, and which ones need admin login."],
           [<code>controllers/</code>, "What happens for each address (one file per kind of data: sponsors, mentors, sections, ...)."],
           [<code>lib/validate.js</code>, "Checks incoming data (e.g. amounts are whole numbers, links are https)."],
+          [<code>lib/history.js</code>, "Records every admin change in the ChangeLog table (logChange). If you add a new kind of thing the admin panel can edit, add its fields to FIELDS there and call logChange from its controller."],
           [<code>lib/tiers.js</code>, "The rules for placing sponsors in tiers (12-month window, only one top-tier sponsor). The tiers themselves are in the database. Both websites use its answer."],
           [<code>lib/cloudinary.js</code>, "Deletes old photos and videos from Cloudinary when they're replaced."],
           [<code>prisma/schema.prisma</code>, "The layout of the database."],
@@ -209,6 +237,9 @@ const SiteDevGuide = () => (
           ["Hero", "The video (and optional poster image) at the top of the home page."],
           ["SponsorTier", "The sponsorship levels: name, minimum amount, color, description, benefits, and where their sponsors are shown."],
           ["TeamStats", "The number of students. Only a number is stored, never names, to protect students' privacy."],
+          ["Robot", "Each robot: name, season, game, page address (slug), summary, write-up, cover photo, gallery photos and CAD links (stored as JSON lists), 3D viewer link, highlights, and whether it's shown."],
+          ["Invoice", "Invoices made in the admin panel: a never-reused number (INV-year-count), who it's billed to, amount, dates, and status (unpaid, paid or void). Marking one paid creates the Donation. The PDF itself is made in the browser with jsPDF, not stored."],
+          ["ChangeLog", "The change history: every admin save or delete, with each field's before and after values. Written by backend/lib/history.js, shown on the History page. It has no links to other tables, so history stays after something is deleted."],
         ]}
       />
     </GuideSection>
@@ -289,8 +320,21 @@ cd admin-frontend && npm run dev   # admin panel, usually http://localhost:5174`
         <li><strong>Website shows no sponsors, mentors, sections or sponsorship levels:</strong> the backend is probably down. Check the logs in Railway. A "Missing required environment variables" message means a setting needs adding in Railway.</li>
         <li><strong>"Blocked by CORS policy" in the browser console:</strong> usually the backend crashed (see above), or the website's address is missing from <code>CORS_ORIGINS</code>.</li>
         <li><strong>A live build failed on Cloudflare:</strong> open the build log. It's usually a file that wasn't committed.</li>
-        <li><strong>Form emails stopped arriving:</strong> check the Spam tab in the Web3Forms dashboard.</li>
-        <li><strong>Can't log in to the admin panel:</strong> check <code>ADMIN_PASSWORD</code> in Railway. After 10 wrong tries, wait 15 minutes.</li>
+        <li><strong>Form emails stopped arriving:</strong> check Gmail's Spam folder just in case (the team inbox has a filter that should keep them out of spam), and the Spam tab in the Web3Forms dashboard.</li>
+        <li><strong>Can't log in to the admin panel:</strong> check <code>ADMIN_PASSWORD</code> in Railway. After 10 wrong tries, wait 15 minutes.</li>      </ul>
+
+      <h3>Changing data directly in Neon</h3>
+      <p>
+        Use this panel whenever you can. Editing in Neon's website (Tables, or the SQL Editor) skips the
+        History log, doesn't delete old photos from Cloudinary, and ignores the panel's safety rules. If you must:
+      </p>
+      <ul>
+        <li>Check you're on the right <strong>branch</strong> and <strong>database</strong> at the top of the page.</li>
+        <li>In the Tables view, click a row's number to select it (Shift-click for a range), then use Delete and <strong>Save changes</strong> if it appears.</li>
+        <li>In the SQL Editor, table names need double quotes (<code>"Robot"</code>), and always run a <code>SELECT</code> with the same <code>WHERE</code> before a <code>DELETE</code>. A <code>DELETE</code> without <code>WHERE</code> empties the whole table.</li>
+        <li>Deleting a <strong>Sponsor</strong> also deletes their donations and notes. Deleting a donation that came from an invoice leaves the invoice marked paid. Deleting an invoice frees its number.</li>
+        <li>Never delete rows from <code>TeamStats</code>, <code>Hero</code>, <code>SponsorTier</code> or <code>_prisma_migrations</code>.</li>
+        <li>Made a mistake? Neon can restore the database to an earlier moment (in the project's branch settings), but that undoes <em>everything</em> since then.</li>
       </ul>
     </GuideSection>
   </GuidePage>

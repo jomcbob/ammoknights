@@ -2,17 +2,18 @@ import { useState } from 'react'
 
 // Interactive 3D model of the robot. It starts "locked" so scrolling the page
 // doesn't get stuck inside the viewer; click to interact.
-function RobotViewer() {
+// Used on robot pages. src: the robot's embeddable 3D viewer link (e.g. TwinWorks)
+function RobotViewer({ src, title = "3D model of the robot" }) {
   const [active, setActive] = useState(false)
 
   return (
     <div className="robotViewer">
       <iframe
         className="vecariaCadTool"
-        src="https://app.twinworks.com/viewer?productId=1950&procedureId=3520&publish=public"
+        src={src}
         style={{ pointerEvents: active ? 'auto' : 'none' }}
         // loading="lazy"
-        title="3D model of the Ammoknights robot"
+        title={title}
       />
 
       {!active && (

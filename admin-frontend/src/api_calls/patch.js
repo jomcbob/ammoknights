@@ -31,7 +31,16 @@ const updateTier = (id, changes) =>
 const updateTeamStats = (changes) =>
   apiFetch("/team-stats", { method: "PATCH", body: changes })
 
+const updateRobot = (id, changes) =>
+  apiFetch(`/robots/${id}`, { method: "PATCH", body: changes })
+
+// Only unpaid invoices can be edited
+const updateInvoice = (id, changes) =>
+  apiFetch(`/admin/invoices/${id}`, { method: "PATCH", body: changes })
+
 export {
+  updateInvoice,
+  updateRobot,
   updateTier,
   updateTeamStats,
   updateHero,

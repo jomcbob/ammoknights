@@ -135,6 +135,14 @@ const Sidebar = () => {
               link: '/sponsors/add'
             },
             {
+              name: 'Create Invoice',
+              link: '/sponsors/invoices/new'
+            },
+            {
+              name: 'Invoices',
+              link: '/sponsors/invoices'
+            },
+            {
               name: 'Tiers',
               link: '/sponsors/tiers'
             },
@@ -164,6 +172,30 @@ const Sidebar = () => {
           ]} />
         )}
       </div>
+
+      <div className="openLinks">
+        <button className={openSection === 'robots' ? 'active trigger' : 'trigger'} onClick={() => toggleSection("robots")}>
+          Robots <img src={`/arrow-${openSection === 'robots' ? 'down' : 'right'}.svg`} alt="" />
+        </button>
+
+        {openSection === "robots" && (
+          <NestedSidebar links={[
+            {
+              name: 'View Robots',
+              link: '/robots/view'
+            },
+            {
+              name: 'Add Robot',
+              link: '/robots/add'
+            },
+          ]} />
+        )}
+      </div>
+
+      {/* Pinned to the bottom of the sidebar, just above Log Out */}
+      <NavLink to="/history" className={({ isActive }) => isActive ? "logoutButton sidebarBottom active" : "logoutButton sidebarBottom"}>
+        History
+      </NavLink>
 
       <button className="logoutButton" onClick={logout}>
         Log Out
