@@ -146,6 +146,10 @@ const Sidebar = () => {
               name: 'Tiers',
               link: '/sponsors/tiers'
             },
+            {
+              name: 'Mailing Address',
+              link: '/sponsors/mailing-address'
+            },
           ]} />
         )}
       </div>

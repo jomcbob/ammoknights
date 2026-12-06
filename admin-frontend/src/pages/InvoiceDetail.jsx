@@ -8,11 +8,13 @@ import { invoiceStatus } from "../utils/invoices"
 import { formatDate, todayInputValue } from "../utils/dates"
 import { money } from "../utils/donations"
 import { ORG } from "../utils/org"
+import useMailingAddress from "../hooks/useMailingAddress"
 
 // One invoice: download it, email it, and record the payment when it arrives
 const InvoiceDetail = () => {
   const { id } = useParams()
   const [invoice, setInvoice] = useState(null)
+  const orgAddress = useMailingAddress()
   const [error, setError] = useState("")
   const [notice, setNotice] = useState("")
   const [busy, setBusy] = useState(false)
@@ -55,7 +57,7 @@ const InvoiceDetail = () => {
   const mailBody = encodeURIComponent(
     `Hi${invoice.contactName ? ` ${invoice.contactName}` : ""},\n\n` +
     `Thank you for supporting the ${ORG.teamName}! Attached is invoice ${invoice.number} for ${money(invoice.amount)}, due ${formatDate(invoice.dueAt)}.\n\n` +
-    `Checks can be made payable to ${ORG.legalName} and mailed to ${[ORG.legalName, ...ORG.addressLines].join(", ")}.\n\n` +
+    `Checks can be made payable to ${ORG.legalName} and mailed to ${[ORG.legalName, ...(orgAddress?.lines ?? [])].join(", ")}.\n\n` +
     `Thank you,\nThe Ammoknights`
   )
 
@@ -75,7 +77,7 @@ const InvoiceDetail = () => {
         </div>
 
         <div className="headerActions">
-          <button className="primaryButton" onClick={() => downloadInvoicePdf(invoice)}>Download PDF</button>
+          <button className="primaryButton" onClick={() => downloadInvoicePdf(invoice).catch((err) => setError(`Could not make the PDF: ${err.message}`))}>Download PDF</button>
           {invoice.email && (
             <a className="secondaryButton" href={`mailto:${invoice.email}?subject=${mailSubject}&body=${mailBody}`}>
               Email…

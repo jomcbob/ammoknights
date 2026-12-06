@@ -9,6 +9,7 @@ import * as teamStatsController from "../controllers/teamStatsController.js"
 import * as tierController from "../controllers/tierController.js"
 import * as robotController from "../controllers/robotController.js"
 import * as invoiceController from "../controllers/invoiceController.js"
+import * as mailingAddressController from "../controllers/mailingAddressController.js"
 import * as historyController from "../controllers/historyController.js"
 import * as authController from "../controllers/authController.js"
 import requireAdmin from "../middleware/requireAdmin.js"
@@ -31,6 +32,7 @@ indexRouter.get('/team-stats', teamStatsController.getTeamStats)
 indexRouter.get('/tiers', tierController.getTiers)
 indexRouter.get('/robots', robotController.getVisibleRobots)
 indexRouter.get('/robots/:slug', robotController.getRobotBySlug)
+indexRouter.get('/mailing-address', mailingAddressController.getMailingAddress)
 
 
 // ------ SPONSORS (admin only) -------- //
@@ -73,6 +75,11 @@ indexRouter.delete('/sections/:id', requireAdmin, sectionController.deleteSectio
 // ------ HERO (admin only) -------- //
 indexRouter.patch('/hero', requireAdmin, heroController.updateHero)
 indexRouter.patch('/team-stats', requireAdmin, teamStatsController.updateTeamStats)
+
+
+// ------ MAILING ADDRESS (admin only) -------- //
+indexRouter.get('/admin/mailing-address', requireAdmin, mailingAddressController.getMailingAddressAdmin)
+indexRouter.patch('/mailing-address', requireAdmin, mailingAddressController.updateMailingAddress)
 
 
 // ------ SPONSOR TIERS (admin only) -------- //

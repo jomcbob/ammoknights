@@ -4,12 +4,8 @@
 // The team's 501(c)(3). Checks must be made out to this legal name.
 export const PAYEE = "Rocky Mountain Robotics Coalition Inc"
 
-export const MAILING_ADDRESS = [
-  "Rocky Mountain Robotics Coalition Inc",
-  "C/O Community Youth in Action",
-  "574 4th St",
-  "Idaho Falls, ID 83404",
-]
+// The mailing address is in the database so it can be changed in the admin panel
+// (Sponsorship → Mailing Address). The page loads it with getMailingAddress.
 
 export const TEAM_EMAIL = "First1566Ammoknights@gmail.com"
 

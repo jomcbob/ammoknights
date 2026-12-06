@@ -100,7 +100,20 @@ const getRobot = async (slug) => {
   return data
 }
 
+// Where sponsors mail checks (edited in the admin panel): { lines: ["3836 Heath Circle", "Idaho Falls, ID 83401"], ... }
+const getMailingAddress = async () => {
+  const response = await fetch(`${API_URL}/mailing-address`)
+  const data = await response.json().catch(() => null)
+
+  if (!response.ok || !Array.isArray(data?.lines)) {
+    throw new Error(data?.error || "Failed to load mailing address")
+  }
+
+  return data
+}
+
 export {
+  getMailingAddress,
   getRobots,
   getRobot,
   getTiers,
