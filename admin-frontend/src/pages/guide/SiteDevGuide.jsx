@@ -168,7 +168,7 @@ const SiteDevGuide = () => (
           [<code>components/</code>, "Pieces used on several pages (Header, Footer, SponsorCarousel, Sidebar, forms)."],
           [<code>hooks/</code>, "Small helpers that load live data for a page: useTiers (sponsorship tiers) and useTeamStats (student and mentor counts)."],
           [<code>api_calls/</code>, "Every request to the backend, in one place (get.js, patch.js, ...)."],
-          [<code>data/</code>, "Public site only: small settings that rarely change. socialLinks.js (YouTube, Instagram, Facebook) and sponsorPayments.js (check payee, mailing address, Venmo)."],
+          [<code>data/</code>, "Public site only: small settings that rarely change. socialLinks.js (YouTube, Instagram, Facebook) and sponsorPayments.js (check payee, Venmo). The mailing address is in the database (MailingAddress table)."],
           [<code>utils/</code>, "Helpers. Public site: image.js (asks Cloudinary for right-sized photos). Admin panel: org.js (the nonprofit's details printed on invoices), invoicePdf.js (builds the PDF), invoices.js, dates.js, donations.js."],
           [<code>css/</code>, "The styles (see below)."],
           [<code>main.jsx</code>, "The list of pages and their web addresses."],
@@ -236,6 +236,7 @@ const SiteDevGuide = () => (
           ["Section", "The photo-and-text blocks on the home page, their order, and whether they're shown."],
           ["Hero", "The video (and optional poster image) at the top of the home page."],
           ["SponsorTier", "The sponsorship levels: name, minimum amount, color, description, benefits, and where their sponsors are shown."],
+          ["MailingAddress", "Where sponsors mail checks (one row). Shown on Become a Sponsor and printed on invoices. The location name is shown faded under the address on Become a Sponsor, but not on invoices."],
           ["TeamStats", "The number of students. Only a number is stored, never names, to protect students' privacy."],
           ["Robot", "Each robot: name, season, game, page address (slug), summary, write-up, cover photo, gallery photos and CAD links (stored as JSON lists), 3D viewer link, highlights, and whether it's shown."],
           ["Invoice", "Invoices made in the admin panel: a never-reused number (INV-year-count), who it's billed to, amount, dates, and status (unpaid, paid or void). Marking one paid creates the Donation. The PDF itself is made in the browser with jsPDF, not stored."],
@@ -333,7 +334,7 @@ cd admin-frontend && npm run dev   # admin panel, usually http://localhost:5174`
         <li>In the Tables view, click a row's number to select it (Shift-click for a range), then use Delete and <strong>Save changes</strong> if it appears.</li>
         <li>In the SQL Editor, table names need double quotes (<code>"Robot"</code>), and always run a <code>SELECT</code> with the same <code>WHERE</code> before a <code>DELETE</code>. A <code>DELETE</code> without <code>WHERE</code> empties the whole table.</li>
         <li>Deleting a <strong>Sponsor</strong> also deletes their donations and notes. Deleting a donation that came from an invoice leaves the invoice marked paid. Deleting an invoice frees its number.</li>
-        <li>Never delete rows from <code>TeamStats</code>, <code>Hero</code>, <code>SponsorTier</code> or <code>_prisma_migrations</code>.</li>
+        <li>Never delete rows from <code>TeamStats</code>, <code>MailingAddress</code>, <code>Hero</code>, <code>SponsorTier</code> or <code>_prisma_migrations</code>.</li>
         <li>Made a mistake? Neon can restore the database to an earlier moment (in the project's branch settings), but that undoes <em>everything</em> since then.</li>
       </ul>
     </GuideSection>

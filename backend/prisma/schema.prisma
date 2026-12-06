@@ -220,3 +220,20 @@ model Invoice {
   @@index([status])
   @@index([sponsorId])
 }
+
+// Where sponsors mail checks. There is only ever one row (id 1).
+// Shown on the Become a Sponsor page and printed on invoices, so if the team moves,
+// change it in the admin panel (Sponsorship → Mailing Address) and everything updates.
+model MailingAddress {
+  id           Int      @id @default(1)
+  // Whose address this is, e.g. "Head mentor's address". Shown faded under the address on
+  // Become a Sponsor (not on invoices) so sponsors know why it's a house.
+  locationName String   @default("")
+  // Optional "C/O" line, e.g. a person or building that receives the mail
+  careOf       String   @default("")
+  street       String
+  city         String
+  state        String
+  zip          String
+  updatedAt    DateTime @updatedAt
+}

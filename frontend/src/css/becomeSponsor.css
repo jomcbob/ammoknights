@@ -270,3 +270,12 @@
   background: #0074D4;
   border-color: #0074D4;
 }
+
+/* "(Head mentor's address)" under the check address */
+.payDetails .addressNote {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.85em;
+  font-style: italic;
+  opacity: 0.6;
+}

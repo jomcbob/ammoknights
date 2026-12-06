@@ -1,6 +1,7 @@
 import { ORG } from "./org"
 import { formatDate } from "./dates"
 import { money } from "./donations"
+import { loadMailingAddress } from "../hooks/useMailingAddress"
 
 // Builds an invoice PDF in the browser (nothing is sent anywhere) and downloads it.
 // invoice: a saved invoice from the API (number, dates, bill-to details, amount, status...)
@@ -28,6 +29,8 @@ const loadLogo = async () => {
 const buildInvoicePdf = async (invoice) => {
   // jsPDF is big, so it's only downloaded the first time someone makes a PDF
   const { jsPDF } = await import("jspdf")
+  // Throws if the address can't be loaded, so a PDF is never made without it
+  const orgAddress = (await loadMailingAddress()).lines
   const doc = new jsPDF({ unit: "pt", format: "letter" })
   const W = doc.internal.pageSize.getWidth()
   const M = 54 // page margin
@@ -48,7 +51,7 @@ const buildInvoicePdf = async (invoice) => {
   const fromX = logo ? M + 64 : M
   let fy = text(ORG.legalName, fromX, y + 2, { size: 12, bold: true })
   fy = text(ORG.teamName, fromX, fy, { size: 9, color: MUTED })
-  for (const line of ORG.addressLines) fy = text(line, fromX, fy, { size: 9, color: MUTED })
+  for (const line of orgAddress) fy = text(line, fromX, fy, { size: 9, color: MUTED })
   fy = text(ORG.email, fromX, fy, { size: 9, color: MUTED })
 
   text("INVOICE", W - M, y, { size: 26, bold: true, color: NAVY, align: "right" })
@@ -109,7 +112,7 @@ const buildInvoicePdf = async (invoice) => {
   let by = boxTop + 14
   by = text("HOW TO PAY", M + 14, by, { size: 8, bold: true, color: MUTED }) + 4
   by = text(`Please make checks payable to ${ORG.legalName} and mail to:`, M + 14, by, { size: 10, maxWidth: W - 2 * M - 28 })
-  by = text([ORG.legalName, ...ORG.addressLines].join(", "), M + 14, by + 2, { size: 10, bold: true, maxWidth: W - 2 * M - 28 })
+  by = text([ORG.legalName, ...orgAddress].join(", "), M + 14, by + 2, { size: 10, bold: true, maxWidth: W - 2 * M - 28 })
   by = text(`Please write ${invoice.number} in the memo line. Questions? Email ${ORG.email}.`, M + 14, by + 4, { size: 9, color: MUTED, maxWidth: W - 2 * M - 28 })
   doc.setDrawColor(...LINE)
   doc.roundedRect(M, boxTop, W - 2 * M, by - boxTop + 12, 6, 6, "S")

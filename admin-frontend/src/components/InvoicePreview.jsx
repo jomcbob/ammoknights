@@ -1,11 +1,13 @@
 import { ORG } from "../utils/org"
 import { formatDate } from "../utils/dates"
 import { money } from "../utils/donations"
+import useMailingAddress from "../hooks/useMailingAddress"
 
 // An on-screen copy of the invoice PDF (same layout as utils/invoicePdf.js)
 const InvoicePreview = ({ invoice }) => {
   const addressLines = (invoice.billingAddress || "").split("\n").filter(Boolean)
   const day = (value) => (value ? formatDate(value) : "—")
+  const orgAddress = useMailingAddress()?.lines ?? []
 
   return (
     <div className="invoicePaper" aria-label="Invoice preview">
@@ -15,7 +17,7 @@ const InvoicePreview = ({ invoice }) => {
           <div>
             <strong>{ORG.legalName}</strong>
             <span>{ORG.teamName}</span>
-            {ORG.addressLines.map((line) => <span key={line}>{line}</span>)}
+            {orgAddress.map((line) => <span key={line}>{line}</span>)}
             <span>{ORG.email}</span>
           </div>
         </div>
@@ -62,7 +64,7 @@ const InvoicePreview = ({ invoice }) => {
       <section className="invoiceHowToPay">
         <span className="invoiceLabel">How to pay</span>
         <p>Please make checks payable to {ORG.legalName} and mail to:</p>
-        <p><strong>{[ORG.legalName, ...ORG.addressLines].join(", ")}</strong></p>
+        <p><strong>{[ORG.legalName, ...orgAddress].join(", ")}</strong></p>
         <p className="invoiceMuted">
           Please write {invoice.number || "the invoice number"} in the memo line. Questions? Email {ORG.email}.
         </p>

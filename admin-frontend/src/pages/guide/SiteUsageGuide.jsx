@@ -34,6 +34,7 @@ const SiteUsageGuide = () => {
           [<Link to="/sponsors/tiers">Sponsorship → Tiers</Link>, <>The sponsorship levels, prices and benefits on <SiteLink path="/sponsors/become">Become a Sponsor</SiteLink>, how sponsors are grouped on <SiteLink path="/sponsors/view">View Sponsors</SiteLink>, and who's in the logo carousel.</>],
           [<Link to="/mentors/view">People → View / Add Mentor</Link>, <>"Meet Our Mentors" on the <SiteLink path="/">home page</SiteLink>, and the mentor count at the bottom of the home page video and on <SiteLink path="/sponsors/why-become">Our Impact</SiteLink>.</>],
           [<Link to="/robots/view">Robots → View / Add Robot</Link>, <>"Our Robots" on the <SiteLink path="/#robots">home page</SiteLink>, and each robot's own page (e.g. <code>/robots/2025-iron-lancer</code>).</>],
+          [<Link to="/sponsors/mailing-address">Sponsorship → Mailing Address</Link>, <>Where checks go, on <SiteLink path="/sponsors/become">Become a Sponsor</SiteLink> and on every invoice PDF.</>],
           [<Link to="/people/students">People → Students</Link>, <>The student count at the bottom of the <SiteLink path="/">home page</SiteLink> video and on <SiteLink path="/sponsors/why-become">Our Impact</SiteLink>.</>],
           [<Link to="/sponsors/invoices">Sponsorship → Create Invoice / Invoices</Link>, <>Nothing, until you click <strong>Mark paid</strong>: that records the donation, which can move the sponsor into a tier on <SiteLink path="/sponsors/view">View Sponsors</SiteLink> and the logo carousel.</>],
           [<Link to="/history">History</Link>, <>Nothing. It's a record of changes. <strong>Put back</strong> on a tier change works like editing that tier.</>],
@@ -144,6 +145,18 @@ const SiteUsageGuide = () => {
       <p>The number of current mentors is also counted automatically for the Our Impact page.</p>
     </GuideSection>
 
+    <GuideSection title="Sponsorship → Mailing Address">
+      <p>
+        Where sponsors mail checks. Change it here if the team moves, click <strong>Save</strong>,
+        and the Become a Sponsor page and all invoice PDFs use the new address straight away.
+      </p>
+      <ul>
+        <li><strong>Location name:</strong> whose address it is, like "Head mentor's address". It's shown faded in parentheses under the address on Become a Sponsor, so sponsors know why it's a house. It isn't printed on invoices.</li>
+        <li><strong>C/O (optional):</strong> "care of", for when the mail should go to a person or building on the coalition's behalf.</li>
+        <li>Invoice PDFs you already sent keep the old address, so let those sponsors know if it changes.</li>
+      </ul>
+    </GuideSection>
+
     <GuideSection title="People → Students">
       <p>
         Type the number of students on the team and click <strong>Save</strong>. It's shown on the
@@ -221,7 +234,7 @@ const SiteUsageGuide = () => {
       <ul>
         <li>The About page, including its history timeline and awards row. They're lists at the top of <code>frontend/src/pages/About.jsx</code> (HISTORY and AWARDS), so adding a milestone is one entry.</li>
         <li>The home page stats "Building since 2005" and "Oldest FRC team in Idaho". (The student and mentor numbers next to them do come from this panel.)</li>
-        <li>The payment details on Become a Sponsor (check payee, mailing address and Venmo), in <code>frontend/src/data/sponsorPayments.js</code>.</li>
+        <li>The check payee and Venmo on Become a Sponsor (the mailing address is in this panel), in <code>frontend/src/data/sponsorPayments.js</code>.</li>
         <li>Most text on the Our Impact page (costs, videos, outreach and so on), except the student and mentor counts.</li>
         <li>The Contact page, the team email address, the menu and the footer.</li>
         <li>The social media links (YouTube and so on) at the bottom of the home page video and in the footer. They're listed in <code>frontend/src/data/socialLinks.js</code>.</li>

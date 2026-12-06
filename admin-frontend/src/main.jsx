@@ -15,6 +15,7 @@ import AddMentor from "./pages/AddMentor"
 import EditMentor from "./pages/EditMentor"
 import EditStudents from "./pages/EditStudents"
 import EditTiers from "./pages/EditTiers"
+import EditMailingAddress from "./pages/EditMailingAddress"
 import History from "./pages/History"
 import ViewRobots from "./pages/ViewRobots"
 import AddRobot from "./pages/AddRobot"
@@ -53,6 +54,7 @@ const router = createBrowserRouter([
       { path: "/sponsors/add", element: <AddSponsor /> },
       { path: "/sponsors/view", element: <ViewSponsors /> },
       { path: "/sponsors/tiers", element: <EditTiers /> },
+      { path: "/sponsors/mailing-address", element: <EditMailingAddress /> },
       { path: "/sponsors/invoices", element: <Invoices /> },
       { path: "/sponsors/invoices/new", element: <CreateInvoice /> },
       { path: "/sponsors/invoices/:id", element: <InvoiceDetail /> },

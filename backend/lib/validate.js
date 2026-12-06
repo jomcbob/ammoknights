@@ -210,6 +210,28 @@ const parseTeamStatsInput = (body) => {
   return { data: { studentCount: count } }
 }
 
+// The team's mailing address (all fields sent every time)
+const parseMailingAddressInput = (body) => {
+  const text = (value) => String(value ?? "").trim()
+  const data = {
+    locationName: text(body?.locationName),
+    careOf: text(body?.careOf),
+    street: text(body?.street),
+    city: text(body?.city),
+    state: text(body?.state).toUpperCase(),
+    zip: text(body?.zip),
+  }
+
+  if (data.locationName.length > 100) return { error: "Location name must be 100 characters or less" }
+  if (data.careOf.length > 100) return { error: "C/O must be 100 characters or less" }
+  if (!data.street || data.street.length > 150) return { error: "Street address is required (150 characters or less)" }
+  if (!data.city || data.city.length > 80) return { error: "City is required (80 characters or less)" }
+  if (!/^[A-Z]{2}$/.test(data.state)) return { error: "State must be the 2-letter abbreviation, e.g. ID" }
+  if (!/^\d{5}(-\d{4})?$/.test(data.zip)) return { error: "ZIP must be 5 digits (or ZIP+4, e.g. 83401-1234)" }
+
+  return { data }
+}
+
 // Sponsor tier edits (all fields optional). Tiers can be edited but not added or removed.
 const MAX_TIER_BENEFITS = 20
 
@@ -463,6 +485,7 @@ export {
   parseRobotInput,
   parseTierInput,
   parseTeamStatsInput,
+  parseMailingAddressInput,
   parseHeroInput,
   parseId,
   parseSponsorInput,

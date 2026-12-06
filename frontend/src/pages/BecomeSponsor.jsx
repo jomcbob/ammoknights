@@ -4,13 +4,25 @@ import Header from "../components/Header"
 import Footer from "../components/Footer"
 import useTiers, { tierRange } from "../hooks/useTiers"
 import { Link } from "react-router"
-import { PAYEE, MAILING_ADDRESS, TEAM_EMAIL, VENMO_URL, VENMO_HANDLE } from "../data/sponsorPayments"
+import { getMailingAddress } from "../api_calls/get"
+import { PAYEE, TEAM_EMAIL, VENMO_URL, VENMO_HANDLE } from "../data/sponsorPayments"
 
 const BecomeSponsor = () => {
   const [selectedLevel, setSelectedLevel] = useState("")
   // Sponsorship levels from the database (edited in the admin panel), lowest first
   const { tiers, failed } = useTiers()
   const sponsorshipLevels = tiers ?? []
+  // Where checks go (edited in the admin panel). null while loading, false if it failed.
+  const [mailingAddress, setMailingAddress] = useState(null)
+
+  useEffect(() => {
+    getMailingAddress()
+      .then(setMailingAddress)
+      .catch((error) => {
+        console.error(error)
+        setMailingAddress(false)
+      })
+  }, [])
 
   useEffect(() => {
     window.scrollTo({
@@ -223,9 +235,21 @@ const BecomeSponsor = () => {
                 <div>
                   <dt>Mail to</dt>
                   <dd>
-                    <address>
-                      {MAILING_ADDRESS.map((line) => <span key={line}>{line}</span>)}
-                    </address>
+                    {mailingAddress ? (
+                      <>
+                        <address>
+                          {[PAYEE, ...mailingAddress.lines].map((line) => <span key={line}>{line}</span>)}
+                        </address>
+                        {/* e.g. "(Head mentor's address)", so sponsors know why it's a house */}
+                        {mailingAddress.locationName && (
+                          <span className="addressNote">({mailingAddress.locationName})</span>
+                        )}
+                      </>
+                    ) : mailingAddress === false ? (
+                      <span>Email <a href={`mailto:${TEAM_EMAIL}`}>{TEAM_EMAIL}</a> for our mailing address.</span>
+                    ) : (
+                      <span>Loading...</span>
+                    )}
                   </dd>
                 </div>
                 <div>

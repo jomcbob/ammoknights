@@ -15,6 +15,7 @@ const AREAS = {
   hero: "Home page video",
   mentor: "Mentor",
   students: "Student count",
+  address: "Mailing address",
   robot: "Robot",
   invoice: "Invoice",
 }
@@ -32,6 +33,12 @@ const yesNo = (value) => (value ? "Yes" : "No")
 // How to name and show each field. Fields not listed are shown as plain text.
 const FIELDS = {
   name: { label: "Name" },
+  locationName: { label: "Location name" },
+  careOf: { label: "C/O" },
+  street: { label: "Street" },
+  city: { label: "City" },
+  state: { label: "State" },
+  zip: { label: "ZIP" },
   email: { label: "Email" },
   logo: { label: "Logo", kind: "link" },
   websiteUrl: { label: "Website", kind: "link" },

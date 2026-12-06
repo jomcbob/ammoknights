@@ -74,7 +74,7 @@ const HomeOverview = () => (
       </Callout>
       <Callout>
         <strong>How sponsors pay:</strong> by mailed check (payable to Rocky Mountain Robotics
-        Coalition Inc, sent C/O Community Youth in Action) or by Venmo (@Team1566). It's all
+        Coalition Inc, sent to the address in Sponsorship → Mailing Address) or by Venmo (@Team1566). It's all
         explained on the website's Become a Sponsor page. See the{" "}
         <Link to="/home/sponsorship">Sponsorship guide</Link> for what to do when a payment arrives.
       </Callout>

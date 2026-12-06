@@ -14,6 +14,7 @@ const FIELDS = {
   section: ["title", "content", "image", "imageAlt", "isVisible"],
   hero: ["videoUrl", "posterUrl"],
   students: ["studentCount"],
+  address: ["locationName", "careOf", "street", "city", "state", "zip"],
   invoice: ["billToName", "contactName", "email", "billingAddress", "poNumber", "description", "tierName", "amount", "issuedAt", "dueAt", "notes", "status", "paidAt"],
   robot: ["name", "year", "game", "summary", "description", "coverImage", "coverImageAlt", "photos", "cadLinks", "viewerUrl", "gameVideoUrl", "robotVideoUrl", "highlights", "isVisible"],
 }

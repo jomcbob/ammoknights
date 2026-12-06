@@ -161,14 +161,14 @@ const SponsorshipGuide = () => {
       <SimpleTable
         headers={["Way to pay", "Details"]}
         rows={[
-          ["Check", "Payable to Rocky Mountain Robotics Coalition Inc, mailed to Rocky Mountain Robotics Coalition Inc, C/O Community Youth in Action, 574 4th St, Idaho Falls, ID 83404. Sponsors are asked to write \"Ammoknights Team 1566\" and their level in the memo line."],
+          ["Check", <>Payable to Rocky Mountain Robotics Coalition Inc, mailed to the address in <Link to="/sponsors/mailing-address">Sponsorship → Mailing Address</Link> (currently the head mentor's house). Sponsors are asked to write "Ammoknights Team 1566" and their level in the memo line.</>],
           ["Venmo", "@Team1566 (account.venmo.com/u/Team1566)."],
           ["Donor advised fund", "The team is also on the Schwab Donor Advised Fund (DAF)."],
           ["Invoice", "If a business needs an invoice first, make one below and email it to them."],
         ]}
       />
       <ul>
-        <li><strong>C/O</strong> means "care of": checks are for the coalition but delivered to the Community Youth in Action building. Make sure someone at CYA knows to expect mail for the coalition or the Ammoknights and who to give it to.</li>
+        <li><strong>If the team's mailing address changes,</strong> update it in <Link to="/sponsors/mailing-address">Sponsorship → Mailing Address</Link>. The website and every invoice PDF use it, so there's nothing else to change. The "Location name" (whose address it is) is shown faded under the address on Become a Sponsor so sponsors know why it's a house. Use the optional <strong>C/O</strong> ("care of") line if the mail should go to a person or building on the coalition's behalf.</li>
         <li><strong>When a payment arrives:</strong> if there's an invoice, click <strong>Mark paid</strong> on it. Otherwise add a donation on the sponsor's page (adding the sponsor first if they're new). Then email them a thank-you and receipt for their tax records, and ask for their logo if you don't have it.</li>
         <li><strong>Venmo:</strong> if @Team1566 is a personal account rather than a Venmo charity profile, those gifts aren't automatically receipted by the nonprofit, so be sure to send the receipt yourself.</li>
         <li><strong>Paying online by card</strong> (through Givebutter) is planned but waiting on the coalition's approval.</li>
