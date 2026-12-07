@@ -38,6 +38,15 @@
   font-size: 0.95rem;
 }
 
+/* Phones: "2019 · 5 of 11" takes the dots' place, so it fills the row */
+.robotCarouselCount.compact {
+  flex: 1;
+}
+
+.robotCarouselCount strong {
+  color: var(--text);
+}
+
 .robotCarouselDots {
   flex: 1;
   display: flex;

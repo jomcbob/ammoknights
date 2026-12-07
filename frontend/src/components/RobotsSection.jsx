@@ -66,6 +66,12 @@ const RobotsSection = () => {
   // The count only counts robots, not the records card
   const first = Math.min(current + 1, robots.length)
   const last = Math.min(current + perView, robots.length)
+  // Phones show one card at a time: a dot per robot gets too wide, so they get
+  // "2019 · 5 of 11" instead (and "Before 2015" on the records card)
+  const compact = perView === 1
+  const compactLabel = current < robots.length
+    ? <><strong>{robots[current].year}</strong> · {current + 1} of {robots.length}</>
+    : <strong>Before {oldestYear}</strong>
 
   return (
     <section className="section alt" id="robots">
@@ -131,11 +137,11 @@ const RobotsSection = () => {
         {/* Only needed when there are more robots than fit on screen */}
         {maxIndex > 0 && (
           <div className="robotCarouselControls">
-            <span className="robotCarouselCount" aria-live="polite">
-              {first === last ? first : `${first}–${last}`} of {robots.length}
+            <span className={compact ? "robotCarouselCount compact" : "robotCarouselCount"} aria-live="polite">
+              {compact ? compactLabel : <>{first === last ? first : `${first}–${last}`} of {robots.length}</>}
             </span>
 
-            <div className="robotCarouselDots" aria-hidden="true">
+            {!compact && <div className="robotCarouselDots" aria-hidden="true">
               {Array.from({ length: maxIndex + 1 }, (_, i) => (
                 <button
                   key={i}
@@ -145,7 +151,7 @@ const RobotsSection = () => {
                   onClick={() => go(i)}
                 />
               ))}
-            </div>
+            </div>}
 
             <div className="mentorButtons robotCarouselButtons">
               <button type="button" disabled={current === 0} onClick={() => go(current - 1)}>
