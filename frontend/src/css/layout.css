@@ -757,3 +757,68 @@
   padding-top: 2rem;
   border-top: 1px solid color-mix(in srgb, white 10%, transparent);
 }
+
+/* Slider controls shared by Our Robots and Meet Our Mentors (CarouselDots.jsx):
+   count on the left, a dot per position in the middle, round arrow buttons on the right */
+.carouselControls {
+  margin-top: 1.5rem;
+
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.carouselCount {
+  min-width: 5.5rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Robots on phones: "2019 · 5 of 11" takes the dots' place, so it fills the row */
+.carouselCount.compact {
+  flex: 1;
+}
+
+.carouselCount strong {
+  color: var(--text);
+}
+
+.carouselDots {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.carouselDots button {
+  width: 0.6rem;
+  height: 0.6rem;
+  padding: 0;
+
+  border: none;
+  border-radius: 999px;
+  background: var(--border-strong);
+
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.carouselDots button.active {
+  width: 1.6rem;
+  background: var(--accent);
+}
+
+/* The round arrow buttons (.mentorButtons in home.css) sit in this row, so no extra gap above.
+   margin-left: auto keeps them on the right when the dots are hidden. */
+.carouselControls .mentorButtons {
+  margin-top: 0;
+  margin-left: auto;
+}
+
+/* Mentors on phones: no dots, just "2 of 4", the same as Our Robots on phones
+   (which hides its dots in RobotsSection.jsx and adds the season year). */
+@media (max-width: 639px) {
+  .mentorCarousel .carouselDots {
+    display: none;
+  }
+}

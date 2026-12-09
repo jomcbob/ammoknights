@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router"
 import { getRobots } from "../api_calls/get"
 import sized from "../utils/image"
+import CarouselDots from "./CarouselDots"
 
 // The team's first season. If our records reach back this far, there's nothing missing to explain.
 const FOUNDED = 2005
@@ -136,24 +137,14 @@ const RobotsSection = () => {
 
         {/* Only needed when there are more robots than fit on screen */}
         {maxIndex > 0 && (
-          <div className="robotCarouselControls">
-            <span className={compact ? "robotCarouselCount compact" : "robotCarouselCount"} aria-live="polite">
+          <div className="carouselControls">
+            <span className={compact ? "carouselCount compact" : "carouselCount"} aria-live="polite">
               {compact ? compactLabel : <>{first === last ? first : `${first}–${last}`} of {robots.length}</>}
             </span>
 
-            {!compact && <div className="robotCarouselDots" aria-hidden="true">
-              {Array.from({ length: maxIndex + 1 }, (_, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  tabIndex={-1}
-                  className={i === current ? "active" : ""}
-                  onClick={() => go(i)}
-                />
-              ))}
-            </div>}
+            {!compact && <CarouselDots count={maxIndex + 1} current={current} onSelect={go} />}
 
-            <div className="mentorButtons robotCarouselButtons">
+            <div className="mentorButtons">
               <button type="button" disabled={current === 0} onClick={() => go(current - 1)}>
                 <img src="/arrow-left.svg" alt="Previous robots" />
               </button>

@@ -24,54 +24,6 @@
   min-width: 0;
 }
 
-.robotCarouselControls {
-  margin-top: 1.5rem;
-
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.robotCarouselCount {
-  min-width: 5.5rem;
-  color: var(--text-muted);
-  font-size: 0.95rem;
-}
-
-/* Phones: "2019 · 5 of 11" takes the dots' place, so it fills the row */
-.robotCarouselCount.compact {
-  flex: 1;
-}
-
-.robotCarouselCount strong {
-  color: var(--text);
-}
-
-.robotCarouselDots {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-.robotCarouselDots button {
-  width: 0.6rem;
-  height: 0.6rem;
-  padding: 0;
-
-  border: none;
-  border-radius: 999px;
-  background: var(--border-strong);
-
-  cursor: pointer;
-  transition: width 0.25s ease, background-color 0.25s ease;
-}
-
-.robotCarouselDots button.active {
-  width: 1.6rem;
-  background: var(--accent);
-}
-
 /* The last card: "we didn't keep records before this" */
 .robotRecordsNote {
   flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
@@ -96,11 +48,6 @@
 
 .robotRecordsNote p {
   color: var(--text-soft);
-}
-
-/* Reuses the mentor slider's round arrow buttons */
-.robotCarouselButtons {
-  margin-top: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
