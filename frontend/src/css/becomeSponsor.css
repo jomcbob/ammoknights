@@ -279,3 +279,8 @@
   font-style: italic;
   opacity: 0.6;
 }
+
+/* Under the sponsorship levels: the range limit on robot visits */
+#sponsorship-levels .robotVisitNote {
+  margin-top: 24px;
+}

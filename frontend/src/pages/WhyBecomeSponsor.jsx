@@ -47,7 +47,7 @@ const ALUMNI_PATH = [
 const COSTS = [
   { value: "$6,300+", label: "Annual Registration", text: "Minimum FIRST registration costs each season." },
   { value: "$3,000+", label: "Each Extra Regional", text: "Registration fee for each additional regional event we attend." },
-  { value: "$2,000–$3,000", label: "Travel & Housing", text: "Travel and lodging for the team at each regional event." },
+  { value: "$5,000", label: "Travel & Housing", text: "Travel and lodging for the team at our competition this season." },
   { value: "~$5,000", label: "Base Robot Parts", text: "The minimum parts needed to compete: motors, controls, and materials." },
   { value: "Extra", label: "Robot Upgrades", text: "Drive systems, cameras, and other upgrades add to the base cost." },
   { value: "$0", label: "Student Cost", text: "Our goal is to keep participation free and accessible to students." },

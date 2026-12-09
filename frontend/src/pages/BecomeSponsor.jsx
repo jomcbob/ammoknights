@@ -190,6 +190,14 @@ const BecomeSponsor = () => {
             ))}
           </div>
 
+          {/* The robot visit (Royal and up) means hauling the robot, so it has a range limit */}
+          {sponsorshipLevels.length > 0 && (
+            <p className="formNote robotVisitNote">
+              Robot visits (Royal and Title Sponsor) are for businesses within about 1½ hours'
+              drive of our home base in Idaho Falls.
+            </p>
+          )}
+
           {failed && (
             <p className="formNote">
               Sponsorship levels couldn't be loaded right now. Choose "Make a Donation" or

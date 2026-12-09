@@ -7,6 +7,7 @@ import { useEffect, useState } from "react"
 import { getHero, getMentors, getSections } from "../api_calls/get"
 import HomeSection from "../components/HomeSection"
 import RobotsSection from "../components/RobotsSection"
+import CarouselDots from "../components/CarouselDots"
 import HeroStats from "../components/HeroStats"
 import SocialLinks from "../components/SocialLinks"
 
@@ -165,22 +166,31 @@ export default function App() {
               </div>
             </div>
 
-            <div className="mentorButtons">
-              <button
-                type="button"
-                disabled={mentor === 0}
-                onClick={() => setMentor((prev) => Math.max(prev - 1, 0))}
-              >
-                <img src="/arrow-left.svg" alt="previous mentor" />
-              </button>
-              <button
-                type="button"
-                // plus one because mentor is 0 indexed and arr.length is not
-                disabled={mentor + 1 === mentors.length}
-                onClick={() => setMentor((prev) => Math.min(prev + 1, mentors.length - 1))}
-              >
-                <img src="/arrow-right.svg" alt="next mentor" />
-              </button>
+            {/* Same controls row as Our Robots: count, dots, arrows */}
+            <div className="carouselControls">
+              <span className="carouselCount" aria-live="polite">
+                {mentor + 1} of {mentors.length}
+              </span>
+
+              <CarouselDots count={mentors.length} current={mentor} onSelect={setMentor} />
+
+              <div className="mentorButtons">
+                <button
+                  type="button"
+                  disabled={mentor === 0}
+                  onClick={() => setMentor((prev) => Math.max(prev - 1, 0))}
+                >
+                  <img src="/arrow-left.svg" alt="previous mentor" />
+                </button>
+                <button
+                  type="button"
+                  // plus one because mentor is 0 indexed and arr.length is not
+                  disabled={mentor + 1 === mentors.length}
+                  onClick={() => setMentor((prev) => Math.min(prev + 1, mentors.length - 1))}
+                >
+                  <img src="/arrow-right.svg" alt="next mentor" />
+                </button>
+              </div>
             </div>
           </div>
         </section>
