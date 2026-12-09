@@ -815,10 +815,10 @@
   margin-left: auto;
 }
 
-/* Mentors on phones: past 8 mentors the dots get too wide, so only "3 of 12" shows.
-   (Robots do the same in RobotsSection.jsx, with the season year added.) */
+/* Mentors on phones: no dots, just "2 of 4", the same as Our Robots on phones
+   (which hides its dots in RobotsSection.jsx and adds the season year). */
 @media (max-width: 639px) {
-  .mentorCarousel .carouselDots:has(> button:nth-child(9)) {
+  .mentorCarousel .carouselDots {
     display: none;
   }
 }
